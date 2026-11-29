@@ -47,7 +47,6 @@ MAP = {
     "brassica-rapa-rapifera-group": [("Turnip", "")],
     "carum-carvi": [("Caraway", "")],
     "chamaemelum-nobile": [("Chamomile", "")],
-    "citrus": [("Citrus fruits", "ficha del género")],
     "coriandrum-sativum": [("Coriander", "")],
     "cucurbita-pepo": [("Marrow, courgette", "ficha de la especie (calabacín, calabazas de verano y de invierno)"), ("Squash", "ficha de la especie Cucurbita pepo")],
     "ficus-carica": [("Fig", "")],

@@ -119,7 +119,7 @@ TYPES = {
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from companion_sources import BRASSICAS, CUCURBITS, NIGHTSHADES  # noqa: E402
 
-CITRUS = ["Orange", "Lemon", "Citrus fruits"]
+CITRUS = ["Orange", "Lemon"]
 
 GOOD_LISTED, BAD_LISTED = 182, 184     # tipos ya existentes: compañera citada / planta a evitar
 HOVERFLIES = 144                        # "las flores atraen sírfidos y otros depredadores de pulgones"
@@ -178,6 +178,38 @@ LINKS += [(h, c, 1, 190, "extension", "biofruitnet-citricos")
 LINKS += [(h, "Cherimoya", -1, 191, "extension", "mapa-gip-chirimoyo") for h in ["Fig", "Prickly pear", "Grape"]]
 
 
+# Plantas genéricas que se sustituyen por las especies nuevas (decisión de Rafa, 29-11-2026):
+# id -> (especies que heredan sus relaciones, especie que la sustituye en los ecosistemas guardados).
+# Las relaciones del género pasan a cada especie con la misma fuente y confianza, porque lo que
+# se dice de los cítricos en general vale para el naranjo y el limonero; si la especie ya tiene
+# una relación con esa planta, se conserva la de la especie.
+REPLACE = {
+    107: (["Orange", "Lemon"], "Orange"),     # "Citrus fruits" (Citrus)
+}
+
+
+def replace_generic(c, ids):
+    for old, (heirs, eco) in REPLACE.items():
+        if not c.execute("SELECT 1 FROM NODE WHERE ND_ID = ?", (old,)).fetchone():
+            continue
+        rows = c.execute("SELECT LK_PRIM, LK_COMPANION, LK_STRENGTH, LK_TYPE, LK_CONFIDENCE, LK_SOURCE FROM LINK "
+                         "WHERE LK_PRIM = ? OR LK_COMPANION = ? ORDER BY LK_ID", (old, old)).fetchall()
+        for prim, comp, strength, tid, conf, src in rows:
+            for h in (ids[n] for n in heirs):
+                p, a = (h if prim == old else prim), (h if comp == old else comp)
+                if not c.execute("SELECT 1 FROM LINK WHERE LK_PRIM = ? AND LK_COMPANION = ?", (p, a)).fetchone():
+                    c.execute("INSERT INTO LINK (LK_PRIM, LK_COMPANION, LK_STRENGTH, LK_TYPE, LK_CONFIDENCE, LK_SOURCE) "
+                              "VALUES (?, ?, ?, ?, ?, ?)", (p, a, strength, tid, conf, src))
+        c.execute("DELETE FROM LINK WHERE LK_PRIM = ? OR LK_COMPANION = ?", (old, old))
+        new = ids[eco]
+        for (eco_id,) in c.execute("SELECT EN_ECOSYS FROM ECONODES WHERE EN_NODE = ?", (old,)).fetchall():
+            if c.execute("SELECT 1 FROM ECONODES WHERE EN_ECOSYS = ? AND EN_NODE = ?", (eco_id, new)).fetchone():
+                c.execute("DELETE FROM ECONODES WHERE EN_ECOSYS = ? AND EN_NODE = ?", (eco_id, old))
+            else:
+                c.execute("UPDATE ECONODES SET EN_NODE = ? WHERE EN_ECOSYS = ? AND EN_NODE = ?", (new, eco_id, old))
+        c.execute("DELETE FROM NODE WHERE ND_ID = ?", (old,))
+
+
 def apply(db, lang):
     c = sqlite3.connect(db)
     if c.execute("SELECT 1 FROM META WHERE MT_KEY = ?", (MARK,)).fetchone():
@@ -204,6 +236,7 @@ def apply(db, lang):
         c.execute("INSERT INTO LINK (LK_PRIM, LK_COMPANION, LK_STRENGTH, LK_TYPE, LK_CONFIDENCE, LK_SOURCE) "
                   "VALUES (?, ?, ?, ?, ?, ?)", (b, a, strength, tid, conf, src))
         added += 1
+    replace_generic(c, ids)
     c.execute("INSERT OR REPLACE INTO META (MT_KEY, MT_VALUE) VALUES (?, datetime('now'))", (MARK,))
     c.commit()
     c.close()

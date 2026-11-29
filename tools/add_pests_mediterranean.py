@@ -261,6 +261,11 @@ def main():
             n["es"] = (n["es"] + " " + note["es"]).strip()
             n["en"] = (n["en"] + " " + note["en"]).strip()
             n["src"] += [s for s in note["src"] if s not in n["src"]]
+    # "Citrus fruits" se sustituye por naranjo y limonero (tools/add_plants.py)
+    for p in data["pests"]:
+        if "Citrus fruits" in p["hosts"]:
+            p["hosts"].remove("Citrus fruits")
+            p["hosts"] += [h for h in ("Orange", "Lemon") if h not in p["hosts"]]
     for p in NEW:
         if p["id"] not in pests:
             data["pests"].append(p)

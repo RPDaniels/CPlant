@@ -113,16 +113,17 @@ test("catálogo: estado de cada planta", () => {
 });
 
 test("plantas mediterráneas: presentes y con relaciones documentadas", () => {
+  assert.ok(![...m.plants.values()].some(p => p.en === "Citrus fruits"));
   for (const n of ["Olive", "Almond", "Orange", "Lemon", "Avocado", "Cherimoya", "Mango", "Prickly pear"]) id(n);
   const vetch = window.CPLANT_DATA.links.find(l => l[0] === id("Olive") && l[1] === id("Common vetch"));
   assert.deepStrictEqual(vetch.slice(2), [2, vetch[3], "extension", "junta-olivar-leguminosas"]);
-  // ninguna relación nueva sin fuente
+  // todas con fuente; sólo pueden ser «unverified» las heredadas de «Citrus fruits» (dataset original)
   const nuevas = new Set(["Olive", "Almond", "Pomegranate", "Carob", "Loquat", "Pistachio", "Orange", "Lemon", "Chickpea",
     "Lentil", "Sweet potato", "Cardoon", "Caper", "Tiger nut", "Common vetch", "White lupin", "Alfalfa", "Pot marigold",
     "Sweet alyssum", "Oregano", "Cotton lavender", "French lavender", "Mastic", "White broom", "Myrtle",
     "Strawberry tree", "Mediterranean buckthorn", "Prickly pear", "Avocado", "Cherimoya", "Mango"].map(id));
   for (const l of window.CPLANT_DATA.links.filter(l => nuevas.has(l[0]) || nuevas.has(l[1]))) {
-    assert.notStrictEqual(l[4], "unverified");
     assert.ok(l[5]);
+    if (l[4] === "unverified") assert.strictEqual(l[5], "cplant");
   }
 });

@@ -10,7 +10,7 @@ python tools/add_pests_mediterranean.py
 python web/tools/export_data.py && python web/tools/export_design_data.py && python web/tools/export_pests.py
 ```
 
-Los tres scripts son idempotentes. `add_plants.py` se aplica después de `tools/review_relations.py` y usa ids fijos (plantas 153–183, tipos de relación 186–196), iguales en las dos bases de datos.
+Los tres scripts son idempotentes. `add_plants.py` se aplica después de `tools/review_relations.py` y usa ids fijos (plantas 153–183, tipos de relación 186–196), iguales en las dos bases de datos. También retira la planta genérica "Cítricos" (id 107), como se explica abajo.
 
 | Grupo | Plantas |
 |---|---|
@@ -29,16 +29,16 @@ Son ilustraciones dibujadas para CPlant con el mismo estilo que el resto del cat
 
 El código que las genera está en `tools/art/`: `draw_plants.py` dibuja los SVG, `render.js` los pasa a PNG con Playwright y `finish.py` recorta y copia a `image/`. Se publican con la misma licencia que el repositorio, sin atribución a terceros.
 
-## Relaciones (107 nuevas)
+## Relaciones (97 nuevas)
 
-Todas llevan fuente y confianza. Ninguna queda como `unverified`.
+Todas llevan fuente y confianza. Ninguna de las nuevas queda como `unverified`.
 
 | Fuente | Confianza | Qué aporta |
 |---|---|---|
 | [Junta de Andalucía, cubiertas de leguminosas en olivar ecológico](https://www.juntadeandalucia.es/export/drupaljda/cubiertas_vegetales_en_olivar_legumbres.pdf) (Guzmán y Foraster, 2007) | extension | Veza → olivo (+2): fija nitrógeno. Hay que segarla en primavera para que no compita por el agua. |
 | [Junta de Andalucía (RAIF), mosca del olivo](https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2023/09/Recomendaciones-para-la-mosca-del-olivo-24-10-2025.pdf) | extension | Alcaparra → olivo: favorece a los parasitoides de la mosca |
 | [Fundación Cajamar / EEZ-CSIC, infraestructuras ecológicas en invernadero](https://www.cajamar.es/storage/documents/007-diseno-de-infraestructuras-ecologicas-en-zonas-invernadas-v1-1436177266-312a2.pdf) (2015) | extension | Aladierno → pimiento: refugio de fitoseidos. Acebuche (olivo) → pimiento: polen para *Orius* y crisopas. |
-| [BIOFRUITNET / Ecovalia, plantas mediterráneas en cítricos](https://orgprints.org/id/eprint/44809/3/83_PA_Functional_biodiveristy_Final%20es.pdf) (Vercher, 2022) | extension | Madroño, lentisco, aladierno, laurel, caléndula, aliso marítimo, manzanilla, romero, tomillo y salvia → naranjo, limonero y cítricos: setos y franjas que albergan enemigos naturales |
+| [BIOFRUITNET / Ecovalia, plantas mediterráneas en cítricos](https://orgprints.org/id/eprint/44809/3/83_PA_Functional_biodiveristy_Final%20es.pdf) (Vercher, 2022) | extension | Madroño, lentisco, aladierno, laurel, caléndula, aliso marítimo, manzanilla, romero, tomillo y salvia → naranjo y limonero: setos y franjas que albergan enemigos naturales |
 | [MAPA, Guía GIP de chirimoyo](https://ihsmsubtropicals.uma.es/downloads/Annona%20cherimola/PDFs/guia%20chirimoyo%20plagas.pdf) (2019) | extension | Higuera, chumbera y parra → chirimoyo (−1): también hospedan la mosca de la fruta |
 | [MAPA, Guía GIP de pistacho](https://servicio.mapa.gob.es/es/agricultura/temas/sanidad-vegetal/pistachoactualizacion_metadatos_protegida_tcm30-444529.pdf) (2024) | extension | Girasol → pistachero: cultivo trampa de chinches |
 | Wikipedia, List of companion plants | traditional | Orégano, cantueso (la fila "Lavender" incluye *L. stoechas*), altramuz (fila del género *Lupinus*), alfalfa, aliso marítimo, caléndula, boniato–okra, cebolla–lenteja |
@@ -84,7 +84,7 @@ Se ha corregido un fallo del importador. Si una ficha marca "ácido" y "alcalino
 
 ## Notas críticas
 
-- **Chumbera.** El Atlas de plantas alóctonas invasoras del MITECO la considera invasora en la cuenca mediterránea: "compite ventajosamente con la vegetación autóctona". La ficha no dice si está en el Catálogo Español de Especies Exóticas Invasoras, así que conviene comprobarlo antes de recomendar plantarla. La propia cochinilla que la está diezmando se ha usado en otros países para controlarla.
-- **"Cítricos" y naranjo/limonero.** El catálogo ya tenía "Cítricos" (género *Citrus*), con sus relaciones antiguas. Se mantiene, y las nuevas relaciones de cítricos se aplican a los tres. Un ecosistema con naranjo y "Cítricos" cuenta la misma planta dos veces.
+- **Chumbera** (se mantiene en el catálogo por decisión de Rafa). El Atlas de plantas alóctonas invasoras del MITECO la considera invasora en la cuenca mediterránea: "compite ventajosamente con la vegetación autóctona". La ficha no dice si está en el Catálogo Español de Especies Exóticas Invasoras, así que conviene comprobarlo antes de recomendar plantarla. La propia cochinilla que la está diezmando se ha usado en otros países para controlarla.
+- **Se retira "Cítricos"** (género *Citrus*, decisión de Rafa del 29-11-2026). Sus cinco relaciones (ajenjo en los dos sentidos, lavanda, tanaceto y tagete) pasan al naranjo y al limonero con la misma fuente y confianza, porque el dataset y las fuentes hablaban de los cítricos en general. Por eso las dos del ajenjo siguen como `unverified`. En los tres ecosistemas guardados que lo incluían (Macedonia, Autists y Recomienda tomate MAL) lo sustituye el naranjo. La mosca de la fruta pasa a tener como hospedantes el naranjo y el limonero.
 - **Acebuche.** La relación olivo → pimiento viene de una ficha que habla del acebuche (olivo silvestre) en setos de invernadero. Es la misma especie, pero el uso es de seto, no de olivar.
 - **Zonas USDA.** Las zonas de NC State son orientativas para España. Ecocrop da −1 °C como temperatura letal en reposo para el mango y el chirimoyo.
