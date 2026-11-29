@@ -1,5 +1,7 @@
-#import tkinter as tk
+import os
+import sys
 from tkinter.ttk import Combobox
+from tkinter import TclError
 from tkinter import ttk, Tk, Button, Frame, Canvas, Scrollbar
 import sqlcplants
 import compcanvas
@@ -15,7 +17,22 @@ ecosystem = []
 ecosystemLinks = []
 item = 0
 moved = bool(False)
-l = Language("en") #For spanish version, set to "es" and use spanish db CPlants.db in sqlcplants.py
+currentcanvas = None
+# Idioma: `python cplants.py es` o variable de entorno CPLANT_LANG=es (antes había que editar el código).
+# Para la BD en español: CPLANT_DB=/ruta/a/CPlants.db (ver CPlants.db_es.zip).
+LANG = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("CPLANT_LANG", "en")
+l = Language(LANG)
+
+
+def maximize(root):
+    """'zoomed' sólo existe en Windows (y algunos macOS); en Linux lanzaba TclError al arrancar."""
+    try:
+        root.state('zoomed')
+    except TclError:
+        try:
+            root.attributes('-zoomed', True)
+        except TclError:
+            root.geometry(f"{root.winfo_screenwidth()}x{root.winfo_screenheight()}+0+0")
 
 def framewin():
 
@@ -27,7 +44,7 @@ def framewin():
 
     ############# Window Layout: Top frame + bottom left frame + canvas + bottom right frame + canvas2:
     root.title(l.get("CPlants Ecosystem creation"))
-    root.state('zoomed')
+    maximize(root)
     #root.config(menu=menuapp.setMenus(root))
 
     # Frame for comboboxes
@@ -56,6 +73,7 @@ def framewin():
     eco = ecocanvas.Ecocanvas(l,canvas2)
     eco.set([],[])
 
+    global currentcanvas
     currentcanvas = canvas
 
     ############# Binding functions for top frame: #################################3
@@ -85,11 +103,15 @@ def framewin():
         #refreshCanvas2()
 
     def deleteEcosystem():
-        eco.deleteEcosystem(combo2.get())
+        global ecosystem, ecosystemLinks
+        # Antes no se actualizaban estas variables: las recomendaciones seguían
+        # calculándose sobre el ecosistema borrado.
+        ecosystem, ecosystemLinks = eco.deleteEcosystem(combo2.get())
         list = eco.getecosystemcombolist()
         combo2['values'] = list
         combo2.current(0)
         refreshCanvas2()
+        refreshCanvas()
         # refresh combo2
 
 
@@ -106,7 +128,7 @@ def framewin():
         else: relations = {}
             #print("relations:",relations)
         plantname = combo1.get()
-        if l.lang == "es":
+        if l.lang != "en":
             plantname = l.rget(plantname)
         numspecies = comp.refreshSpecies(plantname,relations)
         #print("Num. especies:",numspecies)
@@ -139,7 +161,7 @@ def framewin():
 
     def editNode():
         companion = combo1.get()
-        if l.lang == "es":
+        if l.lang != "en":
             companion = l.rget(companion)
         dialogonode.open_edit_dialog(l,companion)
         root.wait_window(dialogonode.dialog)
@@ -181,7 +203,12 @@ def framewin():
         #balance.moveIcons(ecosystemLinks, canvas2)
 
     def linkPopUp():
-        linkdialog.dialog(l)
+        global ecosystemLinks
+        root.wait_window(linkdialog.dialog(l))
+        # Reflejar el enlace nuevo/modificado/borrado en ambos paneles
+        eco.ecosystemLinks = ecosystemLinks = sqlcplants.getEcosystemLinksBynodeList(eco.ecosystem)
+        refreshCanvas2()
+        refreshCanvas()
 
     ########### Top frame layout: ###########################################################
 
@@ -247,7 +274,6 @@ def framewin():
     # Button "Edit link"
     button_move = Button(top_frame, text=l.get("Link"), width=12, height=1, bd='2', command= linkPopUp)
     button_move.grid(column=12, row=0)
-    linkPopUp
 
     ########### Binding functions for canvases #################################:
 
@@ -263,7 +289,7 @@ def framewin():
         global currentcanvas
         item = pick_image(event, currentcanvas)
         companionName = canvasutils.getImageLabel(currentcanvas, item)
-        if l.lang=="es":
+        if l.lang != "en":
             companionName = l.get(companionName)
         if companionName in combo1['values']:
             combo1.set(companionName)  # Actualizar el combo para cargar la especie clicada
@@ -326,6 +352,8 @@ def framewin():
         else:
             #item = pick_image(event, currentcanvas)
             companionName = canvasutils.getImageLabel(canvas2,item)
+            if l.lang != "en":  # las etiquetas del canvas están en inglés; el combo, traducido
+                companionName = l.get(companionName)
             if companionName in combo1['values']:
                 combo1.set(companionName) # Actualizar el combo para cargar la especie clicada
             refreshCanvas()
@@ -355,8 +383,17 @@ def framewin():
         refreshCanvas()
 
     def scrollCanvas(event):
-        global currentcanvas
-        currentcanvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+        if currentcanvas is None:
+            return
+        if event.num == 4:      # Linux: rueda arriba
+            step = -1
+        elif event.num == 5:    # Linux: rueda abajo
+            step = 1
+        elif sys.platform == "darwin":  # macOS envía deltas pequeños
+            step = -event.delta
+        else:                   # Windows: múltiplos de 120
+            step = int(-event.delta / 120)
+        currentcanvas.yview_scroll(step, "units")
 
     # Canvas events: ####################################################################
 
@@ -372,7 +409,8 @@ def framewin():
     canvas2.bind("<Enter>", on_enter_canvas2) # Enter canvas
 
     left_frame.bind_all("<MouseWheel>", scrollCanvas)
-    right_frame.bind_all("<MouseWheel>",scrollCanvas)
+    root.bind_all("<Button-4>", scrollCanvas)
+    root.bind_all("<Button-5>", scrollCanvas)
 
     comp.showAll()
 
@@ -381,4 +419,6 @@ def framewin():
 
     root.mainloop()
 
-framewin()
+
+if __name__ == "__main__":
+    framewin()

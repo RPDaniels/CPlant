@@ -2,8 +2,6 @@ import math
 from tkinter import messagebox
 from tkinter import simpledialog
 
-from PIL import Image, ImageTk, ImageDraw
-from tkinter import ttk, Label, Tk, Entry, Button, Canvas, Frame, BOTTOM, LEFT, RIGHT, TOP, CENTER
 import sqlcplants
 import canvasutils
 
@@ -85,7 +83,9 @@ class Ecocanvas:
             iconDictionary[link.primary]["x"] = xp + xcAmount
             iconDictionary[link.primary]["y"] = yp + ycAmount
 
-            self.refreshLinks(iconDictionary)
+        # Antes se redibujaban TODAS las flechas tras mover cada enlace (O(enlaces²)
+        # operaciones de canvas por fotograma). Basta con hacerlo una vez por fotograma.
+        self.refreshLinks(iconDictionary)
 
     def refreshLinks(self, iconDictionary): # Updates the links in screen
         self.canvas.delete("link")
@@ -97,7 +97,7 @@ class Ecocanvas:
                 color = "red"
             self.canvas.create_line(xlc, ylc, xlp, ylp, fill=color, width=2, smooth=1, arrow="last", arrowshape="8 10 10",
                                     tag=(link.description,"link"))
-            self.canvas.update_idletasks()
+        self.canvas.update_idletasks()
 
     def drawLink(self,link): # Draws an arrow link in screen
         #print(link.getPrimaryName() + " -> " + link.getCompanionName())
@@ -175,11 +175,16 @@ class Ecocanvas:
 
     def saveEcosystem(self,defaultname): # Saves current ecosystem into the database
         ecoName = simpledialog.askstring(self.l.get("Save ecosystem"), self.l.get("Enter an ecosystem name to save:"), initialvalue=defaultname)
-        if ecoName != None:
+        if ecoName is not None:
+            ecoName = ecoName.strip()
+            if not ecoName:
+                return None
             sqlcplants.saveEcosystem(ecoName,self.ecosystem)
         return ecoName
 
     def deleteEcosystem(self,ecoName): # Deletes ecosystem from the database
+        if sqlcplants.getEcosystemIdByName(ecoName) == '':  # p. ej. "(Select a ecosystem)": antes IndexError
+            return self.ecosystem, self.ecosystemLinks
         confirmation = messagebox.askyesno(self.l.get("Delete ecosystem"),self.l.get("You are going to delete ecosystem")+" "+ecoName)
         if confirmation:
             sqlcplants.removeEcosystem(ecoName)

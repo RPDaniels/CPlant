@@ -63,7 +63,6 @@ class Compcanvas:
             nodeList = sqlcplants.getAffectedBy(species)
         else: # The species is affected by the companions
             nodeList = sqlcplants.getCompanions(species)
-        speciesNode = sqlcplants.getNodeByName(species)
 
         canvasutils.pinImage(self.l,species, int(self.squareside/2), int(row * self.squareside + self.squareside / 2), self.squareside, self.canvas)
         fontsize = int(self.squareside / 10)
@@ -73,31 +72,18 @@ class Compcanvas:
         col = 1
         row = row + 1
         for node in nodeList:
-            if direction == "affects":
-                link = sqlcplants.getLink(node,speciesNode) #second affects first
+            # node.strength viene en la misma consulta: antes se hacía una consulta
+            # getLink() adicional por cada compañera.
+            if int(node.strength) > 0:
+                color = "mediumseagreen"
             else:
-                link = sqlcplants.getLink(speciesNode, node)
-            if isAllowed(link.strength,set):
-                if int(link.strength) > 0:
-                    color = "mediumseagreen"
-                else:
-                    color = "indianred"
-                x = col * self.squareside - self.squareside / 2
-                y = row * self.squareside + self.squareside / 2
-                canvasutils.square(x,y,color,self.squareside,self.canvas)
-                canvasutils.pinImage(self.l, node.name, x, y, self.squareside, self.canvas)
-                col += 1
-                if col == self.maxcolumns + 1:
-                    col = 1
-                    row += 1
+                color = "indianred"
+            x = col * self.squareside - self.squareside / 2
+            y = row * self.squareside + self.squareside / 2
+            canvasutils.square(x,y,color,self.squareside,self.canvas)
+            canvasutils.pinImage(self.l, node.name, x, y, self.squareside, self.canvas)
+            col += 1
+            if col == self.maxcolumns + 1:
+                col = 1
+                row += 1
         return row #len(nodeList)
-
-
-def isAllowed(strength ,set): # determines if a node is to be shown depending on the value of "set"
-    response = bool(True)
-    if set == 'negative' and strength >0:
-        response = bool(False)
-    if set == 'positive' and strength <0:
-        response = bool(False)
-    return response
-
