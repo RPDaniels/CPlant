@@ -1,0 +1,5 @@
+affecting,affected,type,range_m,near_m,near_sign,timing,source,note
+Walnut,*,,24,,,both,wisc-walnut,"Efecto hasta 15-24 m (50-80 pies) del tronco de un nogal adulto, máximo bajo la copa. Tras talarlo, las raíces siguen liberando juglona varios años. La fuente trata el nogal negro (J. nigra); el del catálogo es J. regia, que según la relación existente produce menos."
+*,*,Fixes nitrogen that neighbours and the following crop can use,,,,both,umn,"El propio motivo dice que aprovecha a las vecinas y al cultivo siguiente."
+*,*,"Roots suppress root-knot nematodes (best grown densely, as a cover crop)",,,,both,ifas-marigold,"El motivo dice que funciona mejor sembrada densa como abono verde, es decir, antes del cultivo."
+*,*,"Said to deter cabbage pests, but may reduce yield if planted too close",,,-1,same,wikipedia,"Cerca perjudica. La fuente no da la distancia."

@@ -23,7 +23,11 @@
       <h2 id="catalog-title" data-i18n="catalog"></h2>
       <span id="catalog-count" class="muted"></span>
     </div>
-    <input id="search" class="input" type="search" autocomplete="off" data-i18n-placeholder="search">
+    <div class="search-row">
+      <input id="search" class="input" type="search" autocomplete="off" data-i18n-placeholder="search">
+      <button id="new-plant" class="btn ghost small" type="button" data-i18n="newPlant"></button>
+    </div>
+    <label class="check"><input id="fit-only" type="checkbox"> <span data-i18n="fitOnly"></span></label>
     <div id="groups" class="chips" role="group"></div>
     <div id="legend" class="legend"></div>
     <ul id="grid" class="grid" role="list"></ul>
@@ -33,12 +37,18 @@
   <section class="panel eco" aria-labelledby="eco-title">
     <div class="panel-head">
       <h2 id="eco-title" data-i18n="ecosystem"></h2>
+      <div class="tabs view-tabs" role="tablist">
+        <button class="tab" role="tab" id="vtab-graph" aria-controls="view-graph" data-i18n="vGraph"></button>
+        <button class="tab" role="tab" id="vtab-plan" aria-controls="view-plan" data-i18n="vPlan"></button>
+        <button class="tab" role="tab" id="vtab-cal" aria-controls="view-cal" data-i18n="vCal"></button>
+      </div>
       <div class="eco-tools">
         <button id="relayout" class="btn ghost small" type="button" data-i18n="relayout"></button>
         <button id="clear" class="btn ghost small" type="button" data-i18n="clear"></button>
       </div>
     </div>
     <div id="score" class="score"></div>
+    <div id="view-graph" role="tabpanel" aria-labelledby="vtab-graph">
     <div class="graph-wrap">
       <svg id="graph" role="img" aria-labelledby="eco-title"></svg>
       <div id="graph-empty" class="graph-empty" data-i18n="emptyEco"></div>
@@ -52,6 +62,9 @@
       <label class="conf-filter"><span data-i18n="minConf"></span>
         <select id="min-conf" class="input small"></select></label>
     </div>
+    </div>
+    <div id="view-plan" class="design-view" role="tabpanel" aria-labelledby="vtab-plan" hidden></div>
+    <div id="view-cal" class="design-view" role="tabpanel" aria-labelledby="vtab-cal" hidden></div>
     <div class="save-row">
       <select id="eco-select" class="input" data-i18n-aria="load"></select>
       <input id="eco-name" class="input" type="text" maxlength="60" data-i18n-placeholder="ecoName" data-i18n-aria="ecoName">
@@ -71,14 +84,21 @@
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-analysis" aria-controls="view-analysis" data-i18n="analysis"></button>
       <button class="tab" role="tab" id="tab-plant" aria-controls="view-plant" data-i18n="plant"></button>
+      <button class="tab" role="tab" id="tab-site" aria-controls="view-site" data-i18n="site"></button>
+      <button class="tab" role="tab" id="tab-edits" aria-controls="view-edits" data-i18n="editsTab"></button>
     </div>
     <div id="view-analysis" class="view" role="tabpanel" aria-labelledby="tab-analysis"></div>
     <div id="view-plant" class="view" role="tabpanel" aria-labelledby="tab-plant" hidden></div>
+    <div id="view-site" class="view" role="tabpanel" aria-labelledby="tab-site" hidden></div>
+    <div id="view-edits" class="view" role="tabpanel" aria-labelledby="tab-edits" hidden></div>
   </section>
 </main>
 
 <script src="data/cplant.js"></script>
+<script src="data/design.js"></script>
 <script src="core.js"></script>
+<script src="design.js"></script>
+<script src="design-ui.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
