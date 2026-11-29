@@ -77,6 +77,21 @@ test("sitio: el pH y la temporada corta excluyen o avisan; lo desconocido no exc
   assert.strictEqual(D.zoneNum("8b"), 8.5);
 });
 
+test("nicho: suelo, humedad, drenaje y zonas en rango", () => {
+  const { design } = build();
+  const rosemary = id("Rosemary"), angelica = id("Angelica");
+  // romero: no tolera arcilla (NC State), necesita drenaje
+  assert.strictEqual(D.siteFit(design.traits, rosemary, { soil: "clay" }).status, "bad");
+  assert.strictEqual(D.siteFit(design.traits, rosemary, { soil: "loam" }).status, "ok");
+  assert.ok(D.siteFit(design.traits, rosemary, { drainage: "poor" }).reasons.some(r => r.code === "drainage"));
+  // angélica: tolera suelo húmedo a ratos, así que el mal drenaje no la excluye
+  assert.strictEqual(D.siteFit(design.traits, angelica, { moisture: "wet", drainage: "poor" }).status, "ok");
+  // zonas 8a-10b: en 7a hace demasiado frío; en 11a avisa
+  assert.strictEqual(D.siteFit(design.traits, rosemary, { zone: "7a" }).status, "bad");
+  assert.strictEqual(D.siteFit(design.traits, rosemary, { zone: "11a" }).status, "warn");
+  assert.deepStrictEqual(D.parseTrait("range", "..6"), [null, 6]);
+});
+
 test("calendario: ventanas relativas a la última helada", () => {
   const { design } = build();
   const tom = id("Tomato"), pea = id("Pea");
