@@ -107,7 +107,7 @@
       noData: "Sin datos con fuente.",
       inDb: "Plantas compañeras (según las relaciones)", noRel: "Ninguna relación del catálogo la menciona.",
       role: { repels: "la repele", trap: "cultivo trampa", enemies: "atrae a sus enemigos", suppresses: "la suprime", favours: "la favorece" },
-      protects: "protege a", favoursOn: "la favorece en",
+      protects: "protege a", favoursOn: "en",
       plantPests: "Plagas y enfermedades", plantNone: "No hay fichas para esta planta.",
       ecoPests: "Plagas y enfermedades del ecosistema", ecoNone: "Ninguna ficha del inventario afecta a estas plantas.",
       covered: "ya la combate", helpWith: "ayudarían", favoured: "la favorece",
@@ -123,7 +123,7 @@
       noData: "No sourced data.",
       inDb: "Companion plants (from the relations)", noRel: "No catalog relation mentions it.",
       role: { repels: "repels it", trap: "trap crop", enemies: "attracts its enemies", suppresses: "suppresses it", favours: "favours it" },
-      protects: "protects", favoursOn: "favours it on",
+      protects: "protects", favoursOn: "on",
       plantPests: "Pests and diseases", plantNone: "No entries for this plant.",
       ecoPests: "Ecosystem pests and diseases", ecoNone: "No inventory entry affects these plants.",
       covered: "already fought by", helpWith: "would help", favoured: "favoured by",
@@ -206,7 +206,7 @@
         const list = [...groups.values()].sort((a, b) => (a.role === "favours") - (b.role === "favours")
           || name(a.id).localeCompare(name(b.id), ctx.lang));
         view.append(ctx.collapsible(list, 10, g => ctx.plantChip(g.id, el("span", { class: "rel-why" + (g.role === "favours" ? " bad" : "") },
-          `${L.role[g.role]} · ${g.role === "favours" ? L.favoursOn : L.protects} ${[...g.to].map(name).join(", ")} `,
+          `${L.role[g.role]}${g.role === "favours" ? " " + L.favoursOn : " · " + L.protects} ${[...g.to].map(name).join(", ")} `,
           ctx.provenance(g.links)))));
       }
       if (p.notes) {
