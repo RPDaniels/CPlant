@@ -6,6 +6,7 @@ Versión web de CPlant: funciona en cualquier navegador (también en el móvil),
 - **Grafo del ecosistema** con disposición automática por fuerzas: las plantas que se benefician se acercan y las que se perjudican se alejan. Se pueden arrastrar; doble clic para soltarlas. Flechas verdes (beneficia), rojas (perjudica), ámbar (el par tiene relaciones de ambos signos en la BD) y discontinuas (motivo no registrado).
 - **Análisis**: conflictos dentro del ecosistema, plantas recomendadas ordenadas por cuántos miembros benefician (con aviso si algún miembro las perjudica, algo que la versión de escritorio no comprobaba) y amenazas.
 - **Ficha de planta**: qué la beneficia, qué la perjudica y a quién beneficia o perjudica ella, con el motivo.
+- **Plagas y enfermedades**: inventario con síntomas, prevención y tratamiento (ecológico primero, convencional marcado), cada dato con su fuente. Se enlaza con las relaciones: qué plantas repelen la plaga, atraen a sus enemigos o la favorecen. Aparece también en la ficha de planta y en el análisis del ecosistema. Ver [docs/plagas.md](../docs/plagas.md).
 - **Guardar** ecosistemas en el navegador, **exportarlos/importarlos** en JSON y **compartirlos** con un enlace (`#p=ids`).
 - Español / inglés y modo oscuro automático.
 
@@ -55,6 +56,12 @@ python web/tools/export_design_data.py   # escribe web/data/design.js
 ```
 
 Los rangos se escriben `a..b`; `a..` y `..b` son rangos abiertos. Las semanas son relativas a la helada (negativo = antes).
+
+El inventario de plagas se edita en `data/plagas.json` y se exporta con:
+
+```bash
+python web/tools/export_pests.py
+```
 
 ## Tests
 
