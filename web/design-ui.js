@@ -85,6 +85,9 @@
       season: "Temporada", addSeason: "+ Temporada", copyPrev: "Copiar la anterior", delSeason: "Borrar temporada",
       planSize: "Terreno (m)", defRange: "Vecindad (m)", defRangeHint: "Distancia a la que se considera que dos plantas se afectan cuando la relación no tiene distancia documentada. Es una suposición tuya.",
       addBed: "+ Bancal", bedName: n => `Bancal ${n}`, delBed: "Quitar bancal", delPlant: "Quitar planta",
+      fromGraph: "Volcar desde el grafo", undoFromGraph: "Deshacer volcado",
+      fromGraphHint: "Coloca una planta de cada especie del ecosistema siguiendo la forma del grafo, en los bancales si los hay. Respeta los marcos y separa las que se perjudican hasta la distancia a la que actúa la relación. Sustituye lo que haya en esta temporada.",
+      fromGraphDone: (n, w) => `Volcadas ${n} plantas desde el grafo.` + (w ? (w === 1 ? " Queda 1 aviso" : ` Quedan ${w} avisos`) + ": el terreno no da para cumplirlo todo." : "") + " Ajústalas arrastrando.",
       palette: "Elige una planta y haz clic en el plano para colocarla:", paletteEmpty: "Añade plantas al ecosistema para poder colocarlas.",
       showBenefits: "Mostrar beneficios", planWarnings: "Avisos del plano", noWarnings: "Sin avisos.",
       wConflict: (a, b, d, r, as) => `${a} perjudica a ${b} a ${d} m (actúa hasta ${r} m${as ? ", supuesto" : ""})`,
@@ -178,6 +181,9 @@
       season: "Season", addSeason: "+ Season", copyPrev: "Copy previous", delSeason: "Delete season",
       planSize: "Site (m)", defRange: "Neighbour distance (m)", defRangeHint: "Distance at which two plants are assumed to affect each other when the relation has no documented distance. This is your assumption.",
       addBed: "+ Bed", bedName: n => `Bed ${n}`, delBed: "Remove bed", delPlant: "Remove plant",
+      fromGraph: "Lay out from graph", undoFromGraph: "Undo layout",
+      fromGraphHint: "Places one plant of each species in the ecosystem following the shape of the graph, inside the beds if there are any. It respects spacing and keeps harmful pairs apart up to the distance the relation acts at. It replaces what this season has.",
+      fromGraphDone: (n, w) => `Laid out ${n} plants from the graph.` + (w ? ` ${w} warning${w === 1 ? "" : "s"} remain${w === 1 ? "s" : ""}: the plot is too small to satisfy everything.` : "") + " Drag them to adjust.",
       palette: "Pick a plant and click on the plan to place it:", paletteEmpty: "Add plants to the ecosystem to place them.",
       showBenefits: "Show benefits", planWarnings: "Plan warnings", noWarnings: "No warnings.",
       wConflict: (a, b, d, r, as) => `${a} harms ${b} at ${d} m (acts up to ${r} m${as ? ", assumed" : ""})`,
@@ -716,6 +722,10 @@
         }
       }
       const bar2 = el("div", { class: "plan-bar" },
+        el("button", { type: "button", class: "btn small", title: t("fromGraphHint"), disabled: !state.members.length, onclick: () => fromGraph(box) }, t("fromGraph")),
+        planUi.undo && planUi.undo.season === cur ? el("button", { type: "button", class: "btn ghost small", onclick: () => {
+          cur.placements = planUi.undo.placements; planUi.undo = null; planUi.sel = null; savePlan(); renderPlan(box);
+        } }, t("undoFromGraph")) : null,
         el("button", { type: "button", class: "btn ghost small", onclick: () => {
           const n = p.beds.length + 1;
           const w = Math.min(1.2, p.width), h = Math.min(4, p.height);
@@ -745,6 +755,20 @@
           onchange: ev => { rc2.years = ev.target.value === "" ? null : Number(ev.target.value); savePlan(); renderPlan(box); } })),
         chk("demand", t("rotDemand")), chk("notAfter", t("rotNotAfter")), chk("carry", t("rotCarry")));
       box.append(bar1, bar2, bar3, pal, el("div", { class: "plan-wrap" }, svg), el("p", { class: "muted small" }, t("planHint")), planWarnings(res, rot, cur));
+    }
+
+    /** Vuelca las posiciones del grafo a la temporada actual (se puede deshacer). */
+    function fromGraph(box) {
+      const p = state.plan, cur = season();
+      const nodes = app.graphPositions();
+      if (!nodes.length) return;
+      const out = D.layoutFromGraph(nodes, { model: model(), design: design(), width: p.width, height: p.height, beds: p.beds, defaultRange: p.defaultRange });
+      planUi.undo = { season: cur, placements: cur.placements };
+      cur.placements = out.map(x => ({ uid: uid(), ...x }));
+      planUi.sel = null; planUi.tool = null;
+      savePlan(); renderPlan(box);
+      const res = D.analysePlan(cur.placements, { model: model(), design: design(), defaultRange: p.defaultRange });
+      app.flash(t("fromGraphDone")(out.length, res.conflicts.length + res.crowded.length));
     }
 
     function selectionTools(box) {

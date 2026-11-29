@@ -356,3 +356,14 @@ svg.plan { width: 100%; height: auto; max-height: 62vh; display: block; touch-ac
 }
 .badge.conv { background: var(--mixed-bg); color: var(--mixed); }
 .badge.ghost { background: var(--surface-2); color: var(--muted); font-weight: 400; }
+
+/* aviso de uso */
+.disclaimer {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 10px 16px 0; padding: 10px 14px; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 8px; background: var(--surface);
+}
+.disclaimer[hidden] { display: none; }
+.disclaimer p { margin: 0; flex: 1 1 260px; font-size: 14px; }
+.site-foot { padding: 8px 16px 20px; color: var(--muted); font-size: 12px; }
+.site-foot p { margin: 0; max-width: 90ch; }
