@@ -32,12 +32,13 @@ test("recomendaciones: resultado conocido para «Tomato friends»", () => {
   const eco = window.CPLANT_DATA.examples.find(e => e.name === "Tomato friends").plants;
   const { good, bad } = m.recommendations(eco);
   // Lista de la versión de escritorio original con la BD revisada (docs/relaciones_cambios.csv):
-  // sale Parsley (contradicción resuelta a +1) y entran Beet y Sweetcorn (relaciones nuevas citadas).
+  // sale Parsley (contradicción resuelta a +1), entran Beet y Sweetcorn (relaciones nuevas citadas)
+  // y salen Melon y Watermelon (su "favorece el mildiu" se borró por no fiable).
   assert.deepStrictEqual(bad.map(r => en(r.id)).sort(), ["Angelica", "Anise", "Apricot", "Asparagus",
     "Aubergine", "Beet", "Broad bean", "Broccoli", "Brussels sprouts", "Cabbage", "Caraway", "Cauliflower", "Clover",
     "Cucumber", "Dill", "Dwarf french bean", "Fennel", "Florence fennel", "Globe artichoke", "Kale", "Kohlrabi",
-    "Lovage", "Marjoram", "Marrow, courgette", "Melon", "Pea", "Potato", "Pumpkin", "Rue",
-    "Runner bean", "Soya bean", "Squash", "Strawberry", "Sweetcorn,Maize", "Tansy", "Walnut", "Watermelon", "Wormwood"]);
+    "Lovage", "Marjoram", "Marrow, courgette", "Pea", "Potato", "Pumpkin", "Rue",
+    "Runner bean", "Soya bean", "Squash", "Strawberry", "Sweetcorn,Maize", "Tansy", "Walnut", "Wormwood"]);
   assert.strictEqual(good.length, 47);
 });
 

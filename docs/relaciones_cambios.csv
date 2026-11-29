@@ -531,21 +531,21 @@ confirmada por fuente,Cabbage,Celery,+1 Reported benefit; reason not recorded [u
 nueva,"Sweetcorn,Maize",Celery,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 nueva,Dwarf french bean,Carrot,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 confirmada por fuente,Flax,Carrot,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
-conflicto (sin cambios),Parsnip,Carrot,+1 Sacrificially attracts carrot blossom moth,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Radish,Carrot,+1 Improves carrot health,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Parsnip,Carrot,+1 Sacrificially attracts carrot blossom moth,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Radish,Carrot,+1 Improves carrot health,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 confirmada por fuente,Radish,Lettuce,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 confirmada por fuente,Beet,Lettuce,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 nueva,Kohlrabi,Lettuce,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 confirmada por fuente,Carrot,Lettuce,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 confirmada por fuente,Cucumber,Lettuce,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 confirmada por fuente,Strawberry,Lettuce,+2 Reported benefit; reason not recorded [unverified],+2 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
-conflicto (sin cambios),Broccoli,Lettuce,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Broccoli,Lettuce,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
 confirmada por fuente,Thyme,Lettuce,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 nueva,Nasturtium,Lettuce,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Celery,Lettuce,+1 Reported benefit; reason not recorded,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Celery,Lettuce,+1 Reported benefit; reason not recorded,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 nueva,Cabbage,Lettuce,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Parsley,Lettuce,+1 Reported benefit; reason not recorded,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Lettuce,Broccoli,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Parsley,Lettuce,+1 Reported benefit; reason not recorded,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Lettuce,Broccoli,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Clover,Leek,,+1 Fixes nitrogen that neighbours and the following crop can use,extension,umn
 nueva,Leek,Swiss chard,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 confirmada por fuente,Beet,Onion,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
@@ -580,14 +580,14 @@ nueva,Radish,Aubergine,,+1 Listed as a good companion; mechanism not described,t
 confirmada por fuente,Radish,Pea,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 nueva,Radish,Climbing french bean,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 confirmada por fuente,Strawberry,Spinach,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
-conflicto (sin cambios),Spinach,Broccoli,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Spinach,Brussels sprouts,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Spinach,Cabbage,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Spinach,Cauliflower,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Spinach,Broccoli,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Spinach,Brussels sprouts,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Spinach,Cabbage,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Spinach,Cauliflower,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Spinach,Chinese cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Spinach,Early cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Spinach,Kale,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Spinach,Kohlrabi,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Spinach,Kohlrabi,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
 confirmada por fuente,Swiss chard,Broccoli,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 nueva,Swiss chard,Brussels sprouts,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Swiss chard,Cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
@@ -607,11 +607,11 @@ nueva,Aubergine,Tomato,,+1 Listed as a good companion; mechanism not described,t
 nueva,Okra,Tomato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 confirmada por fuente,Sage,Tomato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 confirmada por fuente,Thyme,Tomato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
-conflicto (sin cambios),Cucumber,Tomato,-1 Encourages blight,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Squash,Tomato,-1 Encourages blight,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Cucumber,Tomato,-1 Encourages blight,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Squash,Tomato,-1 Encourages blight,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,"Sweetcorn,Maize",Tomato,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 nueva,Beet,Tomato,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Rosemary,Tomato,+1 Reported benefit; reason not recorded,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Rosemary,Tomato,+1 Reported benefit; reason not recorded,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 nueva,Pea,Tomato,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 confirmada por fuente,Pea,Turnip,+1 Discourages aphids [traditional],+1 Fixes nitrogen that neighbours and the following crop can use [extension],extension,umn
 confirmada por fuente,Parsley,Asparagus,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
@@ -624,7 +624,7 @@ confirmada por fuente,Onion,Asparagus,-1 Reported harm; reason not recorded [unv
 confirmada por fuente,Garlic,Asparagus,-1 Reported harm; reason not recorded [unverified],-1 Listed as a plant to avoid; mechanism not described [traditional],traditional,wikipedia
 nueva,Potato,Asparagus,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 confirmada por fuente,Beet,Broccoli,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
-conflicto (sin cambios),Tomato,Broccoli,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Tomato,Broccoli,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Turnip,Broccoli,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Clover,Broccoli,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 confirmada por fuente,Clover,Brussels sprouts,+1 Fixes nitrogen that neighbours and the following crop can use [traditional],+1 Fixes nitrogen that neighbours and the following crop can use [extension],extension,umn
@@ -632,7 +632,7 @@ confirmada por fuente,Clover,Cabbage,+1 Fixes nitrogen that neighbours and the f
 nueva,Beet,Cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Marigold,Cauliflower,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Sunflower,Cauliflower,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
-conflicto (sin cambios),Nasturtium,Cauliflower,+1 Deter whitefly,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Nasturtium,Cauliflower,+1 Deter whitefly,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 nueva,Peanut,"Sweetcorn,Maize",,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 confirmada por fuente,Cucumber,"Sweetcorn,Maize",+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 nueva,Clover,"Sweetcorn,Maize",,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
@@ -684,3 +684,14 @@ nueva,Lovage,Dwarf french bean,,+1 Flowers attract hoverflies and other predator
 nueva,Lovage,Climbing french bean,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
 nueva,Lovage,Runner bean,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
 nueva,Lovage,Broad bean,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+borrada (no fiable),Cucumber,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),"Marrow, courgette",Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Melon,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Pumpkin,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Squash,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Watermelon,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Raspberry,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),"Marrow, courgette",Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Melon,Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Pumpkin,Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Watermelon,Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight

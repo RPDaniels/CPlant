@@ -18,8 +18,8 @@ Cada relación tiene ahora dos campos nuevos: `LK_CONFIDENCE` y `LK_SOURCE`. Las
 |---|---|---|
 | `research` | Hay ensayos de campo citados por un servicio de extensión agraria universitario | 41 |
 | `extension` | El mecanismo y el par concreto aparecen en una guía de extensión (UMN, RHS, Penn State, Wisconsin) | 57 |
-| `traditional` | Lo recogen listas de horticultura tradicional, o el dataset original con un motivo concreto | 854 |
-| `unverified` | Sólo está en el dataset original, sin motivo ni fuente localizada | 676 |
+| `traditional` | Lo recogen listas de horticultura tradicional, o el dataset original con un motivo concreto | 838 |
+| `unverified` | Sólo está en el dataset original, sin motivo ni fuente localizada | 665 |
 
 Una regla genérica, como "las caléndulas reducen nematodos" aplicada a cualquier planta, nunca pasa de `traditional`. La fuente respalda el mecanismo, no ese par concreto. Sólo los pares que la fuente nombra suben a `extension` o `research`.
 
@@ -43,11 +43,13 @@ Una regla genérica, como "las caléndulas reducen nematodos" aplicada a cualqui
 | Contradicciones +1/−1 resueltas | 22 |
 | Dirección corregida (estaba invertida) | 11 |
 | Signo corregido por una fuente de extensión | 2 |
+| Borradas por conflicto entre el dataset y Wikipedia sin fuente que desempate | 16 |
+| Borradas por no fiables ("favorece el mildiu" en plantas que no son solanáceas) | 11 |
 | Relaciones huérfanas borradas (plantas o tipos inexistentes) | 15 |
 | Duplicado invertido borrado | 1 |
 | Descripción incoherente retirada | 1 |
 
-Antes había 1482 relaciones. 1110 de ellas, también las perjudiciales, tenían el motivo "Unknown advantage". Ahora hay 1628. A las 676 que siguen sin fuente ya no se les llama "ventaja": se muestran como "beneficio citado / perjuicio citado; motivo no registrado".
+Antes había 1482 relaciones. 1110 de ellas, también las perjudiciales, tenían el motivo "Unknown advantage". Ahora hay 1601. A las 665 que siguen sin fuente ya no se les llama "ventaja": se muestran como "beneficio citado / perjuicio citado; motivo no registrado".
 
 ### Las 22 contradicciones
 
@@ -69,22 +71,25 @@ Antes había 1482 relaciones. 1110 de ellas, también las perjudiciales, tenían
 - **Ruibarbo → brasicáceas, berenjena; chalota → manzano, fresa**: el sentido estaba invertido. Es el ruibarbo el que se usa contra la hernia de la col, no al revés.
 - **Nombres**: se corrigen algunos nombres españoles duplicados o erróneos (Chalota, Calabaza larga, Hierbabuena, Hisopillo, Zarzamora, Morera, Tagete mexicano), latines y grupos.
 
-## Pendiente de decidir (Rafa)
+## Relaciones borradas por no fiables (decisión de Rafa, 29-11-2026)
 
-Hay **16 conflictos** en los que el dataset original y Wikipedia se contradicen y ninguna fuente de extensión desempata. Se han dejado como estaban; están en el CSV con la acción `conflicto (sin cambios)`. Los principales son:
+**16 conflictos.** El dataset original y Wikipedia decían lo contrario, y ninguna fuente de extensión desempataba. Se han borrado las dos versiones, así que el par queda sin relación. Son:
 
-- Chirivía y rábano → zanahoria: el original da +1 y Wikipedia −1.
-- Espinaca → brasicáceas: el original da −1 y Wikipedia +1.
-- Pepino y calabaza → tomate "Encourages blight": el original da −1 y Wikipedia +1.
-- Romero → tomate: el original da +1 y Wikipedia −1.
-- Capuchina → coliflor: el original da +1 y Wikipedia −1.
-- Brócoli ↔ lechuga y tomate → brócoli: el original da −1 y Wikipedia +1.
+- chirivía y rábano → zanahoria;
+- brócoli, apio y perejil → lechuga;
+- lechuga, espinaca y tomate → brócoli;
+- espinaca → coles de Bruselas, col, coliflor y colinabo;
+- pepino, calabaza y romero → tomate;
+- capuchina → coliflor.
 
-**Afirmaciones dudosas que no he podido refutar con una fuente:**
+**13 relaciones "Encourages blight" (favorece el mildiu)** de cucurbitáceas y frambuesa hacia tomate y patata. El mildiu de tomate y patata (*Phytophthora infestans*) sólo ataca solanáceas ([RHS](https://www.rhs.org.uk/disease/tomato-blight)). Dos de ellas (pepino y calabaza → tomate) ya estaban entre los conflictos, así que el CSV registra 11 aquí.
 
-- 13 relaciones de cucurbitáceas con el motivo "Encourages blight" (favorece el mildiu). El mildiu de tomate y patata (*Phytophthora infestans*) sólo ataca solanáceas. Las cucurbitáceas tienen su propio mildiu, que no pasa al tomate. Probablemente es un error del dataset original, pero no tengo una fuente que diga "pepino junto a tomate no favorece el mildiu", así que no lo he tocado.
+Cada borrado está en el CSV con la acción `borrada (conflicto entre fuentes)` o `borrada (no fiable)`.
+
+**Pendiente:**
+
 - El nogal de la BD es *Juglans regia*, que produce bastante menos juglona que el nogal negro (*J. nigra*), al que se refiere la fuente de Wisconsin. Los perjuicios del nogal probablemente están exagerados para el nogal común.
-- Quedan 676 relaciones `unverified` (511 positivas y 165 negativas). En la web se ven con línea discontinua y se pueden ocultar con el filtro "Mostrar relaciones".
+- Quedan 665 relaciones `unverified` (508 positivas y 157 negativas): sólo están en el dataset original, sin fuente. En la web se ven con línea discontinua y se pueden ocultar con el filtro "Mostrar relaciones".
 
 ## En la web
 

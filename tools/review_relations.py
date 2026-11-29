@@ -185,6 +185,7 @@ STRONG_AROMATIC = ["Rosemary", "Sage", "Thyme", "Rue"]
 VERTICILLIUM_HOSTS = ["Tomato", "Potato", "Aubergine", "Sweet pepper", "Chilli pepper", "Melon", "Okra", "Mint",
                       "Rose", "Chrysanthemum", "Raspberry", "Blackberry"]
 ANY = None  # comodín
+SOLANACEAE = ["Tomato", "Potato", "Aubergine", "Sweet pepper", "Chilli pepper"]
 
 # ---------------------------------------------------------------- reglas para motivos desconocidos
 # (afecta, afectadas, signo, motivo, confianza, fuente). Gana la primera que coincide.
@@ -555,10 +556,11 @@ class Review:
                 self.c.execute("UPDATE LINK SET LK_TYPE=? WHERE LK_ID=?", (self.type_id(key, sign), lid))
 
     def add(self):
+        conflicts = set()   # pares borrados por conflicto: no se vuelven a crear desde otra regla
         for comps, prims, sign, key, conf, src, strength in ADD:
             for comp in self.expand(comps):
                 for prim in self.expand(prims):
-                    if comp == prim:
+                    if comp == prim or (prim, comp) in conflicts:
                         continue
                     rows = self.links(prim, comp)
                     tid = self.type_id(key, sign)
@@ -576,7 +578,11 @@ class Review:
                             self.record("signo corregido por fuente", comp, prim, f"{r[1]:+d} {self.desc(r[2])}",
                                         f"{sign * strength:+d} {R[key][0]}", conf, src)
                             continue
-                        self.record("conflicto (sin cambios)", comp, prim, f"{r[1]:+d} {self.desc(r[2])}",
+                        # El dataset y la fuente se contradicen y nada desempata: no es fiable, se borra
+                        # (decisión de Rafa, 2026-11-29).
+                        self.c.execute("DELETE FROM LINK WHERE LK_ID=?", (r[0],))
+                        conflicts.add((prim, comp))
+                        self.record("borrada (conflicto entre fuentes)", comp, prim, f"{r[1]:+d} {self.desc(r[2])}",
                                     f"la fuente dice {sign:+d} {R[key][0]}", conf, src)
                         continue
                     old_conf = r[3] or "unverified"
@@ -600,6 +606,19 @@ class Review:
         for name, parent in PARENT_FIXES.items():
             self.c.execute("UPDATE NODE SET ND_PARENT = ? WHERE ND_NAME = ?", (parent, name))
 
+    def remove_unreliable(self):
+        """"Favorece el mildiu" en plantas que no son solanáceas: el mildiu de tomate y patata
+        (Phytophthora infestans) sólo ataca solanáceas, así que esa relación no se sostiene."""
+        rows = self.c.execute(
+            "SELECT LK_ID, LK_PRIM, LK_COMPANION, LK_STRENGTH FROM LINK JOIN LINK_TYPES ON LT_ID = LK_TYPE "
+            "WHERE LT_DESCRIPTION IN ('Encourages blight', 'Favorece el mildiu') AND LK_SOURCE = 'cplant'").fetchall()
+        for lid, prim, comp, strength in rows:
+            if self.names.get(comp) in SOLANACEAE:
+                continue
+            self.c.execute("DELETE FROM LINK WHERE LK_ID=?", (lid,))
+            self.record("borrada (no fiable)", comp, prim, f"{strength:+d} Encourages blight",
+                        "el mildiu de tomate y patata sólo ataca solanáceas", "", "rhs-blight")
+
     def run(self):
         if self.already_applied():
             return False
@@ -611,6 +630,7 @@ class Review:
             self.reverse()
             self.explain_unknown()
             self.add()
+            self.remove_unreliable()
             self.names_fix()
             # Tipos que ya no usa ninguna relación
             self.c.execute("DELETE FROM LINK_TYPES WHERE LT_ID NOT IN (SELECT LK_TYPE FROM LINK)")
