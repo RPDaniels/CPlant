@@ -1,4 +1,4 @@
-// node --test web/tests
+// node --test web/tests/*.test.js
 const test = require("node:test");
 const assert = require("node:assert");
 const path = require("node:path");
@@ -30,14 +30,33 @@ test("recomendaciones: mismo criterio que la versión de escritorio", () => {
 
 test("recomendaciones: resultado conocido para «Tomato friends»", () => {
   const eco = window.CPLANT_DATA.examples.find(e => e.name === "Tomato friends").plants;
-  const { bad } = m.recommendations(eco);
-  // Calculado con la versión de escritorio original (numpy) sobre la misma BD
-  assert.deepStrictEqual(bad.map(r => en(r.id)).sort(), ["Angelica", "Anise", "Apricot", "Asparagus",
-    "Aubergine", "Broad bean", "Broccoli", "Brussels sprouts", "Cabbage", "Caraway", "Cauliflower", "Clover",
-    "Cucumber", "Dill", "Dwarf french bean", "Fennel", "Florence fennel", "Globe artichoke", "Kale", "Kohlrabi",
-    "Lovage", "Marjoram", "Marrow, courgette", "Melon", "Parsley", "Pea", "Potato", "Pumpkin", "Rue",
-    "Runner bean", "Soya bean", "Squash", "Strawberry", "Tansy", "Walnut", "Watermelon", "Wormwood"]);
-  assert.strictEqual(m.recommendations(eco).good.length, 42);
+  const { good, bad } = m.recommendations(eco);
+  // Mismo resultado que el algoritmo original de escritorio (numpy) sobre la BD revisada.
+  // Cada diferencia con la BD original está explicada en docs/relaciones_cambios.csv: por ejemplo,
+  // Cucumber, Squash y Marrow dejan de ser amenaza porque su perjuicio al tomate no se sostenía
+  // (mildiu) o las fuentes dicen lo contrario, y Apricot porque sólo era la copia inversa de otra.
+  assert.deepStrictEqual(bad.map(r => en(r.id)).sort(), ["Angelica", "Anise", "Aubergine", "Beet", "Broad bean",
+    "Broccoli", "Brussels sprouts", "Cabbage", "Caraway", "Cauliflower", "Clover", "Dill", "Dwarf french bean",
+    "Fennel", "Florence fennel", "Globe artichoke", "Kale", "Kohlrabi", "Lettuce", "Lovage", "Marjoram", "Pea",
+    "Potato", "Rue", "Runner bean", "Soya bean", "Sweetcorn,Maize", "Tansy", "Walnut", "Wormwood"]);
+  assert.strictEqual(good.length, 41);
+});
+
+test("recomendaciones: criterio sobre datos sintéticos", () => {
+  const syn = createModel({
+    plants: [1, 2, 3, 4].map(i => ({ id: i, en: "P" + i, es: "P" + i, lat: "", group: "" })),
+    types: { 1: ["Good", "Bueno", "Good"], 2: ["Bad", "Malo", "Bad"] },
+    // [afectada, afecta, fuerza, tipo, confianza, fuente]
+    links: [[1, 3, 1, 1, "research", "x"], [2, 3, 1, 1], [1, 4, 1, 1], [2, 4, -1, 2], [3, 1, -1, 2]],
+  });
+  const r = syn.recommendations([1, 2]);
+  assert.deepStrictEqual(r.good.map(g => g.id), [3]);
+  assert.deepStrictEqual(r.good[0].harmedBy, [1]);
+  assert.deepStrictEqual(r.bad.map(b => b.id), [4]);
+  syn.setMinConfidence("research");                  // sólo queda 3 -> 1
+  assert.deepStrictEqual(syn.recommendations([1, 2]).good.map(g => [g.id, g.helps]), [[3, [1]]]);
+  assert.strictEqual(syn.recommendations([1, 2]).bad.length, 0);
+  assert.strictEqual(syn.allLinks[1].conf, "unverified");
 });
 
 test("recomendaciones: avisa si un miembro perjudica al candidato", () => {
@@ -54,10 +73,34 @@ test("recomendaciones: avisa si un miembro perjudica al candidato", () => {
 test("grafo: relaciones sólo entre miembros y pares mixtos detectados", () => {
   const eco = [id("Basil"), id("Rue"), id("Sage")];
   for (const e of m.ecosystemEdges(eco)) assert.ok(eco.includes(e.from) && eco.includes(e.to));
-  // En la BD hay pares con una relación positiva y otra negativa: se marcan como "mixed"
-  const dup = m.links.find(l => m.links.some(o => o !== l && o.a === l.a && o.b === l.b && Math.sign(o.s) !== Math.sign(l.s)));
-  const edges = m.ecosystemEdges([dup.a, dup.b]);
-  assert.strictEqual(edges.find(e => e.from === dup.b && e.to === dup.a).kind, "mixed");
+  const syn = createModel({
+    plants: [1, 2].map(i => ({ id: i, en: "P" + i, es: "P" + i, lat: "", group: "" })),
+    types: { 1: ["Good", "Bueno", "Good"], 2: ["Bad", "Malo", "Bad"] },
+    links: [[1, 2, 1, 1, "traditional"], [1, 2, -1, 2, "extension"]],
+  });
+  const [e] = syn.ecosystemEdges([1, 2]);
+  assert.strictEqual(e.kind, "mixed");
+  assert.strictEqual(e.conf, "extension");
+});
+
+test("datos revisados: sin contradicciones ni pares repetidos, con procedencia", () => {
+  const pairs = new Map();
+  for (const l of m.allLinks) {
+    const k = l.a + ":" + l.b;
+    assert.ok(!pairs.has(k), `par repetido ${en(l.b)} -> ${en(l.a)}`);
+    pairs.set(k, l);
+    assert.ok(m.CONFIDENCE.includes(l.conf));
+    assert.ok(m.sources[l.src], `fuente desconocida ${l.src}`);
+    // Sólo el dataset original puede quedar sin verificar; lo citado de extensión o investigación tiene URL
+    if (l.conf === "unverified") assert.strictEqual(l.src, "cplant");
+    if (l.conf === "extension" || l.conf === "research") assert.ok(m.sources[l.src][1].startsWith("https://"));
+  }
+  for (const lv of m.CONFIDENCE) {
+    m.setMinConfidence(lv);
+    assert.ok(m.links.every(l => m.CONFIDENCE.indexOf(l.conf) >= m.CONFIDENCE.indexOf(lv)));
+  }
+  m.setMinConfidence("unverified");
+  assert.strictEqual(m.links.length, m.allLinks.length);
 });
 
 test("catálogo: estado de cada planta", () => {

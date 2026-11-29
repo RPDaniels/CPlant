@@ -7,29 +7,44 @@
 (function (root) {
   "use strict";
 
-  const UNKNOWN_TYPE_TEXT = "Unknown advantage";
+  // Niveles de confianza de cada relación (ver tools/review_relations.py)
+  const CONFIDENCE = ["unverified", "traditional", "extension", "research"];
 
-  function createModel(data) {
+  function createModel(data, options) {
     const plants = new Map(data.plants.map(p => [p.id, p]));
     const types = data.types;
-    const unknownTypes = new Set(
-      Object.keys(types).filter(k => types[k][0] === UNKNOWN_TYPE_TEXT).map(Number));
+    const sources = data.sources || {};
+    const isUnknownType = t => !!types[t] && (types[t][2] === "Unknown" || types[t][0] === "Unknown advantage");
 
-    const links = data.links.map(([a, b, s, t]) => ({ a, b, s, t, unknown: unknownTypes.has(t) }));
-    const affectedBy = new Map();  // a -> relaciones que recibe a
-    const affects = new Map();     // b -> relaciones que ejerce b
-    // Para las recomendaciones, si un par está repetido gana la última relación
-    // (mismo criterio que la versión de escritorio).
-    const pairLast = new Map();
-    for (const l of links) {
-      push(affectedBy, l.a, l);
-      push(affects, l.b, l);
-      pairLast.set(l.a + ":" + l.b, l.s);
-    }
+    const allLinks = data.links.map(([a, b, s, t, conf, src]) => ({
+      a, b, s, t,
+      conf: CONFIDENCE.includes(conf) ? conf : "unverified",
+      src: src || "cplant",
+      unknown: isUnknownType(t),
+    }));
+
+    let minConfidence = (options && options.minConfidence) || "unverified";
+    let links = [], affectedBy = new Map(), affects = new Map(), pairLast = new Map();
 
     function push(m, k, v) {
       const arr = m.get(k);
       if (arr) arr.push(v); else m.set(k, [v]);
+    }
+
+    /** Reconstruye los índices sólo con las relaciones de confianza >= nivel. */
+    function setMinConfidence(level) {
+      minConfidence = CONFIDENCE.includes(level) ? level : "unverified";
+      const min = CONFIDENCE.indexOf(minConfidence);
+      links = allLinks.filter(l => CONFIDENCE.indexOf(l.conf) >= min);
+      affectedBy = new Map(); affects = new Map(); pairLast = new Map();
+      // Para las recomendaciones, si un par está repetido gana la última relación
+      // (mismo criterio que la versión de escritorio).
+      for (const l of links) {
+        push(affectedBy, l.a, l);
+        push(affects, l.b, l);
+        pairLast.set(l.a + ":" + l.b, l.s);
+      }
+      api.links = links; api.affectedBy = affectedBy; api.affects = affects;
     }
 
     /** Relaciones entre miembros del ecosistema, agrupadas por par dirigido. */
@@ -50,6 +65,7 @@
         e.kind = pos && neg ? "mixed" : pos ? "good" : "bad";
         e.unknown = e.links.every(l => l.unknown);
         e.strength = Math.max(...e.links.map(l => Math.abs(l.s)));
+        e.conf = CONFIDENCE[Math.max(...e.links.map(l => CONFIDENCE.indexOf(l.conf)))];
       }
       return [...byPair.values()];
     }
@@ -113,19 +129,22 @@
       return {
         edges,
         good: count("good"), bad: count("bad"), mixed: count("mixed"),
-        unknown: edges.filter(e => e.unknown).length,
+        unknown: edges.filter(e => e.conf === "unverified").length,
         isolated: memberIds.filter(id => !linked.has(id)),
       };
     }
 
-    return {
-      plants, types, links, affectedBy, affects,
-      ecosystemEdges, recommendations, catalogStatus, summary,
+    const api = {
+      plants, types, sources, allLinks, CONFIDENCE,
+      ecosystemEdges, recommendations, catalogStatus, summary, setMinConfidence,
+      get minConfidence() { return minConfidence; },
       examples: data.examples || [],
     };
+    setMinConfidence(minConfidence);
+    return api;
   }
 
-  const api = { createModel };
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else root.CPlantCore = api;
+  const exported = { createModel, CONFIDENCE };
+  if (typeof module !== "undefined" && module.exports) module.exports = exported;
+  else root.CPlantCore = exported;
 })(typeof window !== "undefined" ? window : globalThis);

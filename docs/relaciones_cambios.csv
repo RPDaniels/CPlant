@@ -1,0 +1,1097 @@
+accion,afecta,afectada,antes,despues,confianza,fuente
+borrada (huérfana),-,-,15 relaciones a plantas o tipos inexistentes,,,
+contradicción resuelta,Southernwood,Broccoli,+1 Deters pests / -1 Reduces yield,"+1 Said to deter cabbage pests, but may reduce yield if planted too close",traditional,wikipedia
+contradicción resuelta,Southernwood,Brussels sprouts,+1 Deters pests / -1 Reduces yield,"+1 Said to deter cabbage pests, but may reduce yield if planted too close",traditional,wikipedia
+contradicción resuelta,Southernwood,Cabbage,+1 Deters pests / -1 Reduces yield,"+1 Said to deter cabbage pests, but may reduce yield if planted too close",traditional,wikipedia
+contradicción resuelta,Southernwood,Cauliflower,+1 Deters pests / -1 Reduces yield,"+1 Said to deter cabbage pests, but may reduce yield if planted too close",traditional,wikipedia
+contradicción resuelta,Southernwood,Chinese cabbage,+1 Deters pests / -1 Reduces yield,"+1 Said to deter cabbage pests, but may reduce yield if planted too close",traditional,wikipedia
+contradicción resuelta,Southernwood,Early cabbage,+1 Deters pests / -1 Reduces yield,"+1 Said to deter cabbage pests, but may reduce yield if planted too close",traditional,wikipedia
+contradicción resuelta,Southernwood,Kale,+1 Deters pests / -1 Reduces yield,"+1 Said to deter cabbage pests, but may reduce yield if planted too close",traditional,wikipedia
+contradicción resuelta,Southernwood,Kohlrabi,+1 Deters pests / -1 Reduces yield,"+1 Said to deter cabbage pests, but may reduce yield if planted too close",traditional,wikipedia
+contradicción resuelta,Southernwood,Turnip,+1 Deters pests / -1 Reduces yield,"+1 Said to deter cabbage pests, but may reduce yield if planted too close",traditional,wikipedia
+contradicción resuelta,Tomato,Brussels sprouts,+1 Deters flea beetle / -1 Attracts away cabbage white butterfly but disliked so scatter bits of leaf,-1 Disliked as a neighbour; scattered tomato leaves are said to deter flea beetle and cabbage white,traditional,wikipedia
+contradicción resuelta,Tomato,Cabbage,+1 Deters flea beetle / -1 Attracts away cabbage white butterfly but disliked so scatter bits of leaf,-1 Disliked as a neighbour; scattered tomato leaves are said to deter flea beetle and cabbage white,traditional,wikipedia
+contradicción resuelta,Tomato,Kohlrabi,+1 Deters flea beetle / -1 Attracts away cabbage white butterfly but disliked so scatter bits of leaf,-1 Disliked as a neighbour; scattered tomato leaves are said to deter flea beetle and cabbage white,traditional,wikipedia
+contradicción resuelta,Climbing french bean,Kohlrabi,+1 Discourages carrot root fly / -1 Disliked,-1 Climbing and French beans are reported to grow poorly with kohlrabi,traditional,wikipedia
+contradicción resuelta,Dwarf french bean,Kohlrabi,+1 Discourages carrot root fly / -1 Disliked,-1 Climbing and French beans are reported to grow poorly with kohlrabi,traditional,cplant
+contradicción resuelta,Broccoli,Runner bean,"+1 Mixed reports - some say good, some bad / -1 Mixed reports - some say good, some bad",-1 Mixed reports; climbing beans are usually listed to avoid brassicas,traditional,wikipedia
+contradicción resuelta,Brussels sprouts,Runner bean,"+1 Mixed reports - some say good, some bad / -1 Mixed reports - some say good, some bad",-1 Mixed reports; climbing beans are usually listed to avoid brassicas,traditional,wikipedia
+contradicción resuelta,Cabbage,Runner bean,"+1 Mixed reports - some say good, some bad / -1 Mixed reports - some say good, some bad",-1 Mixed reports; climbing beans are usually listed to avoid brassicas,traditional,wikipedia
+contradicción resuelta,Cauliflower,Runner bean,"+1 Mixed reports - some say good, some bad / -1 Mixed reports - some say good, some bad",-1 Mixed reports; climbing beans are usually listed to avoid brassicas,traditional,wikipedia
+contradicción resuelta,Parsley,Tomato,+1 Some varieties like it / -1 Some varieties dislike it,+1 Listed as a good companion; said to draw insects away from tomatoes,traditional,wikipedia
+contradicción resuelta,Dill,Carrot,+1 Discourages carrot root fly / -1 Disliked,-1 Same family: competes with carrots and can cross-pollinate,traditional,wikipedia
+contradicción resuelta,Walnut,Mint,+1 One of the few plants that grows under walnuts / -1 One of the few plants that grows under walnuts,+1 Tolerates walnut's juglone: one of the few plants that grows under walnuts,traditional,cplant
+contradicción resuelta,Onion,Strawberry,"+1 Reduces slugs, snails & mould / -1 Inhibits growth","+1 Reduces slugs, snails and mould",traditional,wikipedia
+dirección corregida,Rhubarb,Broccoli,Broccoli → Rhubarb,Rhubarb → Broccoli: Rhubarb leaves in planting holes are said to control clubroot,traditional,cplant
+dirección corregida,Rhubarb,Brussels sprouts,Brussels sprouts → Rhubarb,Rhubarb → Brussels sprouts: Rhubarb leaves in planting holes are said to control clubroot,traditional,cplant
+dirección corregida,Rhubarb,Cabbage,Cabbage → Rhubarb,Rhubarb → Cabbage: Rhubarb leaves in planting holes are said to control clubroot,traditional,cplant
+dirección corregida,Rhubarb,Cauliflower,Cauliflower → Rhubarb,Rhubarb → Cauliflower: Rhubarb leaves in planting holes are said to control clubroot,traditional,cplant
+dirección corregida,Rhubarb,Chinese cabbage,Chinese cabbage → Rhubarb,Rhubarb → Chinese cabbage: Rhubarb leaves in planting holes are said to control clubroot,traditional,cplant
+dirección corregida,Rhubarb,Kale,Kale → Rhubarb,Rhubarb → Kale: Rhubarb leaves in planting holes are said to control clubroot,traditional,cplant
+dirección corregida,Rhubarb,Kohlrabi,Kohlrabi → Rhubarb,Rhubarb → Kohlrabi: Rhubarb leaves in planting holes are said to control clubroot,traditional,cplant
+dirección corregida,Rhubarb,Mustard,Mustard → Rhubarb,Rhubarb → Mustard: Rhubarb leaves in planting holes are said to control clubroot,traditional,cplant
+dirección corregida,Rhubarb,Aubergine,Aubergine → Rhubarb,Rhubarb → Aubergine: Spraying an infusion of rhubarb leaves is said to control red spider mite,traditional,cplant
+"invertida duplicada, borrada",Rose,Rhubarb,+1 Spraying an infusion of rhubarb leaves controls blackspot and kills aphids,ya existe en el sentido correcto,,
+dirección corregida,Shallot,Apple,Apple → Shallot,Shallot → Apple: Said to be fungicidal due to its sulphur content,traditional,cplant
+dirección corregida,Shallot,Strawberry,Strawberry → Shallot,Shallot → Strawberry: Said to be fungicidal due to its sulphur content,traditional,cplant
+descripción incoherente retirada,Anise,Apricot,Confuses carrot root fly,Reported harm; reason not recorded,unverified,cplant
+motivo añadido,Broad bean,Chives,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Pea,Chives,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Runner bean,Chives,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Soya bean,Chives,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Carrot,Chives,Unknown advantage,Said to deter onion fly and leek moth,traditional,wikipedia
+motivo añadido,Broad bean,Garlic,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Dwarf french bean,Garlic,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Pea,Garlic,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Runner bean,Garlic,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Soya bean,Garlic,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Carrot,Garlic,Unknown advantage,Said to deter onion fly and leek moth,traditional,wikipedia
+motivo añadido,Broad bean,Leek,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Dwarf french bean,Leek,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Pea,Leek,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Runner bean,Leek,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Soya bean,Leek,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Carrot,Leek,Unknown advantage,Said to deter onion fly and leek moth,traditional,wikipedia
+motivo añadido,Dill,Leek,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Fennel,Leek,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Broad bean,Onion,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Dwarf french bean,Onion,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Pea,Onion,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Soya bean,Onion,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Parsnip,Onion,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Chamomile,Onion,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Dill,Onion,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Dwarf french bean,Broccoli,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Broccoli,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Broccoli,Unknown advantage,Climbing beans are reported to grow poorly with brassicas,traditional,wikipedia
+motivo añadido,Caraway,Broccoli,Unknown advantage,Aromatic plant said to confuse cabbage pests,traditional,wikipedia
+motivo añadido,Rue,Broccoli,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Sunflower,Broccoli,Unknown advantage,Sunflower residues are allelopathic to some crops,traditional,wikipedia
+motivo añadido,Strawberry,Broccoli,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Broad bean,Brussels sprouts,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Brussels sprouts,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Brussels sprouts,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Brussels sprouts,Unknown advantage,Climbing beans are reported to grow poorly with brassicas,traditional,wikipedia
+motivo añadido,Celeriac,Brussels sprouts,Unknown advantage,Aromatic plant said to confuse cabbage pests,traditional,wikipedia
+motivo añadido,Caraway,Brussels sprouts,Unknown advantage,Aromatic plant said to confuse cabbage pests,traditional,wikipedia
+motivo añadido,Rue,Brussels sprouts,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Sunflower,Brussels sprouts,Unknown advantage,Sunflower residues are allelopathic to some crops,traditional,wikipedia
+motivo añadido,Strawberry,Brussels sprouts,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Clover,Brussels sprouts,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Broad bean,Cabbage,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Cabbage,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Cabbage,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Cabbage,Unknown advantage,Climbing beans are reported to grow poorly with brassicas,traditional,wikipedia
+motivo añadido,Caraway,Cabbage,Unknown advantage,Aromatic plant said to confuse cabbage pests,traditional,wikipedia
+motivo añadido,Fennel,Cabbage,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Lavender,Cabbage,Unknown advantage,Aromatic plant said to confuse cabbage pests,traditional,wikipedia
+motivo añadido,Marjoram,Cabbage,Unknown advantage,Aromatic plant said to confuse cabbage pests,traditional,wikipedia
+motivo añadido,Rue,Cabbage,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Sunflower,Cabbage,Unknown advantage,Sunflower residues are allelopathic to some crops,traditional,wikipedia
+motivo añadido,Strawberry,Cabbage,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Clover,Cabbage,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Broad bean,Cauliflower,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Cauliflower,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Cauliflower,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Cauliflower,Unknown advantage,Climbing beans are reported to grow poorly with brassicas,traditional,wikipedia
+motivo añadido,Celeriac,Cauliflower,Unknown advantage,Aromatic plant said to confuse cabbage pests,traditional,wikipedia
+motivo añadido,Caraway,Cauliflower,Unknown advantage,Aromatic plant said to confuse cabbage pests,traditional,wikipedia
+motivo añadido,Strawberry,Cauliflower,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Clover,Cauliflower,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Broad bean,Chinese cabbage,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Chinese cabbage,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Early cabbage,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Early cabbage,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Early cabbage,Unknown advantage,Climbing beans are reported to grow poorly with brassicas,traditional,wikipedia
+motivo añadido,Rue,Early cabbage,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Strawberry,Early cabbage,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Pea,Kale,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Swede,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Swede,Unknown advantage,Climbing beans are reported to grow poorly with brassicas,traditional,wikipedia
+motivo añadido,Catmint,Swede,Unknown advantage,Aromatic plant said to confuse cabbage pests,traditional,wikipedia
+motivo añadido,Broad bean,Kohlrabi,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Kohlrabi,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Kohlrabi,Unknown advantage,Climbing beans are reported to grow poorly with brassicas,traditional,wikipedia
+motivo añadido,Florence fennel,Kohlrabi,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Caraway,Kohlrabi,Unknown advantage,Aromatic plant said to confuse cabbage pests,traditional,wikipedia
+motivo añadido,Fennel,Kohlrabi,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Rue,Kohlrabi,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Strawberry,Kohlrabi,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Fennel,Turnip,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Sage,Turnip,Unknown advantage,Reduced diamondback moth and cabbage caterpillars in studies,research,umn
+motivo añadido,Thyme,Turnip,Unknown advantage,Reduced diamondback moth and cabbage caterpillars in studies,research,umn
+motivo añadido,Nasturtium,Turnip,Unknown advantage,Reduced cabbageworm and cabbage looper damage in an Iowa study,research,umn
+motivo añadido,Broad bean,Cucumber,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Climbing french bean,Cucumber,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Cucumber,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Cucumber,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Cucumber,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Potato,Cucumber,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Borage,Cucumber,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Dill,Cucumber,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Lovage,Cucumber,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Rosemary,Cucumber,Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,Sage,Cucumber,Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,Thyme,Cucumber,Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,Nasturtium,Cucumber,Unknown advantage,Reduces squash bug populations (supported by research),research,umn
+motivo añadido,Sunflower,Cucumber,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Yarrow,Cucumber,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Climbing french bean,"Marrow, courgette",Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,"Marrow, courgette",Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,"Marrow, courgette",Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,"Marrow, courgette",Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Potato,"Marrow, courgette",Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Borage,"Marrow, courgette",Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Fennel,"Marrow, courgette",Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Rosemary,"Marrow, courgette",Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,Rue,"Marrow, courgette",Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Sage,"Marrow, courgette",Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,Tansy,"Marrow, courgette",Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Thyme,"Marrow, courgette",Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,"Sweetcorn,Maize","Marrow, courgette",Unknown advantage,Three Sisters: maize shelters squash and is said to deter squash vine borer,extension,umn
+motivo añadido,Nasturtium,"Marrow, courgette",Unknown advantage,Reduces squash bug populations (supported by research),research,umn
+motivo añadido,Potato,Melon,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Peanut,Melon,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Nasturtium,Melon,Unknown advantage,Reduces squash bug populations (supported by research),research,umn
+motivo añadido,Sunflower,Melon,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Climbing french bean,Pumpkin,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Pumpkin,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Pumpkin,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Pumpkin,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Potato,Pumpkin,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Rosemary,Pumpkin,Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,Sage,Pumpkin,Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,Tansy,Pumpkin,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Thyme,Pumpkin,Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,"Sweetcorn,Maize",Pumpkin,Unknown advantage,Three Sisters: maize shelters squash and is said to deter squash vine borer,extension,umn
+motivo añadido,Nasturtium,Pumpkin,Unknown advantage,Reduces squash bug populations (supported by research),research,umn
+motivo añadido,Climbing french bean,Ridge cucumber,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Ridge cucumber,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Ridge cucumber,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Ridge cucumber,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Potato,Ridge cucumber,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Dill,Ridge cucumber,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Sage,Ridge cucumber,Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,Nasturtium,Ridge cucumber,Unknown advantage,Reduces squash bug populations (supported by research),research,umn
+motivo añadido,Climbing french bean,Squash,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Squash,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Squash,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Squash,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Potato,Squash,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Borage,Squash,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Fennel,Squash,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Rosemary,Squash,Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,Sage,Squash,Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,Thyme,Squash,Unknown advantage,Strong aromatic herbs are reported to hinder cucurbits,traditional,wikipedia
+motivo añadido,"Sweetcorn,Maize",Squash,Unknown advantage,Three Sisters: maize shelters squash and is said to deter squash vine borer,extension,umn
+motivo añadido,Nasturtium,Watermelon,Unknown advantage,Reduces squash bug populations (supported by research),research,umn
+motivo añadido,Chives,Broad bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Garlic,Broad bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Leek,Broad bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Onion,Broad bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Pea,Broad bean,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Florence fennel,Broad bean,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Borage,Broad bean,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Fennel,Broad bean,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Marigold,Broad bean,Unknown advantage,"Roots suppress root-knot nematodes (best grown densely, as a cover crop)",traditional,ifas-marigold
+motivo añadido,Florence fennel,Climbing french bean,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Fennel,Climbing french bean,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,"Sweetcorn,Maize",Climbing french bean,Unknown advantage,Three Sisters: maize stalks support climbing beans,extension,umn
+motivo añadido,Garlic,Dwarf french bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Leek,Dwarf french bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Onion,Dwarf french bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Pea,Dwarf french bean,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Soya bean,Dwarf french bean,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Florence fennel,Dwarf french bean,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Fennel,Dwarf french bean,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Summer savory,Dwarf french bean,Unknown advantage,Said to repel bean beetles,traditional,wikipedia
+motivo añadido,Winter savory,Dwarf french bean,Unknown advantage,Said to repel bean beetles,traditional,wikipedia
+motivo añadido,Marigold,Dwarf french bean,Unknown advantage,"Roots suppress root-knot nematodes (best grown densely, as a cover crop)",traditional,ifas-marigold
+motivo añadido,Chives,Runner bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Garlic,Runner bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Leek,Runner bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Kohlrabi,Runner bean,Unknown advantage,Climbing beans are reported to grow poorly with brassicas,traditional,wikipedia
+motivo añadido,Pea,Runner bean,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Beet,Runner bean,Unknown advantage,Climbing beans and beets are reported to stunt each other,traditional,wikipedia
+motivo añadido,Florence fennel,Runner bean,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Fennel,Runner bean,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Summer savory,Runner bean,Unknown advantage,Said to repel bean beetles,traditional,wikipedia
+motivo añadido,Winter savory,Runner bean,Unknown advantage,Said to repel bean beetles,traditional,wikipedia
+motivo añadido,Marigold,Runner bean,Unknown advantage,"Roots suppress root-knot nematodes (best grown densely, as a cover crop)",traditional,ifas-marigold
+motivo añadido,Sunflower,Runner bean,Unknown advantage,Sunflower residues are allelopathic to some crops,traditional,wikipedia
+motivo añadido,Chives,Pea,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Garlic,Pea,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Leek,Pea,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Onion,Pea,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Broad bean,Pea,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Pea,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Chamomile,Pea,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Marigold,Pea,Unknown advantage,"Roots suppress root-knot nematodes (best grown densely, as a cover crop)",traditional,ifas-marigold
+motivo añadido,Chives,Soya bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Garlic,Soya bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Leek,Soya bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Onion,Soya bean,Unknown advantage,Alliums and beans/peas are reported to stunt each other,traditional,wikipedia
+motivo añadido,Dwarf french bean,Soya bean,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Florence fennel,Soya bean,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Fennel,Soya bean,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Pea,Aubergine,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Broad bean,Potato,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Climbing french bean,Potato,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Potato,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Potato,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Potato,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Tomato,Potato,Unknown advantage,"Shares late blight (Phytophthora infestans), which spreads between them",extension,rhs-blight
+motivo añadido,Orache,Potato,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Chamomile,Potato,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Lavender,Potato,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Nasturtium,Potato,Unknown advantage,Trap crop that draws aphids away; attracts predatory insects,traditional,wikipedia
+motivo añadido,Apple,Potato,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Apricot,Potato,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Nectarine,Potato,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Dwarf french bean,Tomato,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Potato,Tomato,Unknown advantage,"Shares late blight (Phytophthora infestans), which spreads between them",extension,rhs-blight
+motivo añadido,Florence fennel,Tomato,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Dill,Tomato,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Fennel,Tomato,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Marigold,Asparagus,Unknown advantage,"Roots suppress root-knot nematodes (best grown densely, as a cover crop)",traditional,ifas-marigold
+motivo añadido,Broad bean,Beet,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Climbing french bean,Beet,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Beet,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Beet,Unknown advantage,Climbing beans and beets are reported to stunt each other,traditional,wikipedia
+motivo añadido,Soya bean,Beet,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Sunflower,Beet,Unknown advantage,Sunflower residues are allelopathic to some crops,traditional,wikipedia
+motivo añadido,Broad bean,Swiss chard,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Climbing french bean,Swiss chard,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Swiss chard,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Soya bean,Swiss chard,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dill,Swiss chard,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Hyssop,Swiss chard,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Garlic,Carrot,Unknown advantage,Strong scent masks carrots; said to deter carrot fly,traditional,wikipedia
+motivo añadido,Broad bean,Carrot,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Carrot,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Broad bean,Celeriac,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Climbing french bean,Celeriac,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Celeriac,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Celeriac,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Celeriac,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Soya bean,Celeriac,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Climbing french bean,Celery,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Celery,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Celery,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Soya bean,Celery,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dill,Celery,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Pea,Lettuce,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Parsnip,Lettuce,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Fennel,Lettuce,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Rue,Lettuce,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Lovage,Parsnip,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Pea,Radish,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Coriander,Radish,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Dill,Radish,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Nasturtium,Radish,Unknown advantage,Trap crop that draws aphids away; attracts predatory insects,traditional,wikipedia
+motivo añadido,Broad bean,Spinach,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Climbing french bean,Spinach,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Spinach,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Spinach,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Spinach,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Coriander,Spinach,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Dill,Spinach,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Nettle,Angelica,Unknown advantage,Said to strengthen neighbouring plants and deter aphids,traditional,wikipedia
+motivo añadido,Rue,Basil,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Marigold,Basil,Unknown advantage,"Roots suppress root-knot nematodes (best grown densely, as a cover crop)",traditional,ifas-marigold
+motivo añadido,Broad bean,Borage,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Caraway,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Chamomile,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Rue,Chamomile,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Broad bean,Chervil,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Chamomile,Chervil,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Rue,Chervil,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Anise,Coriander,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Fennel,Horehound,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Hyssop,Horehound,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Rue,Lavender,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Fennel,Lemon balm,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Rue,Lemon balm,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Parsnip,Lovage,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Broad bean,Marjoram,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Marjoram,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Marjoram,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Lavender,Marjoram,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Pea,Mint,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Bergamot,Mint,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Chamomile,Mint,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Nettle,Mint,Unknown advantage,Said to strengthen neighbouring plants and deter aphids,traditional,wikipedia
+motivo añadido,Broad bean,Rosemary,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Rosemary,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Rosemary,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Yarrow,Rosemary,Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Rue,Sage,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Catmint,Southernwood,Unknown advantage,Said to repel flea beetles,traditional,wikipedia
+motivo añadido,Broad bean,Summer savory,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Summer savory,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Summer savory,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Fennel,Tarragon,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Rue,Tarragon,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Broad bean,Thyme,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Thyme,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Catmint,Thyme,Unknown advantage,Said to repel flea beetles,traditional,wikipedia
+motivo añadido,Lavender,Thyme,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Broad bean,Winter savory,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Winter savory,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Winter savory,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Fennel,Wormwood,Unknown advantage,Allelopathic: inhibits most garden plants,traditional,wikipedia
+motivo añadido,Broad bean,Oats,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,"Marrow, courgette","Sweetcorn,Maize",Unknown advantage,"Three Sisters: squash leaves shade the soil, keep it moist and suppress weeds",extension,umn
+motivo añadido,Pumpkin,"Sweetcorn,Maize",Unknown advantage,"Three Sisters: squash leaves shade the soil, keep it moist and suppress weeds",extension,umn
+motivo añadido,Squash,"Sweetcorn,Maize",Unknown advantage,"Three Sisters: squash leaves shade the soil, keep it moist and suppress weeds",extension,umn
+motivo añadido,Dwarf french bean,"Sweetcorn,Maize",Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,"Sweetcorn,Maize",Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dill,"Sweetcorn,Maize",Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Sunflower,"Sweetcorn,Maize",Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Yarrow,"Sweetcorn,Maize",Unknown advantage,Flowers attract hoverflies and other predators of aphids,traditional,umn
+motivo añadido,Broad bean,Marigold,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Dwarf french bean,Marigold,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Pea,Marigold,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Marigold,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Tansy,Rose,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Marigold,Rose,Unknown advantage,"Roots suppress root-knot nematodes (best grown densely, as a cover crop)",traditional,ifas-marigold
+motivo añadido,Potato,Sunflower,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Rue,Yarrow,Unknown advantage,"Inhibits many herbs and vegetables (e.g. basil, sage)",traditional,wikipedia
+motivo añadido,Garlic,Apple,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Potato,Apple,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Tansy,Apple,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Clover,Apple,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Potato,Apricot,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Tansy,Apricot,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Nasturtium,Apricot,Unknown advantage,Trap crop that draws aphids away; attracts predatory insects,traditional,wikipedia
+motivo añadido,Garlic,Blackberry,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Tansy,Blackberry,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Lavender,Citrus fruits,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Tansy,Citrus fruits,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Marigold,Citrus fruits,Unknown advantage,"Roots suppress root-knot nematodes (best grown densely, as a cover crop)",traditional,ifas-marigold
+motivo añadido,Chives,Currant,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Garlic,Currant,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Garlic,Gooseberry,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Tansy,Gooseberry,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Chives,Grape,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Borage,Grape,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Hyssop,Grape,Unknown advantage,Said to stimulate grape growth,traditional,wikipedia
+motivo añadido,Tansy,Grape,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Onion,Nectarine,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Potato,Nectarine,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Chives,Peach,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Garlic,Peach,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Onion,Peach,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Garlic,Pear,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Tansy,Pear,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Nasturtium,Pear,Unknown advantage,Trap crop that draws aphids away; attracts predatory insects,traditional,wikipedia
+motivo añadido,Clover,Pear,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Garlic,Plum,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Garlic,Quince,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Garlic,Raspberry,Unknown advantage,Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+motivo añadido,Potato,Raspberry,Unknown advantage,Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+motivo añadido,Tansy,Raspberry,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+motivo añadido,Broccoli,Strawberry,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Brussels sprouts,Strawberry,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Cabbage,Strawberry,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Cauliflower,Strawberry,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Kohlrabi,Strawberry,Unknown advantage,Strawberries and brassicas are reported to hinder each other,traditional,wikipedia
+motivo añadido,Dwarf french bean,Strawberry,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Runner bean,Strawberry,Unknown advantage,Fixes nitrogen that neighbours and the following crop can use,traditional,umn
+motivo añadido,Borage,Strawberry,Unknown advantage,Flowers attract bees and other pollinators,traditional,umn
+motivo añadido,Tansy,Strawberry,Unknown advantage,"Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+confirmada por fuente,Sage,Brussels sprouts,+1 Repels cabbage white butterfly [traditional],+2 Reduced diamondback moth and cabbage caterpillars in studies [research],research,umn
+confirmada por fuente,Thyme,Brussels sprouts,+1 Repels cabbage white butterfly & whitefly [traditional],+2 Reduced diamondback moth and cabbage caterpillars in studies [research],research,umn
+confirmada por fuente,Thyme,Broccoli,+1 Repels cabbage white butterfly & whitefly [traditional],+2 Reduced cabbageworm and cabbage looper damage in an Iowa study [research],research,umn
+confirmada por fuente,Onion,Broccoli,+1 Reported benefit; reason not recorded [unverified],+2 Reduced cabbageworm and cabbage looper damage in an Iowa study [research],research,umn
+confirmada por fuente,Nasturtium,Broccoli,+1 Deter whitefly [traditional],+2 Reduced cabbageworm and cabbage looper damage in an Iowa study [research],research,umn
+nueva,Marigold,Cabbage,,+2 Reduced cabbageworm and cabbage looper damage in an Iowa study,research,umn
+confirmada por fuente,Onion,Cabbage,+1 Reported benefit; reason not recorded [unverified],+2 Reduced cabbageworm and cabbage looper damage in an Iowa study [research],research,umn
+confirmada por fuente,Nasturtium,Cabbage,+1 Deter whitefly [traditional],+2 Reduced cabbageworm and cabbage looper damage in an Iowa study [research],research,umn
+nueva,Mustard,Broccoli,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Mustard,Cabbage,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Mustard,Cauliflower,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Mustard,Kale,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Mustard,Brussels sprouts,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Mustard,Kohlrabi,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Mustard,Red cabbage,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Chinese cabbage,Broccoli,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Chinese cabbage,Cabbage,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Chinese cabbage,Cauliflower,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Chinese cabbage,Kale,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+confirmada por fuente,Chinese cabbage,Brussels sprouts,+1 Reported benefit; reason not recorded [unverified],+2 Trap crop: draws flea beetles away from other brassicas (research) [research],research,umn
+nueva,Chinese cabbage,Kohlrabi,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+nueva,Chinese cabbage,Red cabbage,,+2 Trap crop: draws flea beetles away from other brassicas (research),research,umn
+confirmada por fuente,Nasturtium,Squash,+1 Sacrificially attract aphids [traditional],+2 Reduces squash bug populations (supported by research) [research],research,umn
+nueva,Marigold,"Marrow, courgette",,+2 Reduced squash bug and cucumber beetle damage in an Iowa study,research,umn
+nueva,Marigold,Pumpkin,,+2 Reduced squash bug and cucumber beetle damage in an Iowa study,research,umn
+nueva,Marigold,Squash,,+2 Reduced squash bug and cucumber beetle damage in an Iowa study,research,umn
+nueva,Marigold,Cucumber,,+2 Reduced squash bug and cucumber beetle damage in an Iowa study,research,umn
+confirmada por fuente,Basil,Tomato,+1 Discourages aphids [traditional],+1 Reduced thrips on tomato in a few studies; flavour effect unproven [research],research,umn
+signo corregido por fuente,"Sweetcorn,Maize",Runner bean,-1 Reported harm; reason not recorded,+2 Three Sisters: maize stalks support climbing beans,extension,umn
+confirmada por fuente,Climbing french bean,"Sweetcorn,Maize",+1 Protect from corn armyworms [traditional],+2 Fixes nitrogen that neighbours and the following crop can use [extension],extension,umn
+confirmada por fuente,Runner bean,"Sweetcorn,Maize",+1 Protect from corn armyworms [traditional],+2 Fixes nitrogen that neighbours and the following crop can use [extension],extension,umn
+nueva,Walnut,Tomato,,"-2 Walnut roots release juglone, toxic to nightshades and apples (strongest in black walnut)",extension,wisc-walnut
+nueva,Walnut,Potato,,"-2 Walnut roots release juglone, toxic to nightshades and apples (strongest in black walnut)",extension,wisc-walnut
+nueva,Walnut,Aubergine,,"-2 Walnut roots release juglone, toxic to nightshades and apples (strongest in black walnut)",extension,wisc-walnut
+nueva,Walnut,Sweet pepper,,"-2 Walnut roots release juglone, toxic to nightshades and apples (strongest in black walnut)",extension,wisc-walnut
+nueva,Walnut,Chilli pepper,,"-2 Walnut roots release juglone, toxic to nightshades and apples (strongest in black walnut)",extension,wisc-walnut
+nueva,Walnut,Apple,,"-2 Walnut roots release juglone, toxic to nightshades and apples (strongest in black walnut)",extension,wisc-walnut
+nueva,Tomato,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+signo corregido por fuente,Potato,Strawberry,+1 Reported benefit; reason not recorded,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+nueva,Aubergine,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+nueva,Sweet pepper,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+nueva,Chilli pepper,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+nueva,Melon,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+nueva,Okra,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+nueva,Mint,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+nueva,Rose,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+nueva,Chrysanthemum,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+nueva,Raspberry,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+nueva,Blackberry,Strawberry,,"-1 Host of Verticillium wilt, which also infects strawberries",extension,psu-verticillium
+confirmada por fuente,Marigold,Tomato,+1 Repels nematodes & whitefly [traditional],"+1 Roots suppress root-knot nematodes (best grown densely, as a cover crop) [research]",research,ifas-marigold
+confirmada por fuente,Marigold,Potato,+1 Kills eelworms [traditional],"+1 Roots suppress root-knot nematodes (best grown densely, as a cover crop) [research]",research,ifas-marigold
+nueva,Marigold,Aubergine,,"+1 Roots suppress root-knot nematodes (best grown densely, as a cover crop)",research,ifas-marigold
+nueva,Marigold,Sweet pepper,,"+1 Roots suppress root-knot nematodes (best grown densely, as a cover crop)",research,ifas-marigold
+nueva,Radish,Squash,,+1 Said to repel cucumber beetles,traditional,wikipedia
+confirmada por fuente,Radish,Pumpkin,+1 Reported benefit; reason not recorded [unverified],+1 Said to repel cucumber beetles [traditional],traditional,wikipedia
+nueva,Catmint,Aubergine,,+1 Said to repel flea beetles,traditional,wikipedia
+confirmada por fuente,Celery,Dwarf french bean,+1 Reported benefit; reason not recorded [unverified],+1 Said to repel whitefly [traditional],traditional,wikipedia
+nueva,Celery,Cucumber,,+1 Said to repel whitefly,traditional,wikipedia
+nueva,Nettle,Broccoli,,+1 Said to strengthen neighbouring plants and deter aphids,traditional,wikipedia
+nueva,Nettle,Chamomile,,+1 Said to strengthen neighbouring plants and deter aphids,traditional,wikipedia
+nueva,Nettle,Valerian,,+1 Said to strengthen neighbouring plants and deter aphids,traditional,wikipedia
+nueva,Nettle,Marjoram,,+1 Said to strengthen neighbouring plants and deter aphids,traditional,wikipedia
+nueva,Nettle,Sage,,+1 Said to strengthen neighbouring plants and deter aphids,traditional,wikipedia
+nueva,Tansy,Squash,,"+1 Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+nueva,Tansy,"Sweetcorn,Maize",,"+1 Said to repel many insect pests (ants, beetles, squash bugs)",traditional,wikipedia
+nueva,Sunflower,Chilli pepper,,+1 Shelters beneficial insects that control thrips,traditional,wikipedia
+nueva,Sunflower,Sweet pepper,,+1 Shelters beneficial insects that control thrips,traditional,wikipedia
+nueva,Sunflower,Soya bean,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Sunflower,Tomato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Sunflower,Climbing french bean,,-1 Sunflower residues are allelopathic to some crops,traditional,wikipedia
+nueva,Chilli pepper,Apricot,,-1 Peppers can carry a fungus (Verticillium) that infects apricot trees,traditional,wikipedia
+nueva,Sweet pepper,Apricot,,-1 Peppers can carry a fungus (Verticillium) that infects apricot trees,traditional,wikipedia
+confirmada por fuente,Borage,Strawberry,+1 Flowers attract bees and other pollinators [traditional],+1 Flowers attract bees and other pollinators [extension],extension,umn
+confirmada por fuente,Borage,Tomato,+1 Reduces tomato hornworm [traditional],+1 Flowers attract bees and other pollinators [extension],extension,umn
+nueva,Borage,Cabbage,,+1 Flowers attract bees and other pollinators,extension,umn
+confirmada por fuente,Borage,Squash,+1 Flowers attract bees and other pollinators [traditional],+1 Flowers attract bees and other pollinators [extension],extension,umn
+confirmada por fuente,Borage,Cucumber,+1 Flowers attract bees and other pollinators [traditional],+1 Flowers attract bees and other pollinators [extension],extension,umn
+nueva,Borage,Dwarf french bean,,+1 Flowers attract bees and other pollinators,extension,umn
+confirmada por fuente,Dill,Lettuce,+1 Discourages aphids [traditional],+1 Flowers attract hoverflies and other predators of aphids [extension],extension,umn
+confirmada por fuente,Dill,Cabbage,+1 Repels cabbage white butterfly [traditional],+1 Flowers attract hoverflies and other predators of aphids [extension],extension,umn
+confirmada por fuente,Dill,Tomato,+1 Flowers attract hoverflies and other predators of aphids [traditional],+1 Flowers attract hoverflies and other predators of aphids [extension],extension,umn
+nueva,Coriander,Lettuce,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+nueva,Coriander,Cabbage,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+nueva,Coriander,Tomato,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+nueva,Yarrow,Lettuce,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+nueva,Yarrow,Cabbage,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+nueva,Yarrow,Tomato,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+confirmada por fuente,Chamomile,Cabbage,+1 Repels cabbage white butterfly [traditional],+1 Flowers attract hoverflies and other predators of aphids [extension],extension,umn
+confirmada por fuente,Chamomile,Onion,+1 Flowers attract hoverflies and other predators of aphids [traditional],+1 Flowers attract hoverflies and other predators of aphids [extension],extension,umn
+nueva,Chamomile,Cucumber,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+nueva,Caraway,Strawberry,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+nueva,Caraway,Dill,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Dill,Caraway,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Fennel,Dill,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Dill,Fennel,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Carrot,Shallot,,+1 Said to deter onion fly and leek moth,traditional,wikipedia
+nueva,Leek,Apple,,+1 Said to deter aphids and fungal diseases such as apple scab,traditional,wikipedia
+nueva,Comfrey,Apple,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Southernwood,Apple,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Strawberry,Blueberry,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Clover,Blueberry,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Bay,Blueberry,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Yarrow,Blueberry,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Tomato,Blueberry,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Chamomile,Melon,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Summer savory,Melon,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Basil,Grape,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Clover,Grape,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Pea,Grape,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Blackberry,Grape,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Mustard,Grape,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Cabbage,Grape,-1 Reported harm; reason not recorded [unverified],-1 Listed as a plant to avoid; mechanism not described [traditional],traditional,wikipedia
+nueva,Garlic,Grape,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+confirmada por fuente,Radish,Grape,-1 Reported harm; reason not recorded [unverified],-1 Listed as a plant to avoid; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Kohlrabi,Beet,+2 Reported benefit; reason not recorded [unverified],+2 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Catmint,Beet,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Garlic,Beet,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Mint,Beet,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Kohlrabi,Cucumber,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Beet,Cucumber,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Carrot,Cucumber,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Onion,Cucumber,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Garlic,Cucumber,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Amaranth,Cucumber,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Leek,Celery,+2 Reported benefit; reason not recorded [unverified],+2 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Tomato,Celery,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Cauliflower,Celery,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Cabbage,Celery,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,"Sweetcorn,Maize",Celery,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Dwarf french bean,Carrot,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Flax,Carrot,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+borrada (conflicto entre fuentes),Parsnip,Carrot,+1 Sacrificially attracts carrot blossom moth,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Radish,Carrot,+1 Improves carrot health,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+confirmada por fuente,Radish,Lettuce,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Beet,Lettuce,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Kohlrabi,Lettuce,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Carrot,Lettuce,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Cucumber,Lettuce,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Strawberry,Lettuce,+2 Reported benefit; reason not recorded [unverified],+2 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+borrada (conflicto entre fuentes),Broccoli,Lettuce,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Thyme,Lettuce,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Nasturtium,Lettuce,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Celery,Lettuce,+1 Reported benefit; reason not recorded,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Cabbage,Lettuce,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+conflicto resuelto por fuentes,Parsley,Lettuce,+1 Reported benefit; reason not recorded,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia)",traditional,ucanr-tulare
+borrada (conflicto entre fuentes),Lettuce,Broccoli,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Clover,Leek,,+1 Fixes nitrogen that neighbours and the following crop can use,extension,umn
+nueva,Leek,Swiss chard,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+confirmada por fuente,Beet,Onion,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Lettuce,Onion,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Strawberry,Onion,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Summer savory,Onion,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Tomato,Chilli pepper,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Tomato,Sweet pepper,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Okra,Chilli pepper,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Okra,Sweet pepper,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Onion,Chilli pepper,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Onion,Sweet pepper,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Mustard,Chilli pepper,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Mustard,Sweet pepper,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Kale,Chilli pepper,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Kale,Sweet pepper,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Cabbage,Chilli pepper,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Cabbage,Sweet pepper,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Brussels sprouts,Chilli pepper,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Brussels sprouts,Sweet pepper,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+confirmada por fuente,Deadnettle,Potato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Thyme,Potato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Clover,Potato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Carrot,Potato,,-1 Reported to compete with potatoes or share their pests and diseases,traditional,wikipedia
+nueva,Catmint,"Marrow, courgette",,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Catmint,Pumpkin,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Catmint,Squash,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Radish,"Marrow, courgette",,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Borage,Pumpkin,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Lettuce,Radish,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Radish,Aubergine,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Radish,Pea,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Radish,Climbing french bean,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Strawberry,Spinach,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+conflicto resuelto por fuentes,Spinach,Broccoli,-1 Reported harm; reason not recorded,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+conflicto resuelto por fuentes,Spinach,Brussels sprouts,-1 Reported harm; reason not recorded,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+conflicto resuelto por fuentes,Spinach,Cabbage,-1 Reported harm; reason not recorded,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+conflicto resuelto por fuentes,Spinach,Cauliflower,-1 Reported harm; reason not recorded,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+nueva,Spinach,Chinese cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Spinach,Early cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Spinach,Kale,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+conflicto resuelto por fuentes,Spinach,Kohlrabi,-1 Reported harm; reason not recorded,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+confirmada por fuente,Swiss chard,Broccoli,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Swiss chard,Brussels sprouts,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Swiss chard,Cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Swiss chard,Cauliflower,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Swiss chard,Chinese cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Swiss chard,Early cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Swiss chard,Kale,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Swiss chard,Kohlrabi,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Bergamot,Tomato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Garlic,Tomato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Leek,Tomato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Celery,Tomato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Mustard,Tomato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Barley,Tomato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Carrot,Tomato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Aubergine,Tomato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Okra,Tomato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Sage,Tomato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Thyme,Tomato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+conflicto resuelto por fuentes,Cucumber,Tomato,-1 Encourages blight,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia)",traditional,ucanr-tulare
+borrada (conflicto entre fuentes),Squash,Tomato,-1 Encourages blight,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,"Sweetcorn,Maize",Tomato,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Beet,Tomato,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Rosemary,Tomato,+1 Reported benefit; reason not recorded,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Pea,Tomato,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+confirmada por fuente,Pea,Turnip,+1 Discourages aphids [traditional],+1 Fixes nitrogen that neighbours and the following crop can use [extension],extension,umn
+confirmada por fuente,Parsley,Asparagus,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Dill,Asparagus,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Coriander,Asparagus,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Basil,Asparagus,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Comfrey,Asparagus,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Nasturtium,Asparagus,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Onion,Asparagus,-1 Reported harm; reason not recorded [unverified],-1 Listed as a plant to avoid; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Garlic,Asparagus,-1 Reported harm; reason not recorded [unverified],-1 Listed as a plant to avoid; mechanism not described [traditional],traditional,wikipedia
+nueva,Potato,Asparagus,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+confirmada por fuente,Beet,Broccoli,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+borrada (conflicto entre fuentes),Tomato,Broccoli,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Turnip,Broccoli,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Clover,Broccoli,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Clover,Brussels sprouts,+1 Fixes nitrogen that neighbours and the following crop can use [traditional],+1 Fixes nitrogen that neighbours and the following crop can use [extension],extension,umn
+confirmada por fuente,Clover,Cabbage,+1 Fixes nitrogen that neighbours and the following crop can use [traditional],+1 Fixes nitrogen that neighbours and the following crop can use [extension],extension,umn
+nueva,Beet,Cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Marigold,Cauliflower,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Sunflower,Cauliflower,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+borrada (conflicto entre fuentes),Nasturtium,Cauliflower,+1 Deter whitefly,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Peanut,"Sweetcorn,Maize",,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Cucumber,"Sweetcorn,Maize",+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Clover,"Sweetcorn,Maize",,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Amaranth,"Sweetcorn,Maize",+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Morning glory,"Sweetcorn,Maize",+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Parsley,"Sweetcorn,Maize",,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Potato,"Sweetcorn,Maize",+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Mustard,"Sweetcorn,Maize",,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Tomato,"Sweetcorn,Maize",,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Celery,"Sweetcorn,Maize",,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+confirmada por fuente,Tarragon,Aubergine,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Mint,Aubergine,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Thyme,Aubergine,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Beet,Kohlrabi,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Cucumber,Kohlrabi,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Dwarf french bean,Okra,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Lettuce,Okra,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Squash,Okra,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Sweet pepper,Okra,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,"Sweetcorn,Maize",Soya bean,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Marigold,Onion,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Marigold,Garlic,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Marigold,Leek,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Mint,Onion,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Mint,Garlic,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Mint,Leek,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+confirmada por fuente,Tomato,Onion,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+confirmada por fuente,Tomato,Garlic,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
+nueva,Tomato,Leek,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Peppermint,Pea,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Peppermint,Tomato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Peppermint,Onion,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Sage,Strawberry,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Thyme,Strawberry,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Anise,Basil,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Chamomile,Basil,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Thyme,Basil,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Garlic,Sage,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Onion,Sage,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Leek,Sage,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Chives,Sage,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Garlic,Parsley,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Onion,Parsley,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Leek,Parsley,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Chives,Parsley,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Tarragon,Garlic,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
+nueva,Rhubarb,Lovage,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+nueva,Lovage,Dwarf french bean,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+nueva,Lovage,Climbing french bean,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+nueva,Lovage,Runner bean,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+nueva,Lovage,Broad bean,,+1 Flowers attract hoverflies and other predators of aphids,extension,umn
+borrada (no fiable),Cucumber,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),"Marrow, courgette",Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Melon,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Pumpkin,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Squash,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Watermelon,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Raspberry,Potato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),"Marrow, courgette",Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Melon,Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Pumpkin,Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+borrada (no fiable),Watermelon,Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+verificada por fuente,Cabbage,Chives,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Tomato,Chives,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Asparagus,Chives,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Cabbage,Garlic,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Asparagus,Garlic,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Beet,Garlic,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Lettuce,Garlic,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Summer savory,Garlic,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Strawberry,Garlic,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Asparagus,Leek,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Celery,Leek,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Strawberry,Leek,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cabbage,Onion,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Kohlrabi,Onion,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Asparagus,Onion,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Garlic,Broccoli,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Leek,Broccoli,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Potato,Broccoli,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Chives,Brussels sprouts,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Garlic,Brussels sprouts,-1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Brussels sprouts,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Beet,Brussels sprouts,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Lettuce,Brussels sprouts,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,"Sweetcorn,Maize",Brussels sprouts,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Potato,Cabbage,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Lettuce,Cabbage,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia)",traditional,ucanr-tulare
+verificada por fuente,Grape,Cabbage,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Garlic,Cauliflower,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Onion,Cauliflower,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Cauliflower,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Beet,Cauliflower,-1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Chinese cabbage,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Chinese cabbage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Onion,Early cabbage,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Early cabbage,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Lettuce,Early cabbage,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Grape,Early cabbage,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Kale,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Onion,Kohlrabi,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Kohlrabi,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Sweet pepper,Kohlrabi,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Lettuce,Kohlrabi,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Hedge mustard,Turnip,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Knotweed,Turnip,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Lettuce,Cucumber,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,"Sweetcorn,Maize",Cucumber,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Melon,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Beet,Ridge cucumber,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Carrot,Ridge cucumber,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Ridge cucumber,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Cucumber,Climbing french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,"Marrow, courgette",Climbing french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Pumpkin,Climbing french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Squash,Climbing french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Potato,Climbing french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Cabbage,Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Cucumber,Dwarf french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,"Marrow, courgette",Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Pumpkin,Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Squash,Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Aubergine,Dwarf french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Dwarf french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Beet,Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Rosemary,Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Dwarf french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Chinese cabbage,Runner bean,+1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Kale,Runner bean,+1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Turnip,Runner bean,+1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Aubergine,Runner bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Runner bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+sin cambios (fuentes en desacuerdo),Sweet pepper,Runner bean,+1,en contra: wikipedia; a favor en sentido inverso,unverified,cplant
+verificada por fuente,Rosemary,Runner bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Swede,Pea,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Turnip,Pea,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia)",traditional,wikipedia
+verificada por fuente,Cucumber,Pea,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+sin cambios (fuentes en desacuerdo),Potato,Pea,+1,"a favor: wikipedia, wvu; en contra: ucanr-tulare",unverified,cplant
+verificada por fuente,Carrot,Pea,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Mint,Pea,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Pea,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Garlic,Aubergine,-1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Onion,Aubergine,-1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Potato,Aubergine,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wvu),traditional,wvu
+verificada por fuente,French tarragon,Aubergine,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Kohlrabi,Chilli pepper,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Kohlrabi,Sweet pepper,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Aubergine,Sweet pepper,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Broccoli,Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cabbage,Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cauliflower,Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kohlrabi,Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,"Sweetcorn,Maize",Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Strawberry,Potato,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Onion,Tomato,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Broccoli,Tomato,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Tomato,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cabbage,Tomato,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cauliflower,Tomato,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kale,Tomato,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Chives,Asparagus,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Leek,Asparagus,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Broccoli,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cabbage,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cauliflower,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Chinese cabbage,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kale,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Lettuce,Beet,+2 sin fuente,"+2 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia)",traditional,wikipedia
+verificada por fuente,Broccoli,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cabbage,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cauliflower,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Chinese cabbage,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kale,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kohlrabi,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Broccoli,Celery,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Celery,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kohlrabi,Celery,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Lettuce,Celery,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Garlic,Lettuce,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Lavender,Lettuce,-1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Mustard,Radish,+2 sin fuente,+2 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Cucumber,Radish,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Carrot,Radish,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Grape,Radish,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Broccoli,Spinach,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Brussels sprouts,Spinach,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Cabbage,Spinach,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Cauliflower,Spinach,-1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Kohlrabi,Spinach,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Tomato,Basil,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Asparagus,Basil,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Strawberry,Borage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Broccoli,Chamomile,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Chamomile,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Cabbage,Chamomile,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Cauliflower,Chamomile,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Kohlrabi,Chamomile,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+sin cambios (fuentes en desacuerdo),Radish,Chervil,+1,en contra: wikipedia; a favor en sentido inverso,unverified,cplant
+sin cambios (fuentes en desacuerdo),Broccoli,Dill,+1,a favor: wvu; en contra: wvu,unverified,cplant
+sin cambios (fuentes en desacuerdo),Brussels sprouts,Dill,+1,a favor: wvu; en contra: wvu,unverified,cplant
+sin cambios (fuentes en desacuerdo),Cabbage,Dill,+1,a favor: wvu; en contra: wvu,unverified,cplant
+sin cambios (fuentes en desacuerdo),Cauliflower,Dill,+1,a favor: wvu; en contra: wvu,unverified,cplant
+sin cambios (fuentes en desacuerdo),Kohlrabi,Dill,+1,a favor: wvu; en contra: wvu,unverified,cplant
+sin cambios (fuentes en desacuerdo),Tomato,Dill,+1,a favor: wvu; en contra: wikipedia,unverified,cplant
+signo corregido por fuente,Carrot,Dill,+1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia)",traditional,ucanr-tulare
+signo corregido por fuente,Cabbage,Fennel,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wvu),traditional,wvu
+verificada por fuente,Kohlrabi,Fennel,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wvu),traditional,wvu
+verificada por fuente,Turnip,Fennel,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wvu),traditional,wvu
+verificada por fuente,Tomato,Fennel,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Lettuce,Fennel,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Potato,Horseradish,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Radish,Hyssop,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia)",traditional,ucanr-tulare
+verificada por fuente,Asparagus,Parsley,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Basil,Rue,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Sage,Rue,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Broccoli,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Brussels sprouts,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cabbage,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cauliflower,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Kohlrabi,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Tomato,Rosemary,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Carrot,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Sage,Rosemary,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Broccoli,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Brussels sprouts,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cabbage,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cauliflower,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Kohlrabi,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Carrot,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Onion,Summer savory,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,"Sweetcorn,Maize",+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Chinese cabbage,"Sweetcorn,Maize",+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Melon,"Sweetcorn,Maize",+1 sin fuente,"+1 Listed as a good companion; mechanism not described (wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Pea,Gladiolus,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Potato,Marigold,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Tomato,Marigold,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Rose,Marigold,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Cabbage,Nasturtium,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,"Marrow, courgette",Nasturtium,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Squash,Nasturtium,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Tomato,Nasturtium,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Radish,Nasturtium,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Tomato,Rose,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Broccoli,Sunflower,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Brussels sprouts,Sunflower,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Cabbage,Sunflower,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cucumber,Sunflower,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Melon,Sunflower,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Southernwood,Apricot,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Strawberry,Nectarine,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Strawberry,Peach,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Garlic,Strawberry,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Leek,Strawberry,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Lettuce,Strawberry,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Spinach,Strawberry,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+borrada (sólo copia inversa),Rose,Chives,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Chives,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Chives,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Peach,Chives,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rose,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Blackberry,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Currant,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Gooseberry,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Peach,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pear,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Plum,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Quince,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Raspberry,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Onion,Leek,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Nectarine,Onion,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Peach,Onion,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Chinese cabbage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Beet,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Carrot,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Chervil,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Marjoram,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rosemary,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Thyme,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Oats,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Sweetcorn,Maize",Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Gooseberry,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Celery,Climbing french bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Dwarf french bean,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Marjoram,Dwarf french bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Thyme,Dwarf french bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Celeriac,Runner bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Marjoram,Runner bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Strawberry,Runner bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Aubergine,Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Celeriac,Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lettuce,Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Strawberry,Soya bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Sweet pepper,Aubergine,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rose,Tomato,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apricot,Tomato,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Beet,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Carrot,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Celeriac,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Celeriac,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Onion,Parsnip,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lettuce,Parsnip,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Turnip,Radish,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Radish,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Carrot,Salsify,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Carrot,Scorzonera,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Radish,Spinach,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Sweet pepper,Basil,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Bergamot,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Mint,Bergamot,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Borage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Borage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Borage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Borage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Borage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Cannabis,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Cannabis,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Caraway,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Caraway,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Caraway,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Caraway,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Swede,Catmint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Turnip,Catmint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Radish,Catmint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Southernwood,Catmint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Thyme,Catmint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Onion,Chamomile,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Chamomile,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Mint,Chamomile,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lettuce,Chervil,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Radish,Coriander,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Spinach,Coriander,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Leek,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Onion,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Celery,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Radish,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Spinach,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Sweetcorn,Maize",Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Leek,Fennel,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Fennel,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Fennel,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broad bean,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Caraway,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Coriander,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Horehound,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lemon balm,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tarragon,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Wormwood,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Horehound,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Horehound,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Lavender,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Lavender,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Marjoram,Lavender,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Thyme,Lavender,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Citrus fruits,Lavender,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Lovage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Marjoram,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Pennyroyal,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Pennyroyal,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Pennyroyal,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lettuce,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Chamomile,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Chervil,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lavender,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lemon balm,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tarragon,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Yarrow,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Rosemary,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Rosemary,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Rosemary,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Rosemary,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Sage,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Sage,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Sage,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Sage,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Sage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rosemary,Sage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apricot,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rose,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apricot,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Blackberry,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Citrus fruits,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Gooseberry,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pear,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Raspberry,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Strawberry,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Aubergine,Tarragon,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Turnip,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Thyme,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Thyme,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Thyme,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Thyme,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Aubergine,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lettuce,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Turnip,Wormwood,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Wormwood,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Carrot,Wormwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Carrot,Flax,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Asparagus,Marigold,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Basil,Marigold,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Citrus fruits,Marigold,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Melon,Morning glory,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Sweetcorn,Maize",Morning glory,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apricot,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pear,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Beet,Sunflower,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Sweetcorn,Maize",Sunflower,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rosemary,Yarrow,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Sweetcorn,Maize",Yarrow,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Blackberry,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Asparagus,Grape,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Clover,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Clover,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Clover,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Clover,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pear,Clover,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant

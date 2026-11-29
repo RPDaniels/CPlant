@@ -214,3 +214,15 @@ li.edge.unknown { border-left-style: dashed; }
 .plant-name { margin: 0 !important; font-size: 18px !important; text-transform: none !important; color: var(--text) !important; letter-spacing: 0 !important; }
 .plant-head p { margin: 2px 0; }
 .plant-head .btn { margin-top: 6px; }
+
+/* ---------- procedencia de las relaciones ---------- */
+.prov { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
+.conf { font-size: 10.5px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+.conf.research { border-color: var(--good); color: var(--good); }
+.conf.extension { border-color: var(--member); color: var(--member); }
+.conf.unverified { border-style: dashed; }
+.src { font-size: 10.5px; color: var(--muted); }
+a.src { text-decoration: underline; text-underline-offset: 2px; }
+.conf-filter { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.conf-filter .input { width: auto; padding: 2px 6px; font-size: 12px; }
+.conf-filter select { flex: none; max-width: 220px; }
