@@ -1323,3 +1323,14 @@ Ginger,zone,9..12.5,ncsu-toolbox,"«9a, 9b, 10a, 10b, 11a, 11b, 12a, 12b»; http
 Ginger,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/zingiber-officinale/
 Ginger,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/zingiber-officinale/
 Ginger,family,Zingiberaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/zingiber-officinale/
+Almond,sun,full,fao-ecocrop,«Light intensity optimal: very bright»; ficha de Prunus amygdalus; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2397
+Almond,ph,6.5..7,fao-ecocrop,«Soil pH optimal»; ficha de Prunus amygdalus; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2397
+Almond,soil,loam,fao-ecocrop,«Soil texture optimal»; ficha de Prunus amygdalus; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2397
+Almond,drainage,good,fao-ecocrop,«Soil drainage optimal: well»; ficha de Prunus amygdalus; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2397
+Almond,life_cycle,woody,fao-ecocrop,«Life span/life form»; ficha de Prunus amygdalus; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2397
+Common vetch,sun,full,fao-ecocrop,«Light intensity optimal: very bright»; ficha de Vicia sativa ssp. sativa; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238003
+Common vetch,ph,6..7,fao-ecocrop,«Soil pH optimal»; ficha de Vicia sativa ssp. sativa; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238003
+Common vetch,soil,clay;loam,fao-ecocrop,«Soil texture optimal»; ficha de Vicia sativa ssp. sativa; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238003
+Common vetch,drainage,good,fao-ecocrop,«Soil drainage optimal: well»; ficha de Vicia sativa ssp. sativa; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238003
+Common vetch,life_cycle,annual,fao-ecocrop,«Life span/life form»; ficha de Vicia sativa ssp. sativa; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238003
+Common vetch,harvest_days,80..170,fao-ecocrop,«Crop cycle (días)»; ficha de Vicia sativa ssp. sativa; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238003

@@ -56,8 +56,8 @@ Criterio: una guía técnica de un organismo público que nombra el par y el mec
 ## Ficha de nicho
 
 - **NC State Plant Toolbox** cubre 17 especies: luz, suelo, pH, humedad, drenaje, zona USDA, espacio, ciclo y familia. Están en `data/fuentes/ncsu_toolbox.json` y se importan con `tools/import_ncsu_toolbox.py`.
-- **FAO Ecocrop** cubre otras 9: garbanzo, alcaparra, pistachero, lenteja, altramuz, lentisco, chumbera, chirimoyo y mango. Aporta luz, pH óptimo, textura, drenaje, ciclo y, en las leguminosas anuales, la duración del cultivo.
-- **Sin ficha todavía:** almendro, veza, alfalfa, retama y aladierno. Ecocrop tiene el almendro (como *Prunus amygdalus*) y la veza (por subespecies), pero se agotó el cupo de descargas antes de leerlos.
+- **FAO Ecocrop** cubre otras 11: garbanzo, alcaparra, pistachero, lenteja, altramuz, lentisco, chumbera, chirimoyo, mango, almendro (ficha de *Prunus amygdalus*) y veza (ficha de *V. sativa* ssp. *sativa*). Aporta luz, pH óptimo, textura, drenaje, ciclo y, en las leguminosas anuales, la duración del cultivo.
+- **Sin ficha todavía:** alfalfa (la ficha de Ecocrop da un error del servidor), retama y aladierno (Ecocrop no los tiene).
 
 Se ha corregido un fallo del importador. Si una ficha marca "ácido" y "alcalino" pero no "neutro", ya no escribe un pH vacío.
 
@@ -76,11 +76,12 @@ Se ha corregido un fallo del importador. Si una ficha marca "ácido" y "alcalino
 - araña roja: cítricos, con la cubierta de *Festuca* que favorece a los fitoseidos;
 - verticilosis: chirimoyo.
 
-**Pendiente, porque las guías no se pudieron leer:**
+**Segunda pasada** (protocolos de campo y boletines de la Red de Alerta e Información Fitosanitaria de Andalucía, RAIF):
 
-- *Prays oleae* y repilo del olivo: la guía GIP de olivar del MAPA da error;
-- plagas del almendro: la URL de la guía redirige a la portada;
-- mango y aguacate: la guía del aguacate da error y para el mango se agotó el cupo.
+- olivo: polilla del olivo (*Prays oleae*), repilo, abichado y cochinilla violeta; parasitoides concretos de la mosca y su umbral de receptividad; la verticilosis pasa a incluir el olivo;
+- almendro: tigre (*Monosteira*), anarsia, gusano cabezudo (*Capnodis*), orugueta, barrenillo, mancha ocre y cribado; también se añade el almendro como hospedante de pulgones (con su umbral), araña roja y monilia.
+
+**Pendiente:** mango y aguacate. Sus guías del IHSM dan error desde aquí. Del repilo sólo se pudo leer en qué condiciones aparece, no las medidas de control. La cochinilla de la tizne (*Saissetia oleae*) sólo apareció en el resumen automático y no se ha incluido.
 
 ## Notas críticas
 
