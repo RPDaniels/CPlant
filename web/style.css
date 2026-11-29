@@ -367,3 +367,4 @@ svg.plan { width: 100%; height: auto; max-height: 62vh; display: block; touch-ac
 .disclaimer p { margin: 0; flex: 1 1 260px; font-size: 14px; }
 .site-foot { padding: 8px 16px 20px; color: var(--muted); font-size: 12px; }
 .site-foot p { margin: 0; max-width: 90ch; }
+.cal-need { margin: 6px 0 10px; padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 6px; }
