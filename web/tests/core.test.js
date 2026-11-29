@@ -31,15 +31,17 @@ test("recomendaciones: mismo criterio que la versión de escritorio", () => {
 test("recomendaciones: resultado conocido para «Tomato friends»", () => {
   const eco = window.CPLANT_DATA.examples.find(e => e.name === "Tomato friends").plants;
   const { good, bad } = m.recommendations(eco);
-  // Lista de la versión de escritorio original con la BD revisada (docs/relaciones_cambios.csv):
-  // sale Parsley (contradicción resuelta a +1), entran Beet y Sweetcorn (relaciones nuevas citadas)
-  // y salen Melon y Watermelon (su "favorece el mildiu" se borró por no fiable).
-  assert.deepStrictEqual(bad.map(r => en(r.id)).sort(), ["Angelica", "Anise", "Apricot", "Asparagus",
-    "Aubergine", "Beet", "Broad bean", "Broccoli", "Brussels sprouts", "Cabbage", "Caraway", "Cauliflower", "Clover",
-    "Cucumber", "Dill", "Dwarf french bean", "Fennel", "Florence fennel", "Globe artichoke", "Kale", "Kohlrabi",
-    "Lovage", "Marjoram", "Marrow, courgette", "Pea", "Potato", "Pumpkin", "Rue",
-    "Runner bean", "Soya bean", "Squash", "Strawberry", "Sweetcorn,Maize", "Tansy", "Walnut", "Wormwood"]);
-  assert.strictEqual(good.length, 47);
+  // Mismo resultado que el algoritmo original de escritorio (numpy) sobre la BD revisada.
+  // Cambios respecto a la BD original explicados en docs/relaciones_cambios.csv, por ejemplo:
+  // sale Parsley (contradicción resuelta a +1); entran Beet y Sweetcorn (relaciones nuevas);
+  // salen Melon y Watermelon ("favorece el mildiu" borrado), Asparagus y Strawberry (signo
+  // corregido por fuente) y entra Lettuce (Wikipedia: lechuga y apio, a evitar).
+  assert.deepStrictEqual(bad.map(r => en(r.id)).sort(), ["Angelica", "Anise", "Apricot", "Aubergine", "Beet",
+    "Broad bean", "Broccoli", "Brussels sprouts", "Cabbage", "Caraway", "Cauliflower", "Clover", "Cucumber", "Dill",
+    "Dwarf french bean", "Fennel", "Florence fennel", "Globe artichoke", "Kale", "Kohlrabi", "Lettuce", "Lovage",
+    "Marjoram", "Marrow, courgette", "Pea", "Potato", "Pumpkin", "Rue", "Runner bean", "Soya bean", "Squash",
+    "Sweetcorn,Maize", "Tansy", "Walnut", "Wormwood"]);
+  assert.strictEqual(good.length, 48);
 });
 
 test("recomendaciones: criterio sobre datos sintéticos", () => {

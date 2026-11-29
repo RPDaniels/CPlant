@@ -28,6 +28,9 @@ import os
 import sqlite3
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import companion_sources  # noqa: E402
+
 REVIEW_ID = "relations-review-1"
 
 # ---------------------------------------------------------------- fuentes
@@ -46,6 +49,7 @@ SOURCES = {
     "psu-verticillium": ("Penn State Extension, Strawberry disease: Verticillium wilt",
                          "https://extension.psu.edu/strawberry-disease-verticillium-wilt"),
 }
+SOURCES.update(companion_sources.SOURCES)
 
 CONF_RANK = {"unverified": 0, "traditional": 1, "extension": 2, "research": 3}
 
@@ -156,6 +160,12 @@ R = {
                           "Se dice que la infusión de hojas de ruibarbo controla la mancha negra y los pulgones"),
     "shallot_fungicide": ("Said to be fungicidal due to its sulphur content",
                           "Se dice que es fungicida por su contenido en azufre"),
+    "chart_good": ("Listed as compatible companions; which one benefits is not stated",
+                   "Citadas como buenas compañeras; no se indica cuál beneficia a cuál"),
+    "unknown_mirror_good": ("Recorded only as the reverse of a documented relation; no source for this direction",
+                            "Sólo consta como inversa de una relación documentada; sin fuente en este sentido"),
+    "unknown_mirror_bad": ("Recorded only as the reverse of a documented harm; no source for this direction",
+                           "Sólo consta como inversa de un perjuicio documentado; sin fuente en este sentido"),
     "unknown_good": ("Reported benefit; reason not recorded", "Beneficio citado; motivo no registrado"),
     "unknown_bad": ("Reported harm; reason not recorded", "Perjuicio citado; motivo no registrado"),
 }
@@ -619,6 +629,66 @@ class Review:
             self.record("borrada (no fiable)", comp, prim, f"{strength:+d} Encourages blight",
                         "el mildiu de tomate y patata sólo ataca solanáceas", "", "rhs-blight")
 
+    def verify_unverified(self):
+        """Contrasta las relaciones sin fuente con las tablas de companion_sources.py.
+        - Una fuente dice lo mismo: pasa a "traditional" con esa fuente.
+        - Una fuente dice lo contrario y ninguna respalda el signo original (en ningún sentido):
+          se cambia al signo de la fuente.
+        - Las fuentes no se ponen de acuerdo: se queda igual.
+        - Ninguna fuente habla del par, pero la relación inversa sí tiene fuente: se marca como
+          "sólo consta como inversa", porque el dataset original copiaba muchas relaciones en
+          los dos sentidos.
+        """
+        directed, undirected = companion_sources.claims()
+        order = ["ucanr-tulare", "wvu", "arizona", "wikipedia"]
+        unsourced = []
+        rows = self.c.execute("SELECT LK_ID, LK_PRIM, LK_COMPANION, LK_STRENGTH FROM LINK "
+                              "WHERE LK_CONFIDENCE = 'unverified'").fetchall()
+        for lid, prim, comp, strength in rows:
+            p, q = self.names.get(prim), self.names.get(comp)
+            sign = 1 if strength > 0 else -1
+            fwd = directed.get((q, p), {})
+            und = undirected.get(frozenset((p, q)), {})
+            pos = fwd.get(1, set()) | und.get(1, set())
+            neg = fwd.get(-1, set()) | und.get(-1, set())
+            back = directed.get((p, q), {})      # la fuente habla del sentido contrario
+            pick = lambda srcs: next(k for k in order if k in srcs)
+            if pos and neg:
+                self.record("sin cambios (fuentes en desacuerdo)", comp, prim, f"{strength:+d}",
+                            "a favor: " + ", ".join(sorted(pos)) + "; en contra: " + ", ".join(sorted(neg)),
+                            "unverified", "cplant")
+                continue
+            same, other = (pos, neg) if sign > 0 else (neg, pos)
+            if same:
+                directed_src = fwd.get(sign, set())
+                key = ("wiki_good" if directed_src else "chart_good") if sign > 0 else "wiki_bad"
+                src = pick(directed_src or same)
+                self.c.execute("UPDATE LINK SET LK_TYPE=?, LK_CONFIDENCE='traditional', LK_SOURCE=? WHERE LK_ID=?",
+                               (self.type_id(key, sign), src, lid))
+                self.record("verificada por fuente", comp, prim, f"{strength:+d} sin fuente",
+                            f"{strength:+d} {R[key][0]} ({', '.join(sorted(same))})", "traditional", src)
+            elif other and sign not in back:
+                new = -sign
+                key = ("wiki_good" if fwd.get(new) else "chart_good") if new > 0 else "wiki_bad"
+                src = pick(fwd.get(new) or other)
+                self.c.execute("UPDATE LINK SET LK_STRENGTH=?, LK_TYPE=?, LK_CONFIDENCE='traditional', LK_SOURCE=? "
+                               "WHERE LK_ID=?", (new, self.type_id(key, new), src, lid))
+                self.record("signo corregido por fuente", comp, prim, f"{strength:+d} sin fuente",
+                            f"{new:+d} {R[key][0]} ({', '.join(sorted(other))})", "traditional", src)
+            elif other:
+                self.record("sin cambios (fuentes en desacuerdo)", comp, prim, f"{strength:+d}",
+                            "en contra: " + ", ".join(sorted(other)) + "; a favor en sentido inverso",
+                            "unverified", "cplant")
+            else:
+                unsourced.append((lid, prim, comp, sign))
+        # Segunda pasada, cuando ya se sabe qué inversas han quedado verificadas
+        for lid, prim, comp, sign in unsourced:
+            rev = self.c.execute("SELECT LK_STRENGTH, LK_CONFIDENCE FROM LINK WHERE LK_PRIM=? AND LK_COMPANION=?",
+                                 (comp, prim)).fetchone()
+            if rev and rev[1] != "unverified" and (rev[0] > 0) == (sign > 0):
+                key = "unknown_mirror_good" if sign > 0 else "unknown_mirror_bad"
+                self.c.execute("UPDATE LINK SET LK_TYPE=? WHERE LK_ID=?", (self.type_id(key, sign), lid))
+
     def run(self):
         if self.already_applied():
             return False
@@ -631,6 +701,7 @@ class Review:
             self.explain_unknown()
             self.add()
             self.remove_unreliable()
+            self.verify_unverified()
             self.names_fix()
             # Tipos que ya no usa ninguna relación
             self.c.execute("DELETE FROM LINK_TYPES WHERE LT_ID NOT IN (SELECT LK_TYPE FROM LINK)")

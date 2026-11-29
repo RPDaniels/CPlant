@@ -18,8 +18,8 @@ Cada relación tiene ahora dos campos nuevos: `LK_CONFIDENCE` y `LK_SOURCE`. Las
 |---|---|---|
 | `research` | Hay ensayos de campo citados por un servicio de extensión agraria universitario | 41 |
 | `extension` | El mecanismo y el par concreto aparecen en una guía de extensión (UMN, RHS, Penn State, Wisconsin) | 57 |
-| `traditional` | Lo recogen listas de horticultura tradicional, o el dataset original con un motivo concreto | 838 |
-| `unverified` | Sólo está en el dataset original, sin motivo ni fuente localizada | 665 |
+| `traditional` | Lo recogen listas de horticultura tradicional (Wikipedia, tablas de servicios de extensión), o el dataset original con un motivo concreto | 1025 |
+| `unverified` | Sólo está en el dataset original, sin motivo ni fuente localizada | 478 |
 
 Una regla genérica, como "las caléndulas reducen nematodos" aplicada a cualquier planta, nunca pasa de `traditional`. La fuente respalda el mecanismo, no ese par concreto. Sólo los pares que la fuente nombra suben a `extension` o `research`.
 
@@ -32,6 +32,11 @@ Una regla genérica, como "las caléndulas reducen nematodos" aplicada a cualqui
 - [UW–Madison Extension, Black walnut toxicity](https://hort.extension.wisc.edu/articles/black-walnut-toxicity/)
 - [UF/IFAS NG045, Marigolds for nematode management](https://edis.ifas.ufl.edu/publication/NG045)
 - [Penn State Extension, Verticillium wilt in strawberry](https://extension.psu.edu/strawberry-disease-verticillium-wilt)
+- [WVU Extension, Companion planting](https://extension.wvu.edu/lawn-gardening-pests/gardening/garden-management/companion-planting) (Harris y Streets, revisado 2022)
+- [UC Master Gardeners de Tulare y Kings, tabla de asociaciones](https://ucanr.edu/node/170737)
+- [UA Master Gardeners / Yavapai County Extension, The Art of Companion Planting](https://extension.arizona.edu/sites/default/files/attachment/CompanionPlantingApr2023.pdf) (2023)
+
+Las tres últimas son tablas publicadas por servicios de extensión, pero recogen tradición, no ensayos. La de Arizona lo dice expresamente: el asociacionismo "no es una ciencia probada". Por eso lo que confirman queda en `traditional`.
 
 ## Qué ha cambiado
 
@@ -43,13 +48,15 @@ Una regla genérica, como "las caléndulas reducen nematodos" aplicada a cualqui
 | Contradicciones +1/−1 resueltas | 22 |
 | Dirección corregida (estaba invertida) | 11 |
 | Signo corregido por una fuente de extensión | 2 |
+| Sin fuente → verificadas con las tablas de asociaciones | 152 |
+| Sin fuente → signo corregido porque una tabla dice lo contrario | 35 |
 | Borradas por conflicto entre el dataset y Wikipedia sin fuente que desempate | 16 |
 | Borradas por no fiables ("favorece el mildiu" en plantas que no son solanáceas) | 11 |
 | Relaciones huérfanas borradas (plantas o tipos inexistentes) | 15 |
 | Duplicado invertido borrado | 1 |
 | Descripción incoherente retirada | 1 |
 
-Antes había 1482 relaciones. 1110 de ellas, también las perjudiciales, tenían el motivo "Unknown advantage". Ahora hay 1601. A las 665 que siguen sin fuente ya no se les llama "ventaja": se muestran como "beneficio citado / perjuicio citado; motivo no registrado".
+Antes había 1482 relaciones. 1110 de ellas, también las perjudiciales, tenían el motivo "Unknown advantage". Ahora hay 1601. A las 478 que siguen sin fuente ya no se les llama "ventaja": se muestran como "beneficio citado / perjuicio citado; motivo no registrado".
 
 ### Las 22 contradicciones
 
@@ -71,6 +78,32 @@ Antes había 1482 relaciones. 1110 de ellas, también las perjudiciales, tenían
 - **Ruibarbo → brasicáceas, berenjena; chalota → manzano, fresa**: el sentido estaba invertido. Es el ruibarbo el que se usa contra la hernia de la col, no al revés.
 - **Nombres**: se corrigen algunos nombres españoles duplicados o erróneos (Chalota, Calabaza larga, Hierbabuena, Hisopillo, Zarzamora, Morera, Tagete mexicano), latines y grupos.
 
+## Verificación de las relaciones sin fuente
+
+Las 665 relaciones que sólo estaban en el dataset original se han contrastado, par a par, con cuatro tablas: Wikipedia, WVU, UC Master Gardeners y Arizona. Las tablas están transcritas a los nombres de la BD en [`tools/companion_sources.py`](../tools/companion_sources.py), para que se puedan revisar. El criterio:
+
+- **Wikipedia indica el sentido** ("ayuda a" / "le ayuda"), así que una relación sólo se verifica si coincide en el sentido.
+- **Las tablas de extensión no indican el sentido** ("compañeras" / "no plantar al lado"). Se aceptan en los dos sentidos, pero el motivo lo dice: "citadas como buenas compañeras; no se indica cuál beneficia a cuál".
+- **"Evitar" se trata como incompatibilidad mutua.**
+- **Las filas de familia ceden ante las de planta concreta.** Por ejemplo, en Wikipedia la fila "Nightshades" dice que se eviten las brasicáceas, pero la fila "Potato" dice que la patata las ayuda, y gana la fila concreta.
+- **Las frases vagas no cuentan**, como "la mayoría de hortalizas" o "hierbas aromáticas". Tampoco se asimilan especies distintas: la veza vellosa no es la veza del dataset, el boniato no es el ñame y la caléndula no es el tagete.
+
+| Resultado | Nº |
+|---|---|
+| Una fuente dice lo mismo: pasa a `traditional` con esa fuente | 152 |
+| Una fuente dice lo contrario y ninguna respalda el original: se cambia el signo | 35 |
+| Las fuentes no se ponen de acuerdo: sin cambios | 9 |
+| Ninguna fuente habla del par | 469 |
+
+De las **478 que siguen sin fuente**:
+
+- **204 sólo existen como copia inversa** de una relación documentada: 171 beneficios y 33 perjuicios. El dataset original guardaba muchas relaciones en los dos sentidos. Por ejemplo, como "el cebollino ayuda al tomate" está documentado, también aparecía "el tomate ayuda al cebollino", y eso ninguna fuente lo dice. Ahora el motivo lo indica: "sólo consta como inversa de una relación documentada".
+- **274 no tienen ninguna fuente**: 198 beneficios y 76 perjuicios. Son sobre todo frutales, aromáticas y plantas silvestres que las tablas no cubren.
+
+Las 9 sin cambios por desacuerdo son: patata → guisante (Wikipedia y WVU a favor, UC en contra), las brasicáceas → eneldo (la propia tabla de WVU dice las dos cosas), tomate → eneldo y pimiento → judía escarlata (Wikipedia se contradice entre filas).
+
+Siete de los 16 conflictos que se borraron antes tendrían ahora desempate, porque las tablas nuevas coinciden con Wikipedia y contradicen al dataset: espinaca → 5 brasicáceas (compañeras según WVU y UC), pepino → tomate (compañeras según UC) y perejil → lechuga (a evitar según UC). No los he recuperado, porque se borraron por decisión tuya.
+
 ## Relaciones borradas por no fiables (decisión de Rafa, 29-11-2026)
 
 **16 conflictos.** El dataset original y Wikipedia decían lo contrario, y ninguna fuente de extensión desempataba. Se han borrado las dos versiones, así que el par queda sin relación. Son:
@@ -89,7 +122,7 @@ Cada borrado está en el CSV con la acción `borrada (conflicto entre fuentes)` 
 **Pendiente:**
 
 - El nogal de la BD es *Juglans regia*, que produce bastante menos juglona que el nogal negro (*J. nigra*), al que se refiere la fuente de Wisconsin. Los perjuicios del nogal probablemente están exagerados para el nogal común.
-- Quedan 665 relaciones `unverified` (508 positivas y 157 negativas): sólo están en el dataset original, sin fuente. En la web se ven con línea discontinua y se pueden ocultar con el filtro "Mostrar relaciones".
+- Quedan 478 relaciones `unverified` (ver arriba). En la web se ven con línea discontinua y se pueden ocultar con el filtro "Mostrar relaciones".
 
 ## En la web
 

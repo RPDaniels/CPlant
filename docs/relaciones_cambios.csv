@@ -695,3 +695,199 @@ borrada (no fiable),"Marrow, courgette",Tomato,-1 Encourages blight,el mildiu de
 borrada (no fiable),Melon,Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
 borrada (no fiable),Pumpkin,Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
 borrada (no fiable),Watermelon,Tomato,-1 Encourages blight,el mildiu de tomate y patata sólo ataca solanáceas,,rhs-blight
+verificada por fuente,Cabbage,Chives,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Tomato,Chives,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Asparagus,Chives,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Cabbage,Garlic,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Asparagus,Garlic,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Beet,Garlic,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Lettuce,Garlic,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Summer savory,Garlic,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Strawberry,Garlic,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Asparagus,Leek,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Celery,Leek,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Strawberry,Leek,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cabbage,Onion,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Kohlrabi,Onion,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Asparagus,Onion,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Garlic,Broccoli,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Leek,Broccoli,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Potato,Broccoli,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Chives,Brussels sprouts,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Garlic,Brussels sprouts,-1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Brussels sprouts,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Beet,Brussels sprouts,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Lettuce,Brussels sprouts,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,"Sweetcorn,Maize",Brussels sprouts,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Potato,Cabbage,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Lettuce,Cabbage,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia)",traditional,ucanr-tulare
+verificada por fuente,Grape,Cabbage,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Garlic,Cauliflower,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Onion,Cauliflower,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Cauliflower,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Beet,Cauliflower,-1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Chinese cabbage,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Chinese cabbage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Onion,Early cabbage,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Early cabbage,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Lettuce,Early cabbage,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Grape,Early cabbage,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Kale,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Onion,Kohlrabi,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Kohlrabi,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Sweet pepper,Kohlrabi,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Lettuce,Kohlrabi,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Hedge mustard,Turnip,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Knotweed,Turnip,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Lettuce,Cucumber,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,"Sweetcorn,Maize",Cucumber,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Melon,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Beet,Ridge cucumber,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Carrot,Ridge cucumber,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Ridge cucumber,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Cucumber,Climbing french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,"Marrow, courgette",Climbing french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Pumpkin,Climbing french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Squash,Climbing french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Potato,Climbing french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Cabbage,Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Cucumber,Dwarf french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,"Marrow, courgette",Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Pumpkin,Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Squash,Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Aubergine,Dwarf french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Dwarf french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Beet,Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Rosemary,Dwarf french bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Dwarf french bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Chinese cabbage,Runner bean,+1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Kale,Runner bean,+1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Turnip,Runner bean,+1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Aubergine,Runner bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Potato,Runner bean,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+sin cambios (fuentes en desacuerdo),Sweet pepper,Runner bean,+1,en contra: wikipedia; a favor en sentido inverso,unverified,cplant
+verificada por fuente,Rosemary,Runner bean,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Swede,Pea,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Turnip,Pea,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia)",traditional,wikipedia
+verificada por fuente,Cucumber,Pea,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+sin cambios (fuentes en desacuerdo),Potato,Pea,+1,"a favor: wikipedia, wvu; en contra: ucanr-tulare",unverified,cplant
+verificada por fuente,Carrot,Pea,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Mint,Pea,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,"Sweetcorn,Maize",Pea,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Garlic,Aubergine,-1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Onion,Aubergine,-1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Potato,Aubergine,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wvu),traditional,wvu
+verificada por fuente,French tarragon,Aubergine,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Kohlrabi,Chilli pepper,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Kohlrabi,Sweet pepper,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Aubergine,Sweet pepper,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Broccoli,Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cabbage,Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cauliflower,Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kohlrabi,Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,"Sweetcorn,Maize",Potato,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Strawberry,Potato,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Onion,Tomato,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Broccoli,Tomato,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Tomato,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cabbage,Tomato,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cauliflower,Tomato,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kale,Tomato,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Chives,Asparagus,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Leek,Asparagus,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Broccoli,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cabbage,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cauliflower,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Chinese cabbage,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kale,Beet,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Lettuce,Beet,+2 sin fuente,"+2 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia)",traditional,wikipedia
+verificada por fuente,Broccoli,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cabbage,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Cauliflower,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Chinese cabbage,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kale,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kohlrabi,Swiss chard,+2 sin fuente,"+2 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Broccoli,Celery,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Celery,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Kohlrabi,Celery,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Lettuce,Celery,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Garlic,Lettuce,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Lavender,Lettuce,-1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Mustard,Radish,+2 sin fuente,+2 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Cucumber,Radish,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Carrot,Radish,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Grape,Radish,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Broccoli,Spinach,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Brussels sprouts,Spinach,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Cabbage,Spinach,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+signo corregido por fuente,Cauliflower,Spinach,-1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+signo corregido por fuente,Kohlrabi,Spinach,-1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Tomato,Basil,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Asparagus,Basil,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Strawberry,Borage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Broccoli,Chamomile,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,Chamomile,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Cabbage,Chamomile,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Cauliflower,Chamomile,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Kohlrabi,Chamomile,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+sin cambios (fuentes en desacuerdo),Radish,Chervil,+1,en contra: wikipedia; a favor en sentido inverso,unverified,cplant
+sin cambios (fuentes en desacuerdo),Broccoli,Dill,+1,a favor: wvu; en contra: wvu,unverified,cplant
+sin cambios (fuentes en desacuerdo),Brussels sprouts,Dill,+1,a favor: wvu; en contra: wvu,unverified,cplant
+sin cambios (fuentes en desacuerdo),Cabbage,Dill,+1,a favor: wvu; en contra: wvu,unverified,cplant
+sin cambios (fuentes en desacuerdo),Cauliflower,Dill,+1,a favor: wvu; en contra: wvu,unverified,cplant
+sin cambios (fuentes en desacuerdo),Kohlrabi,Dill,+1,a favor: wvu; en contra: wvu,unverified,cplant
+sin cambios (fuentes en desacuerdo),Tomato,Dill,+1,a favor: wvu; en contra: wikipedia,unverified,cplant
+signo corregido por fuente,Carrot,Dill,+1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia)",traditional,ucanr-tulare
+signo corregido por fuente,Cabbage,Fennel,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wvu),traditional,wvu
+verificada por fuente,Kohlrabi,Fennel,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wvu),traditional,wvu
+verificada por fuente,Turnip,Fennel,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wvu),traditional,wvu
+verificada por fuente,Tomato,Fennel,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+verificada por fuente,Lettuce,Fennel,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Potato,Horseradish,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Radish,Hyssop,-1 sin fuente,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia)",traditional,ucanr-tulare
+verificada por fuente,Asparagus,Parsley,+1 sin fuente,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Basil,Rue,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Sage,Rue,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Broccoli,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Brussels sprouts,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cabbage,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cauliflower,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Kohlrabi,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Tomato,Rosemary,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Carrot,Rosemary,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Sage,Rosemary,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Broccoli,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Brussels sprouts,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cabbage,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cauliflower,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Kohlrabi,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Carrot,Sage,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Onion,Summer savory,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Brussels sprouts,"Sweetcorn,Maize",+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Chinese cabbage,"Sweetcorn,Maize",+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Melon,"Sweetcorn,Maize",+1 sin fuente,"+1 Listed as a good companion; mechanism not described (wikipedia, wvu)",traditional,wikipedia
+verificada por fuente,Pea,Gladiolus,-1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Potato,Marigold,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Tomato,Marigold,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Rose,Marigold,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+verificada por fuente,Cabbage,Nasturtium,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,"Marrow, courgette",Nasturtium,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Squash,Nasturtium,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Tomato,Nasturtium,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Radish,Nasturtium,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare),traditional,ucanr-tulare
+verificada por fuente,Tomato,Rose,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Broccoli,Sunflower,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Brussels sprouts,Sunflower,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+signo corregido por fuente,Cabbage,Sunflower,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Cucumber,Sunflower,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Melon,Sunflower,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Southernwood,Apricot,+1 sin fuente,+1 Listed as a good companion; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Strawberry,Nectarine,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Strawberry,Peach,+1 sin fuente,-1 Listed as a plant to avoid; mechanism not described (wikipedia),traditional,wikipedia
+signo corregido por fuente,Garlic,Strawberry,-1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Leek,Strawberry,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
+verificada por fuente,Lettuce,Strawberry,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+verificada por fuente,Spinach,Strawberry,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
