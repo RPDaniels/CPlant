@@ -169,4 +169,9 @@ test("rotación: misma familia, sucesiones prohibidas y efecto sobre el cultivo 
   ], 1, { model, design });
   assert.ok(w.some(x => x.code === "carry" && x.link.s > 0), "el guisante deja nitrógeno a la col");
   assert.strictEqual(D.nextInSequence(design, [tom]), "light");
+  // el usuario puede desactivar criterios y cambiar los años
+  const two = [{ name: "2025", year: 2025, placements: at(pot) }, { name: "2026", year: 2026, placements: at(tom) }];
+  assert.ok(!D.rotationCheck(beds, two, 1, { model, design, criteria: { family: false } }).some(x => x.code === "family"));
+  const far = [{ name: "2022", year: 2022, placements: at(pot) }, { name: "2026", year: 2026, placements: at(tom) }];
+  assert.ok(D.rotationCheck(beds, far, 1, { model, design, minYears: 5 }).some(x => x.code === "family"));
 });

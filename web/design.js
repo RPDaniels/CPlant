@@ -385,6 +385,8 @@
     const { model, design } = opts;
     const traits = design.traits, rules = design.rules || {};
     const minYears = opts.minYears != null ? opts.minYears : (rules.minYears ? rules.minYears.value : null);
+    // criterios que el usuario elige aplicar (todos por defecto)
+    const use = { family: true, notAfter: true, demand: true, carry: true, ...(opts.criteria || {}) };
     const cur = seasons[current];
     const out = [];
     if (!cur) return out;
@@ -400,17 +402,17 @@
         const immediate = k === current - 1;
         for (const a of now) {
           for (const b of before) {
-            if (minYears != null && gap < minYears && fam(a) && fam(a) === fam(b)) {
+            if (use.family && minYears != null && gap < minYears && fam(a) && fam(a) === fam(b)) {
               out.push({ code: "family", bed: bed.id, plant: a, prev: b, season: s.name, family: fam(a), gap, minYears });
             }
             if (!immediate) continue;
-            for (const r of rules.notAfter || []) {
+            for (const r of use.notAfter ? rules.notAfter || [] : []) {
               if (fam(b) === r.prev && fam(a) === r.next) out.push({ code: "notAfter", bed: bed.id, plant: a, prev: b, season: s.name, rule: r });
             }
-            if (rules.sequence && feed(a) === "heavy" && feed(b) === "heavy") {
+            if (use.demand && rules.sequence && feed(a) === "heavy" && feed(b) === "heavy") {
               out.push({ code: "sequence", bed: bed.id, plant: a, prev: b, season: s.name, rule: rules.sequence });
             }
-            for (const l of model.affectedBy.get(a) || []) {
+            for (const l of use.carry ? model.affectedBy.get(a) || [] : []) {
               if (l.b !== b) continue;
               const ctx = relationContext(design, model.types, l);
               if (ctx.timing === "same") continue;

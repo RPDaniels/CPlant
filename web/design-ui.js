@@ -57,6 +57,9 @@
       ctxDefault: "vacío = distancia de vecindad del plano",
       // sitio
       siteIntro: "Datos de tu terreno. Se usan para filtrar el catálogo, calcular el calendario y avisar en el plano. Lo que dejes vacío no se comprueba.",
+      siteOf: n => `Sitio del proyecto «${n}». Al guardar el ecosistema se guardan también su sitio y su plano; al cargar otro, cambian los dos.`,
+      siteUnsaved: "Ecosistema sin guardar: guárdalo con un nombre para conservar este sitio y su plano como proyecto.",
+      copySite: "Copiar el sitio de otro proyecto",
       lastFrost: "Última helada de primavera (fecha media)", firstFrost: "Primera helada de otoño (fecha media)",
       zone: "Zona USDA", sunLbl: "Insolación", soilLbl: "Textura del suelo", moistLbl: "Humedad del suelo (con el riego que vas a dar)",
       drainLbl: "Drenaje", phLbl: "pH del suelo",
@@ -94,6 +97,8 @@
         sequence: w => `${w.plant} es exigente y en ${w.bed} ya hubo otro exigente (${w.prev}, ${w.season}).`,
         carry: w => `${w.prev} (${w.season}) ${w.link.s > 0 ? "beneficia" : "perjudica"} a ${w.plant} en ${w.bed}: ${w.desc}`,
       },
+      rotCriteria: "Rotación:", rotFamily: "por familia", rotYears: "años", rotYearsHint: n => `Vacío = ${n} años, lo que recomienda la fuente (WSU: 3-4 años o más)`,
+      rotDemand: "por exigencia", rotNotAfter: "sucesiones desaconsejadas", rotCarry: "efecto sobre el cultivo siguiente",
       rotTitle: "Rotación", suggest: (b, g) => `${b}: según la secuencia toca un cultivo ${g}.`,
       benefitsN: n => `${n} beneficios entre vecinas`, unknownSpacing: "marco sin dato (se dibuja con 30 cm)",
       planHint: "Arrastra para mover. Supr borra lo seleccionado.",
@@ -148,6 +153,9 @@
       timingLbl: "When", timing: { same: "while growing together", next: "on the following crop", both: "both" },
       ctxDefault: "empty = the plan's neighbour distance",
       siteIntro: "Your site's data. Used to filter the catalog, compute the calendar and warn on the plan. Empty fields aren't checked.",
+      siteOf: n => `Site of project “${n}”. Saving the ecosystem also saves its site and plan; loading another switches both.`,
+      siteUnsaved: "Unsaved ecosystem: save it with a name to keep this site and plan as a project.",
+      copySite: "Copy the site from another project",
       lastFrost: "Last spring frost (average date)", firstFrost: "First autumn frost (average date)",
       zone: "USDA zone", sunLbl: "Light", soilLbl: "Soil texture", moistLbl: "Soil moisture (with the watering you'll give)",
       drainLbl: "Drainage", phLbl: "Soil pH",
@@ -182,6 +190,8 @@
         sequence: w => `${w.plant} is a heavy feeder and ${w.bed} already had one (${w.prev}, ${w.season}).`,
         carry: w => `${w.prev} (${w.season}) ${w.link.s > 0 ? "helps" : "harms"} ${w.plant} in ${w.bed}: ${w.desc}`,
       },
+      rotCriteria: "Rotation:", rotFamily: "by family", rotYears: "years", rotYearsHint: n => `Empty = ${n} years, the source's advice (WSU: 3-4 years or more)`,
+      rotDemand: "by nutrient demand", rotNotAfter: "discouraged sequences", rotCarry: "effect on the next crop",
       rotTitle: "Rotation", suggest: (b, g) => `${b}: the sequence suggests a ${g} crop next.`,
       benefitsN: n => `${n} benefits between neighbours`, unknownSpacing: "no spacing data (drawn at 30 cm)",
       planHint: "Drag to move. Del removes the selection.",
@@ -477,6 +487,14 @@
       const sel = (k, opts) => el("select", { class: "input", onchange: ev => upd(k, ev.target.value) },
         el("option", { value: "" }, "—"), opts.map(o => el("option", { value: o, selected: s[k] === o }, t("enumv")[o])));
       view.append(el("p", { class: "muted" }, t("siteIntro")));
+      view.append(el("p", { class: "small" }, state.ecoName ? t("siteOf")(state.ecoName) : t("siteUnsaved")));
+      const withSite = Object.entries(state.saved).filter(([n, v]) => !Array.isArray(v) && v.site && Object.keys(v.site).length && n !== state.ecoName);
+      if (withSite.length) {
+        view.append(el("label", { class: "editor" }, t("copySite"), el("select", { class: "input", onchange: ev => {
+          const v = state.saved[ev.target.value];
+          if (v) { state.site = { ...v.site }; app.persist(); app.renderAll(); }
+        } }, el("option", { value: "" }, "—"), withSite.map(([n]) => el("option", { value: n }, n)))));
+      }
       const form = el("div", { class: "editor" },
         el("label", {}, t("lastFrost"), el("input", { class: "input", type: "date", value: toDate(s.lastFrost), onchange: ev => upd("lastFrost", fromDate(ev.target.value)) })),
         el("label", {}, t("firstFrost"), el("input", { class: "input", type: "date", value: toDate(s.firstFrost), onchange: ev => upd("firstFrost", fromDate(ev.target.value)) })),
@@ -649,6 +667,12 @@
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     const DEFAULT_R = 0.15;
 
+    /** Criterios de rotación del plano (se guardan con el plano, así cada proyecto tiene los suyos). */
+    function rotCfg() {
+      const p = state.plan;
+      p.rotation = { family: true, years: null, demand: true, notAfter: true, carry: true, ...(p.rotation || {}) };
+      return p.rotation;
+    }
     function season() { const p = state.plan; p.current = Math.min(Math.max(0, p.current), p.seasons.length - 1); return p.seasons[p.current]; }
     function savePlan() { app.persist(); }
 
@@ -705,10 +729,22 @@
 
       // análisis
       const res = D.analysePlan(cur.placements, { model: model(), design: design(), defaultRange: p.defaultRange });
-      const rot = D.rotationCheck(p.beds, p.seasons, p.current, { model: model(), design: design() });
+      const rc = rotCfg();
+      const rot = D.rotationCheck(p.beds, p.seasons, p.current, { model: model(), design: design(), minYears: rc.years, criteria: rc });
 
       const svg = drawPlan(box, res);
-      box.append(bar1, bar2, pal, el("div", { class: "plan-wrap" }, svg), el("p", { class: "muted small" }, t("planHint")), planWarnings(res, rot, cur));
+      // barra 3: criterios de rotación que elige el usuario
+      const rc2 = rotCfg();
+      const chk = (k, label) => el("label", { class: "check" }, el("input", { type: "checkbox", checked: rc2[k],
+        onchange: ev => { rc2[k] = ev.target.checked; savePlan(); renderPlan(box); } }), " ", label);
+      const srcYears = design().rules.minYears ? design().rules.minYears.value : "";
+      const bar3 = el("div", { class: "plan-bar" }, el("span", { class: "muted" }, t("rotCriteria")),
+        chk("family", t("rotFamily")),
+        el("label", { title: t("rotYearsHint")(srcYears) }, t("rotYears"), el("input", { class: "input tiny", type: "number", min: "1", max: "10", step: "1",
+          value: rc2.years == null ? "" : rc2.years, placeholder: String(srcYears),
+          onchange: ev => { rc2.years = ev.target.value === "" ? null : Number(ev.target.value); savePlan(); renderPlan(box); } })),
+        chk("demand", t("rotDemand")), chk("notAfter", t("rotNotAfter")), chk("carry", t("rotCarry")));
+      box.append(bar1, bar2, bar3, pal, el("div", { class: "plan-wrap" }, svg), el("p", { class: "muted small" }, t("planHint")), planWarnings(res, rot, cur));
     }
 
     function selectionTools(box) {
@@ -874,7 +910,7 @@
           " ", w.rule ? srcLink(w.rule.src, w.rule.note) : w.code === "family" && design().rules.minYears ? srcLink(design().rules.minYears.src, design().rules.minYears.note) : null));
         // sugerencias por bancal a partir de la temporada anterior
         const prevS = state.plan.seasons[state.plan.current - 1];
-        if (prevS) {
+        if (prevS && rotCfg().demand) {
           for (const bed of state.plan.beds) {
             const prevPlants = prevS.placements.filter(x => D.inBed(bed, x)).map(x => x.plant);
             const g = D.nextInSequence(design(), prevPlants);
