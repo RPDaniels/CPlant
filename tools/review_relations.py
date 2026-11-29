@@ -436,6 +436,7 @@ class Review:
         self.ids = {name: nid for nid, name in conn.execute("SELECT ND_ID, ND_NAME FROM NODE")}
         self.names = {v: k for k, v in self.ids.items()}
         self.log = []
+        self._claims = companion_sources.claims()
         self.type_cache = {}
 
     # -- utilidades
@@ -588,8 +589,17 @@ class Review:
                             self.record("signo corregido por fuente", comp, prim, f"{r[1]:+d} {self.desc(r[2])}",
                                         f"{sign * strength:+d} {R[key][0]}", conf, src)
                             continue
-                        # El dataset y la fuente se contradicen y nada desempata: no es fiable, se borra
-                        # (decisión de Rafa, 2026-11-29).
+                        # El dataset y la fuente se contradicen. Si las tablas de extensión de
+                        # companion_sources.py coinciden con la fuente y ninguna con el dataset, gana la
+                        # fuente; si no, nada desempata y se borra (decisiones de Rafa, 2026-11-29).
+                        same, other = self.source_votes(comp, prim, sign)
+                        if other - {"wikipedia"} and not same:
+                            win = next(k for k in ["ucanr-tulare", "wvu", "arizona", "wikipedia"] if k in other)
+                            self.c.execute("UPDATE LINK SET LK_STRENGTH=?, LK_TYPE=?, LK_CONFIDENCE='traditional', "
+                                           "LK_SOURCE=? WHERE LK_ID=?", (sign, tid, win, r[0]))
+                            self.record("conflicto resuelto por fuentes", comp, prim, f"{r[1]:+d} {self.desc(r[2])}",
+                                        f"{sign:+d} {R[key][0]} ({', '.join(sorted(other))})", "traditional", win)
+                            continue
                         self.c.execute("DELETE FROM LINK WHERE LK_ID=?", (r[0],))
                         conflicts.add((prim, comp))
                         self.record("borrada (conflicto entre fuentes)", comp, prim, f"{r[1]:+d} {self.desc(r[2])}",
@@ -629,6 +639,17 @@ class Review:
             self.record("borrada (no fiable)", comp, prim, f"{strength:+d} Encourages blight",
                         "el mildiu de tomate y patata sólo ataca solanáceas", "", "rhs-blight")
 
+    def source_votes(self, comp, prim, sign):
+        """Fuentes de companion_sources.py que dicen lo contrario y lo mismo que `sign` para comp -> prim.
+        Devuelve (fuentes con el signo del dataset, fuentes con `sign`)."""
+        directed, undirected = self._claims
+        p, q = self.names.get(prim), self.names.get(comp)
+        votes = {1: set(), -1: set()}
+        for store in (directed.get((q, p), {}), undirected.get(frozenset((p, q)), {})):
+            for sg, srcs in store.items():
+                votes[sg] |= srcs
+        return votes[-sign], votes[sign]
+
     def verify_unverified(self):
         """Contrasta las relaciones sin fuente con las tablas de companion_sources.py.
         - Una fuente dice lo mismo: pasa a "traditional" con esa fuente.
@@ -639,7 +660,7 @@ class Review:
           "sólo consta como inversa", porque el dataset original copiaba muchas relaciones en
           los dos sentidos.
         """
-        directed, undirected = companion_sources.claims()
+        directed, undirected = self._claims
         order = ["ucanr-tulare", "wvu", "arizona", "wikipedia"]
         unsourced = []
         rows = self.c.execute("SELECT LK_ID, LK_PRIM, LK_COMPANION, LK_STRENGTH FROM LINK "
@@ -686,8 +707,11 @@ class Review:
             rev = self.c.execute("SELECT LK_STRENGTH, LK_CONFIDENCE FROM LINK WHERE LK_PRIM=? AND LK_COMPANION=?",
                                  (comp, prim)).fetchone()
             if rev and rev[1] != "unverified" and (rev[0] > 0) == (sign > 0):
-                key = "unknown_mirror_good" if sign > 0 else "unknown_mirror_bad"
-                self.c.execute("UPDATE LINK SET LK_TYPE=? WHERE LK_ID=?", (self.type_id(key, sign), lid))
+                # Sólo es la copia en sentido inverso de una relación documentada: se borra
+                # (decisión de Rafa, 2026-11-29).
+                self.c.execute("DELETE FROM LINK WHERE LK_ID=?", (lid,))
+                self.record("borrada (sólo copia inversa)", comp, prim, f"{sign:+d} sin fuente",
+                            "sólo la relación inversa tiene fuente", "unverified", "cplant")
 
     def run(self):
         if self.already_applied():

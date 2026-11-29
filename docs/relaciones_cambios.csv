@@ -544,7 +544,7 @@ confirmada por fuente,Thyme,Lettuce,+1 Reported benefit; reason not recorded [un
 nueva,Nasturtium,Lettuce,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 borrada (conflicto entre fuentes),Celery,Lettuce,+1 Reported benefit; reason not recorded,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 nueva,Cabbage,Lettuce,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
-borrada (conflicto entre fuentes),Parsley,Lettuce,+1 Reported benefit; reason not recorded,la fuente dice -1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
+conflicto resuelto por fuentes,Parsley,Lettuce,+1 Reported benefit; reason not recorded,"-1 Listed as a plant to avoid; mechanism not described (ucanr-tulare, wikipedia)",traditional,ucanr-tulare
 borrada (conflicto entre fuentes),Lettuce,Broccoli,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Clover,Leek,,+1 Fixes nitrogen that neighbours and the following crop can use,extension,umn
 nueva,Leek,Swiss chard,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
@@ -580,14 +580,14 @@ nueva,Radish,Aubergine,,+1 Listed as a good companion; mechanism not described,t
 confirmada por fuente,Radish,Pea,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 nueva,Radish,Climbing french bean,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 confirmada por fuente,Strawberry,Spinach,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
-borrada (conflicto entre fuentes),Spinach,Broccoli,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
-borrada (conflicto entre fuentes),Spinach,Brussels sprouts,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
-borrada (conflicto entre fuentes),Spinach,Cabbage,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
-borrada (conflicto entre fuentes),Spinach,Cauliflower,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+conflicto resuelto por fuentes,Spinach,Broccoli,-1 Reported harm; reason not recorded,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+conflicto resuelto por fuentes,Spinach,Brussels sprouts,-1 Reported harm; reason not recorded,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+conflicto resuelto por fuentes,Spinach,Cabbage,-1 Reported harm; reason not recorded,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
+conflicto resuelto por fuentes,Spinach,Cauliflower,-1 Reported harm; reason not recorded,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
 nueva,Spinach,Chinese cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Spinach,Early cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Spinach,Kale,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
-borrada (conflicto entre fuentes),Spinach,Kohlrabi,-1 Reported harm; reason not recorded,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+conflicto resuelto por fuentes,Spinach,Kohlrabi,-1 Reported harm; reason not recorded,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia, wvu)",traditional,ucanr-tulare
 confirmada por fuente,Swiss chard,Broccoli,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 nueva,Swiss chard,Brussels sprouts,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,Swiss chard,Cabbage,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
@@ -607,7 +607,7 @@ nueva,Aubergine,Tomato,,+1 Listed as a good companion; mechanism not described,t
 nueva,Okra,Tomato,,+1 Listed as a good companion; mechanism not described,traditional,wikipedia
 confirmada por fuente,Sage,Tomato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
 confirmada por fuente,Thyme,Tomato,+1 Reported benefit; reason not recorded [unverified],+1 Listed as a good companion; mechanism not described [traditional],traditional,wikipedia
-borrada (conflicto entre fuentes),Cucumber,Tomato,-1 Encourages blight,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
+conflicto resuelto por fuentes,Cucumber,Tomato,-1 Encourages blight,"+1 Listed as a good companion; mechanism not described (ucanr-tulare, wikipedia)",traditional,ucanr-tulare
 borrada (conflicto entre fuentes),Squash,Tomato,-1 Encourages blight,la fuente dice +1 Listed as a good companion; mechanism not described,traditional,wikipedia
 nueva,"Sweetcorn,Maize",Tomato,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
 nueva,Beet,Tomato,,-1 Listed as a plant to avoid; mechanism not described,traditional,wikipedia
@@ -891,3 +891,207 @@ signo corregido por fuente,Garlic,Strawberry,-1 sin fuente,+1 Listed as compatib
 verificada por fuente,Leek,Strawberry,+1 sin fuente,+1 Listed as compatible companions; which one benefits is not stated (wvu),traditional,wvu
 verificada por fuente,Lettuce,Strawberry,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
 verificada por fuente,Spinach,Strawberry,+1 sin fuente,"+1 Listed as compatible companions; which one benefits is not stated (ucanr-tulare, wvu)",traditional,ucanr-tulare
+borrada (sólo copia inversa),Rose,Chives,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Chives,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Chives,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Peach,Chives,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rose,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Blackberry,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Currant,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Gooseberry,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Peach,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pear,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Plum,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Quince,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Raspberry,Garlic,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Onion,Leek,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Nectarine,Onion,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Peach,Onion,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Chinese cabbage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Beet,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Carrot,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Chervil,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Marjoram,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rosemary,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Thyme,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Oats,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Sweetcorn,Maize",Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Gooseberry,Broad bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Celery,Climbing french bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Dwarf french bean,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Marjoram,Dwarf french bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Thyme,Dwarf french bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Celeriac,Runner bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Marjoram,Runner bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Strawberry,Runner bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Aubergine,Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Celeriac,Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lettuce,Pea,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Strawberry,Soya bean,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Sweet pepper,Aubergine,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rose,Tomato,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apricot,Tomato,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Beet,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Carrot,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Celeriac,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Celeriac,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Onion,Parsnip,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lettuce,Parsnip,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Turnip,Radish,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Radish,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Carrot,Salsify,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Carrot,Scorzonera,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Radish,Spinach,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Sweet pepper,Basil,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Bergamot,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Mint,Bergamot,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Borage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Borage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Borage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Borage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Borage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Cannabis,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Cannabis,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Caraway,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Caraway,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Caraway,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Caraway,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Swede,Catmint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Turnip,Catmint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Radish,Catmint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Southernwood,Catmint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Thyme,Catmint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Onion,Chamomile,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Chamomile,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Mint,Chamomile,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lettuce,Chervil,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Radish,Coriander,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Spinach,Coriander,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Leek,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Onion,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Celery,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Radish,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Spinach,Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Sweetcorn,Maize",Dill,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Leek,Fennel,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Fennel,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Fennel,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broad bean,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Caraway,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Coriander,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Horehound,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lemon balm,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tarragon,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Wormwood,Fennel,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Horehound,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Horehound,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Hyssop,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Lavender,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Lavender,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Marjoram,Lavender,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Thyme,Lavender,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Citrus fruits,Lavender,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Lovage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Marjoram,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Mint,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Pennyroyal,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Pennyroyal,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Pennyroyal,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lettuce,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Chamomile,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Chervil,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lavender,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lemon balm,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tarragon,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Yarrow,Rue,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Rosemary,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Rosemary,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Rosemary,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Rosemary,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Sage,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Sage,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Sage,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Sage,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Sage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rosemary,Sage,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apricot,Southernwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rose,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apricot,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Blackberry,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Citrus fruits,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Gooseberry,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pear,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Raspberry,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Strawberry,Tansy,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Aubergine,Tarragon,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Broccoli,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cabbage,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Kohlrabi,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Turnip,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Thyme,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Marrow, courgette",Thyme,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Thyme,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Squash,Thyme,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Aubergine,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Lettuce,Thyme,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Turnip,Wormwood,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Tomato,Wormwood,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Carrot,Wormwood,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Carrot,Flax,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Asparagus,Marigold,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Basil,Marigold,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Citrus fruits,Marigold,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Melon,Morning glory,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Sweetcorn,Maize",Morning glory,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cucumber,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pumpkin,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Potato,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apricot,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pear,Nasturtium,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Beet,Sunflower,-1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Sweetcorn,Maize",Sunflower,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Rosemary,Yarrow,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),"Sweetcorn,Maize",Yarrow,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Blackberry,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Asparagus,Grape,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Brussels sprouts,Clover,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Cauliflower,Clover,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Apple,Clover,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Grape,Clover,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant
+borrada (sólo copia inversa),Pear,Clover,+1 sin fuente,sólo la relación inversa tiene fuente,unverified,cplant

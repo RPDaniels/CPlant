@@ -32,16 +32,14 @@ test("recomendaciones: resultado conocido para «Tomato friends»", () => {
   const eco = window.CPLANT_DATA.examples.find(e => e.name === "Tomato friends").plants;
   const { good, bad } = m.recommendations(eco);
   // Mismo resultado que el algoritmo original de escritorio (numpy) sobre la BD revisada.
-  // Cambios respecto a la BD original explicados en docs/relaciones_cambios.csv, por ejemplo:
-  // sale Parsley (contradicción resuelta a +1); entran Beet y Sweetcorn (relaciones nuevas);
-  // salen Melon y Watermelon ("favorece el mildiu" borrado), Asparagus y Strawberry (signo
-  // corregido por fuente) y entra Lettuce (Wikipedia: lechuga y apio, a evitar).
-  assert.deepStrictEqual(bad.map(r => en(r.id)).sort(), ["Angelica", "Anise", "Apricot", "Aubergine", "Beet",
-    "Broad bean", "Broccoli", "Brussels sprouts", "Cabbage", "Caraway", "Cauliflower", "Clover", "Cucumber", "Dill",
-    "Dwarf french bean", "Fennel", "Florence fennel", "Globe artichoke", "Kale", "Kohlrabi", "Lettuce", "Lovage",
-    "Marjoram", "Marrow, courgette", "Pea", "Potato", "Pumpkin", "Rue", "Runner bean", "Soya bean", "Squash",
-    "Sweetcorn,Maize", "Tansy", "Walnut", "Wormwood"]);
-  assert.strictEqual(good.length, 48);
+  // Cada diferencia con la BD original está explicada en docs/relaciones_cambios.csv: por ejemplo,
+  // Cucumber, Squash y Marrow dejan de ser amenaza porque su perjuicio al tomate no se sostenía
+  // (mildiu) o las fuentes dicen lo contrario, y Apricot porque sólo era la copia inversa de otra.
+  assert.deepStrictEqual(bad.map(r => en(r.id)).sort(), ["Angelica", "Anise", "Aubergine", "Beet", "Broad bean",
+    "Broccoli", "Brussels sprouts", "Cabbage", "Caraway", "Cauliflower", "Clover", "Dill", "Dwarf french bean",
+    "Fennel", "Florence fennel", "Globe artichoke", "Kale", "Kohlrabi", "Lettuce", "Lovage", "Marjoram", "Pea",
+    "Potato", "Rue", "Runner bean", "Soya bean", "Sweetcorn,Maize", "Tansy", "Walnut", "Wormwood"]);
+  assert.strictEqual(good.length, 41);
 });
 
 test("recomendaciones: criterio sobre datos sintéticos", () => {

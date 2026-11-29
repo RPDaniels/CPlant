@@ -18,8 +18,8 @@ Cada relación tiene ahora dos campos nuevos: `LK_CONFIDENCE` y `LK_SOURCE`. Las
 |---|---|---|
 | `research` | Hay ensayos de campo citados por un servicio de extensión agraria universitario | 41 |
 | `extension` | El mecanismo y el par concreto aparecen en una guía de extensión (UMN, RHS, Penn State, Wisconsin) | 57 |
-| `traditional` | Lo recogen listas de horticultura tradicional (Wikipedia, tablas de servicios de extensión), o el dataset original con un motivo concreto | 1025 |
-| `unverified` | Sólo está en el dataset original, sin motivo ni fuente localizada | 478 |
+| `traditional` | Lo recogen listas de horticultura tradicional (Wikipedia, tablas de servicios de extensión), o el dataset original con un motivo concreto | 1032 |
+| `unverified` | Sólo está en el dataset original, sin motivo ni fuente localizada | 274 |
 
 Una regla genérica, como "las caléndulas reducen nematodos" aplicada a cualquier planta, nunca pasa de `traditional`. La fuente respalda el mecanismo, no ese par concreto. Sólo los pares que la fuente nombra suben a `extension` o `research`.
 
@@ -50,13 +50,15 @@ Las tres últimas son tablas publicadas por servicios de extensión, pero recoge
 | Signo corregido por una fuente de extensión | 2 |
 | Sin fuente → verificadas con las tablas de asociaciones | 152 |
 | Sin fuente → signo corregido porque una tabla dice lo contrario | 35 |
-| Borradas por conflicto entre el dataset y Wikipedia sin fuente que desempate | 16 |
+| Conflictos entre el dataset y Wikipedia resueltos porque las tablas de extensión desempatan | 7 |
+| Borradas por conflicto entre el dataset y Wikipedia sin fuente que desempate | 9 |
+| Borradas por ser sólo la copia inversa de una relación documentada | 204 |
 | Borradas por no fiables ("favorece el mildiu" en plantas que no son solanáceas) | 11 |
 | Relaciones huérfanas borradas (plantas o tipos inexistentes) | 15 |
 | Duplicado invertido borrado | 1 |
 | Descripción incoherente retirada | 1 |
 
-Antes había 1482 relaciones. 1110 de ellas, también las perjudiciales, tenían el motivo "Unknown advantage". Ahora hay 1601. A las 478 que siguen sin fuente ya no se les llama "ventaja": se muestran como "beneficio citado / perjuicio citado; motivo no registrado".
+Antes había 1482 relaciones. 1110 de ellas, también las perjudiciales, tenían el motivo "Unknown advantage". Ahora hay 1404. A las 274 que siguen sin fuente ya no se les llama "ventaja": se muestran como "beneficio citado / perjuicio citado; motivo no registrado".
 
 ### Las 22 contradicciones
 
@@ -93,36 +95,33 @@ Las 665 relaciones que sólo estaban en el dataset original se han contrastado, 
 | Una fuente dice lo mismo: pasa a `traditional` con esa fuente | 152 |
 | Una fuente dice lo contrario y ninguna respalda el original: se cambia el signo | 35 |
 | Las fuentes no se ponen de acuerdo: sin cambios | 9 |
-| Ninguna fuente habla del par | 469 |
+| Sólo era la copia inversa de una relación documentada: borrada | 204 |
+| Ninguna fuente habla del par: se queda como `unverified` | 274 |
 
-De las **478 que siguen sin fuente**:
+Sobre las **copias inversas**: el dataset original guardaba muchas relaciones en los dos sentidos. Por ejemplo, como "el cebollino ayuda al tomate" está documentado, también aparecía "el tomate ayuda al cebollino", y eso ninguna fuente lo dice. Eran 204 (171 beneficios y 33 perjuicios) y se han borrado por decisión de Rafa. Cada una está en el CSV como `borrada (sólo copia inversa)`.
 
-- **204 sólo existen como copia inversa** de una relación documentada: 171 beneficios y 33 perjuicios. El dataset original guardaba muchas relaciones en los dos sentidos. Por ejemplo, como "el cebollino ayuda al tomate" está documentado, también aparecía "el tomate ayuda al cebollino", y eso ninguna fuente lo dice. Ahora el motivo lo indica: "sólo consta como inversa de una relación documentada".
-- **274 no tienen ninguna fuente**: 198 beneficios y 76 perjuicios. Son sobre todo frutales, aromáticas y plantas silvestres que las tablas no cubren.
+Las **274 que siguen sin fuente** (198 beneficios y 76 perjuicios) son sobre todo de frutales, aromáticas y plantas silvestres que las tablas no cubren. Se mantienen, y en la web se pueden ocultar con el filtro.
 
 Las 9 sin cambios por desacuerdo son: patata → guisante (Wikipedia y WVU a favor, UC en contra), las brasicáceas → eneldo (la propia tabla de WVU dice las dos cosas), tomate → eneldo y pimiento → judía escarlata (Wikipedia se contradice entre filas).
 
-Siete de los 16 conflictos que se borraron antes tendrían ahora desempate, porque las tablas nuevas coinciden con Wikipedia y contradicen al dataset: espinaca → 5 brasicáceas (compañeras según WVU y UC), pepino → tomate (compañeras según UC) y perejil → lechuga (a evitar según UC). No los he recuperado, porque se borraron por decisión tuya.
-
 ## Relaciones borradas por no fiables (decisión de Rafa, 29-11-2026)
 
-**16 conflictos.** El dataset original y Wikipedia decían lo contrario, y ninguna fuente de extensión desempataba. Se han borrado las dos versiones, así que el par queda sin relación. Son:
+**16 conflictos entre el dataset original y Wikipedia.**
 
-- chirivía y rábano → zanahoria;
-- brócoli, apio y perejil → lechuga;
-- lechuga, espinaca y tomate → brócoli;
-- espinaca → coles de Bruselas, col, coliflor y colinabo;
-- pepino, calabaza y romero → tomate;
-- capuchina → coliflor.
+- **7 se resuelven con la fuente**, porque las tablas de extensión coinciden con Wikipedia y ninguna con el dataset:
+  - espinaca → brócoli, coles de Bruselas, col, coliflor y colinabo pasan a +1 (compañeras según WVU y UC);
+  - pepino → tomate pasa a +1 (compañeras según UC);
+  - perejil → lechuga pasa a −1 (a evitar según UC).
+- **Los otros 9 se borran**, porque nada desempata: chirivía y rábano → zanahoria; brócoli y apio → lechuga; lechuga y tomate → brócoli; calabaza y romero → tomate; capuchina → coliflor.
 
 **13 relaciones "Encourages blight" (favorece el mildiu)** de cucurbitáceas y frambuesa hacia tomate y patata. El mildiu de tomate y patata (*Phytophthora infestans*) sólo ataca solanáceas ([RHS](https://www.rhs.org.uk/disease/tomato-blight)). Dos de ellas (pepino y calabaza → tomate) ya estaban entre los conflictos, así que el CSV registra 11 aquí.
 
-Cada borrado está en el CSV con la acción `borrada (conflicto entre fuentes)` o `borrada (no fiable)`.
+Cada cambio está en el CSV con la acción `conflicto resuelto por fuentes`, `borrada (conflicto entre fuentes)` o `borrada (no fiable)`.
 
 **Pendiente:**
 
 - El nogal de la BD es *Juglans regia*, que produce bastante menos juglona que el nogal negro (*J. nigra*), al que se refiere la fuente de Wisconsin. Los perjuicios del nogal probablemente están exagerados para el nogal común.
-- Quedan 478 relaciones `unverified` (ver arriba). En la web se ven con línea discontinua y se pueden ocultar con el filtro "Mostrar relaciones".
+- Quedan 274 relaciones `unverified` (ver arriba). En la web se ven con línea discontinua y se pueden ocultar con el filtro "Mostrar relaciones".
 
 ## En la web
 
