@@ -1,0 +1,367 @@
+plant,field,value,source,note
+Beet,frost,semi-hardy,csu-720,CSU: «Beets»
+Beet,plant_out_weeks,-2..0,csu-720,CSU: «Beets»; semanas respecto a la última helada media de primavera
+Beet,spacing_cm,10..15,csu-720,CSU: «Beets»; distancia en todas direcciones
+Beet,depth_cm,2,csu-720,CSU: «Beets»
+Beet,harvest_days,60,csu-720,CSU: «Beets»; desde la siembra
+Beet,method,seed,csu-720,CSU: «Beets»
+Broccoli,frost,hardy,csu-720,CSU: «Broccoli»
+Broccoli,plant_out_weeks,-4..-2,csu-720,CSU: «Broccoli»; semanas respecto a la última helada media de primavera
+Broccoli,spacing_cm,46,csu-720,CSU: «Broccoli»; distancia en todas direcciones
+Broccoli,depth_cm,1,csu-720,CSU: «Broccoli»
+Broccoli,harvest_days,65,csu-720,CSU: «Broccoli»; desde el trasplante
+Broccoli,transplant_age_weeks,5..7,csu-720,CSU: «Broccoli»; edad del plantón al trasplantar
+Broccoli,method,transplant,csu-720,CSU: «Broccoli»
+Cabbage,frost,hardy,csu-720,CSU: «Cabbage»
+Early cabbage,frost,hardy,csu-720,CSU: «Cabbage»
+Red cabbage,frost,hardy,csu-720,CSU: «Cabbage»
+Cabbage,plant_out_weeks,-4..-2,csu-720,CSU: «Cabbage»; semanas respecto a la última helada media de primavera
+Early cabbage,plant_out_weeks,-4..-2,csu-720,CSU: «Cabbage»; semanas respecto a la última helada media de primavera
+Red cabbage,plant_out_weeks,-4..-2,csu-720,CSU: «Cabbage»; semanas respecto a la última helada media de primavera
+Cabbage,spacing_cm,46,csu-720,CSU: «Cabbage»; distancia en todas direcciones
+Early cabbage,spacing_cm,46,csu-720,CSU: «Cabbage»; distancia en todas direcciones
+Red cabbage,spacing_cm,46,csu-720,CSU: «Cabbage»; distancia en todas direcciones
+Cabbage,depth_cm,1,csu-720,CSU: «Cabbage»
+Early cabbage,depth_cm,1,csu-720,CSU: «Cabbage»
+Red cabbage,depth_cm,1,csu-720,CSU: «Cabbage»
+Cabbage,harvest_days,85,csu-720,CSU: «Cabbage»; desde el trasplante
+Early cabbage,harvest_days,85,csu-720,CSU: «Cabbage»; desde el trasplante
+Red cabbage,harvest_days,85,csu-720,CSU: «Cabbage»; desde el trasplante
+Cabbage,transplant_age_weeks,5..7,csu-720,CSU: «Cabbage»; edad del plantón al trasplantar
+Early cabbage,transplant_age_weeks,5..7,csu-720,CSU: «Cabbage»; edad del plantón al trasplantar
+Red cabbage,transplant_age_weeks,5..7,csu-720,CSU: «Cabbage»; edad del plantón al trasplantar
+Cabbage,method,transplant,csu-720,CSU: «Cabbage»
+Early cabbage,method,transplant,csu-720,CSU: «Cabbage»
+Red cabbage,method,transplant,csu-720,CSU: «Cabbage»
+Carrot,frost,semi-hardy,csu-720,CSU: «Carrots»
+Carrot,plant_out_weeks,-2..0,csu-720,CSU: «Carrots»; semanas respecto a la última helada media de primavera
+Carrot,spacing_cm,5..8,csu-720,CSU: «Carrots»; distancia en todas direcciones
+Carrot,depth_cm,0.6,csu-720,CSU: «Carrots»
+Carrot,harvest_days,70,csu-720,CSU: «Carrots»; desde la siembra
+Carrot,method,seed,csu-720,CSU: «Carrots»
+Cauliflower,frost,semi-hardy,csu-720,CSU: «Cauliflower»
+Cauliflower,plant_out_weeks,-2..0,csu-720,CSU: «Cauliflower»; semanas respecto a la última helada media de primavera
+Cauliflower,spacing_cm,46,csu-720,CSU: «Cauliflower»; distancia en todas direcciones
+Cauliflower,depth_cm,1,csu-720,CSU: «Cauliflower»
+Cauliflower,transplant_age_weeks,5..7,csu-720,CSU: «Cauliflower»; edad del plantón al trasplantar
+Cauliflower,method,transplant,csu-720,CSU: «Cauliflower»
+Kohlrabi,frost,hardy,csu-720,CSU: «Kohlrabi»
+Kohlrabi,plant_out_weeks,-4..-2,csu-720,CSU: «Kohlrabi»; semanas respecto a la última helada media de primavera
+Kohlrabi,spacing_cm,18..23,csu-720,CSU: «Kohlrabi»; distancia en todas direcciones
+Kohlrabi,depth_cm,1,csu-720,CSU: «Kohlrabi»
+Kohlrabi,harvest_days,50,csu-720,CSU: «Kohlrabi»; desde la siembra
+Kohlrabi,method,seed,csu-720,CSU: «Kohlrabi»
+Leek,spacing_cm,10..15,csu-720,CSU: «Leeks»; distancia en todas direcciones
+Leek,depth_cm,0.6,csu-720,CSU: «Leeks»
+Leek,harvest_days,120,csu-720,CSU: «Leeks»; desde la siembra
+Leek,method,seed,csu-720,CSU: «Leeks»
+Lettuce,frost,hardy,csu-720,CSU: «Lettuce (leaf types)»
+Lettuce,plant_out_weeks,-4..-2,csu-720,CSU: «Lettuce (leaf types)»; semanas respecto a la última helada media de primavera
+Lettuce,spacing_cm,18..23,csu-720,CSU: «Lettuce (leaf types)»; distancia en todas direcciones
+Lettuce,depth_cm,0.6,csu-720,CSU: «Lettuce (leaf types)»
+Lettuce,harvest_days,60,csu-720,CSU: «Lettuce (leaf types)»; desde la siembra
+Lettuce,method,seed,csu-720,CSU: «Lettuce (leaf types)»
+Onion,frost,hardy,csu-720,"CSU: «Onion, dry (seed)»"
+Onion,plant_out_weeks,-4..-2,csu-720,"CSU: «Onion, dry (seed)»; semanas respecto a la última helada media de primavera"
+Onion,spacing_cm,10..15,csu-720,"CSU: «Onion, dry (seed)»; distancia en todas direcciones"
+Onion,depth_cm,0.6,csu-720,"CSU: «Onion, dry (seed)»"
+Onion,harvest_days,110,csu-720,"CSU: «Onion, dry (seed)»; desde la siembra"
+Onion,method,seed,csu-720,"CSU: «Onion, dry (seed)»"
+Parsnip,frost,semi-hardy,csu-720,CSU: «Parsnips»
+Parsnip,plant_out_weeks,-2..0,csu-720,CSU: «Parsnips»; semanas respecto a la última helada media de primavera
+Parsnip,spacing_cm,13..15,csu-720,CSU: «Parsnips»; distancia en todas direcciones
+Parsnip,depth_cm,1,csu-720,CSU: «Parsnips»
+Parsnip,harvest_days,70,csu-720,CSU: «Parsnips»; desde la siembra
+Parsnip,method,seed,csu-720,CSU: «Parsnips»
+Pea,frost,hardy,csu-720,CSU: «Peas»
+Pea,plant_out_weeks,-4..-2,csu-720,CSU: «Peas»; semanas respecto a la última helada media de primavera
+Pea,spacing_cm,10..15,csu-720,"CSU: «Peas»; distancia en todas direcciones; o 3""×8"""
+Pea,depth_cm,2.5,csu-720,CSU: «Peas»
+Pea,harvest_days,65,csu-720,CSU: «Peas»; desde la siembra
+Pea,method,seed,csu-720,CSU: «Peas»
+Potato,frost,semi-hardy,csu-720,CSU: «Potatoes»
+Potato,plant_out_weeks,-2..0,csu-720,CSU: «Potatoes»; semanas respecto a la última helada media de primavera
+Potato,spacing_cm,30..38,csu-720,CSU: «Potatoes»; distancia en todas direcciones
+Potato,depth_cm,10..15,csu-720,CSU: «Potatoes»
+Potato,harvest_days,125,csu-720,CSU: «Potatoes»; desde la siembra
+Potato,method,seed,csu-720,CSU: «Potatoes»
+Radish,frost,hardy,csu-720,CSU: «Radishes»
+Radish,plant_out_weeks,-4..-2,csu-720,CSU: «Radishes»; semanas respecto a la última helada media de primavera
+Radish,spacing_cm,5..8,csu-720,CSU: «Radishes»; distancia en todas direcciones
+Radish,depth_cm,1,csu-720,CSU: «Radishes»
+Radish,harvest_days,30,csu-720,CSU: «Radishes»; desde la siembra
+Radish,method,seed,csu-720,CSU: «Radishes»
+Spinach,frost,hardy,csu-720,CSU: «Spinach»
+Spinach,plant_out_weeks,-4..-2,csu-720,CSU: «Spinach»; semanas respecto a la última helada media de primavera
+Spinach,spacing_cm,10..15,csu-720,CSU: «Spinach»; distancia en todas direcciones
+Spinach,depth_cm,1,csu-720,CSU: «Spinach»
+Spinach,harvest_days,40,csu-720,CSU: «Spinach»; desde la siembra
+Spinach,method,seed,csu-720,CSU: «Spinach»
+Swiss chard,frost,semi-hardy,csu-720,CSU: «Swiss Chard»
+Swiss chard,plant_out_weeks,-2..0,csu-720,CSU: «Swiss Chard»; semanas respecto a la última helada media de primavera
+Swiss chard,spacing_cm,18..23,csu-720,CSU: «Swiss Chard»; distancia en todas direcciones
+Swiss chard,depth_cm,2.5,csu-720,CSU: «Swiss Chard»
+Swiss chard,harvest_days,60,csu-720,CSU: «Swiss Chard»; desde la siembra
+Swiss chard,method,seed,csu-720,CSU: «Swiss Chard»
+Turnip,frost,hardy,csu-720,CSU: «Turnips»
+Turnip,plant_out_weeks,-4..-2,csu-720,CSU: «Turnips»; semanas respecto a la última helada media de primavera
+Turnip,spacing_cm,10..15,csu-720,CSU: «Turnips»; distancia en todas direcciones
+Turnip,depth_cm,1,csu-720,CSU: «Turnips»
+Turnip,harvest_days,50,csu-720,CSU: «Turnips»; desde la siembra
+Turnip,method,seed,csu-720,CSU: «Turnips»
+Dwarf french bean,frost,tender,csu-720,"CSU: «Beans, snap»"
+Climbing french bean,frost,tender,csu-720,"CSU: «Beans, snap»"
+Dwarf french bean,plant_out_weeks,0..0,csu-720,"CSU: «Beans, snap»; semanas respecto a la última helada media de primavera"
+Climbing french bean,plant_out_weeks,0..0,csu-720,"CSU: «Beans, snap»; semanas respecto a la última helada media de primavera"
+Dwarf french bean,spacing_cm,15,csu-720,"CSU: «Beans, snap»; distancia en todas direcciones; o 4""×12"""
+Climbing french bean,spacing_cm,15,csu-720,"CSU: «Beans, snap»; distancia en todas direcciones; o 4""×12"""
+Dwarf french bean,depth_cm,2.5..4,csu-720,"CSU: «Beans, snap»"
+Climbing french bean,depth_cm,2.5..4,csu-720,"CSU: «Beans, snap»"
+Dwarf french bean,harvest_days,60,csu-720,"CSU: «Beans, snap»; desde la siembra"
+Climbing french bean,harvest_days,60,csu-720,"CSU: «Beans, snap»; desde la siembra"
+Dwarf french bean,method,seed,csu-720,"CSU: «Beans, snap»"
+Climbing french bean,method,seed,csu-720,"CSU: «Beans, snap»"
+Melon,frost,very-tender,csu-720,CSU: «Cantaloupe»
+Melon,plant_out_weeks,2..,csu-720,CSU: «Cantaloupe»; semanas respecto a la última helada media de primavera
+Melon,spacing_cm,91..122,csu-720,CSU: «Cantaloupe»; distancia en todas direcciones
+Melon,depth_cm,2.5..4,csu-720,CSU: «Cantaloupe»
+Melon,harvest_days,85,csu-720,CSU: «Cantaloupe»; desde la siembra
+Melon,method,seed,csu-720,CSU: «Cantaloupe»
+"Sweetcorn,Maize",frost,tender,csu-720,CSU: «Corn»
+"Sweetcorn,Maize",plant_out_weeks,0..0,csu-720,CSU: «Corn»; semanas respecto a la última helada media de primavera
+"Sweetcorn,Maize",spacing_cm,30,csu-720,"CSU: «Corn»; distancia en todas direcciones; 12""×30"" (30 cm en la fila, 76 cm entre filas)"
+"Sweetcorn,Maize",depth_cm,2.5..4,csu-720,CSU: «Corn»
+"Sweetcorn,Maize",harvest_days,60..90,csu-720,CSU: «Corn»; desde la siembra
+"Sweetcorn,Maize",method,seed,csu-720,CSU: «Corn»
+Cucumber,frost,tender,csu-720,CSU: «Cucumbers»
+Ridge cucumber,frost,tender,csu-720,CSU: «Cucumbers»
+Cucumber,plant_out_weeks,0..0,csu-720,CSU: «Cucumbers»; semanas respecto a la última helada media de primavera
+Ridge cucumber,plant_out_weeks,0..0,csu-720,CSU: «Cucumbers»; semanas respecto a la última helada media de primavera
+Cucumber,spacing_cm,61..91,csu-720,CSU: «Cucumbers»; distancia en todas direcciones; sin entutorar (entutorado: 15 cm)
+Ridge cucumber,spacing_cm,61..91,csu-720,CSU: «Cucumbers»; distancia en todas direcciones; sin entutorar (entutorado: 15 cm)
+Cucumber,depth_cm,2.5,csu-720,CSU: «Cucumbers»
+Ridge cucumber,depth_cm,2.5,csu-720,CSU: «Cucumbers»
+Cucumber,harvest_days,55,csu-720,CSU: «Cucumbers»; desde la siembra
+Ridge cucumber,harvest_days,55,csu-720,CSU: «Cucumbers»; desde la siembra
+Cucumber,method,seed,csu-720,CSU: «Cucumbers»
+Ridge cucumber,method,seed,csu-720,CSU: «Cucumbers»
+Aubergine,frost,very-tender,csu-720,CSU: «Eggplant»
+Aubergine,plant_out_weeks,2..,csu-720,CSU: «Eggplant»; semanas respecto a la última helada media de primavera
+Aubergine,spacing_cm,46..61,csu-720,CSU: «Eggplant»; distancia en todas direcciones
+Aubergine,depth_cm,0.6,csu-720,CSU: «Eggplant»
+Aubergine,harvest_days,60,csu-720,CSU: «Eggplant»; desde el trasplante
+Aubergine,transplant_age_weeks,6..9,csu-720,CSU: «Eggplant»; edad del plantón al trasplantar
+Aubergine,method,transplant,csu-720,CSU: «Eggplant»
+Sweet pepper,frost,very-tender,csu-720,CSU: «Pepper»
+Chilli pepper,frost,very-tender,csu-720,CSU: «Pepper»
+Sweet pepper,plant_out_weeks,2..,csu-720,CSU: «Pepper»; semanas respecto a la última helada media de primavera
+Chilli pepper,plant_out_weeks,2..,csu-720,CSU: «Pepper»; semanas respecto a la última helada media de primavera
+Sweet pepper,spacing_cm,38..46,csu-720,CSU: «Pepper»; distancia en todas direcciones
+Chilli pepper,spacing_cm,38..46,csu-720,CSU: «Pepper»; distancia en todas direcciones
+Sweet pepper,depth_cm,0.6,csu-720,CSU: «Pepper»
+Chilli pepper,depth_cm,0.6,csu-720,CSU: «Pepper»
+Sweet pepper,harvest_days,70,csu-720,CSU: «Pepper»; desde el trasplante
+Chilli pepper,harvest_days,70,csu-720,CSU: «Pepper»; desde el trasplante
+Sweet pepper,transplant_age_weeks,6..8,csu-720,CSU: «Pepper»; edad del plantón al trasplantar
+Chilli pepper,transplant_age_weeks,6..8,csu-720,CSU: «Pepper»; edad del plantón al trasplantar
+Sweet pepper,method,transplant,csu-720,CSU: «Pepper»
+Chilli pepper,method,transplant,csu-720,CSU: «Pepper»
+Tomato,frost,very-tender,csu-720,CSU: «Tomato»
+Tomato,plant_out_weeks,2..,csu-720,CSU: «Tomato»; semanas respecto a la última helada media de primavera
+Tomato,spacing_cm,61,csu-720,CSU: «Tomato»; distancia en todas direcciones; entutorado
+Tomato,depth_cm,0.6,csu-720,CSU: «Tomato»
+Tomato,harvest_days,65,csu-720,CSU: «Tomato»; desde el trasplante
+Tomato,transplant_age_weeks,5..7,csu-720,CSU: «Tomato»; edad del plantón al trasplantar
+Tomato,method,transplant,csu-720,CSU: «Tomato»
+"Marrow, courgette",frost,tender,csu-720,CSU: «Squash summer»
+"Marrow, courgette",plant_out_weeks,0..0,csu-720,CSU: «Squash summer»; semanas respecto a la última helada media de primavera
+"Marrow, courgette",spacing_cm,91..122,csu-720,CSU: «Squash summer»; distancia en todas direcciones
+"Marrow, courgette",depth_cm,2.5..4,csu-720,CSU: «Squash summer»
+"Marrow, courgette",harvest_days,50,csu-720,CSU: «Squash summer»; desde la siembra
+"Marrow, courgette",method,seed,csu-720,CSU: «Squash summer»
+Pumpkin,frost,very-tender,csu-720,CSU: «Squash winter»
+Pumpkin,plant_out_weeks,2..,csu-720,CSU: «Squash winter»; semanas respecto a la última helada media de primavera
+Pumpkin,spacing_cm,91..122,csu-720,CSU: «Squash winter»; distancia en todas direcciones
+Pumpkin,depth_cm,2.5..4,csu-720,CSU: «Squash winter»
+Pumpkin,harvest_days,100,csu-720,CSU: «Squash winter»; desde la siembra
+Pumpkin,method,seed,csu-720,CSU: «Squash winter»
+Watermelon,frost,very-tender,csu-720,CSU: «Watermelons»
+Watermelon,plant_out_weeks,2..,csu-720,CSU: «Watermelons»; semanas respecto a la última helada media de primavera
+Watermelon,spacing_cm,91..122,csu-720,CSU: «Watermelons»; distancia en todas direcciones
+Watermelon,depth_cm,2.5..4,csu-720,CSU: «Watermelons»
+Watermelon,harvest_days,85,csu-720,CSU: «Watermelons»; desde la siembra
+Watermelon,method,seed,csu-720,CSU: «Watermelons»
+Tomato,family,Solanaceae,wsu-rotation,nightshade
+Aubergine,family,Solanaceae,wsu-rotation,nightshade
+Sweet pepper,family,Solanaceae,wsu-rotation,nightshade
+Chilli pepper,family,Solanaceae,wsu-rotation,nightshade
+Potato,family,Solanaceae,uga-anr1254,
+Pea,family,Fabaceae,wsu-rotation,legumes
+Dwarf french bean,family,Fabaceae,wsu-rotation,legumes
+Climbing french bean,family,Fabaceae,wsu-rotation,legumes
+Runner bean,family,Fabaceae,wsu-rotation,legumes
+Clover,family,Fabaceae,wsu-rotation,legumes
+Soya bean,family,Fabaceae,psu-families,"soybean, fava bean, peanut"
+Broad bean,family,Fabaceae,psu-families,"soybean, fava bean, peanut"
+Peanut,family,Fabaceae,psu-families,"soybean, fava bean, peanut"
+Lettuce,family,Asteraceae,wsu-rotation,chicories
+Sunflower,family,Asteraceae,wsu-rotation,chicories
+Salsify,family,Asteraceae,uga-anr1254,
+Jerusalem artichoke,family,Asteraceae,uga-anr1254,
+Globe artichoke,family,Asteraceae,psu-families,"artichoke, dandelion, chamomile"
+Dandelion,family,Asteraceae,psu-families,"artichoke, dandelion, chamomile"
+Chamomile,family,Asteraceae,psu-families,"artichoke, dandelion, chamomile"
+Wild chamomile,family,Asteraceae,psu-families,"artichoke, dandelion, chamomile"
+Carrot,family,Apiaceae,wsu-rotation,umbels
+Celery,family,Apiaceae,wsu-rotation,umbels
+Anise,family,Apiaceae,wsu-rotation,umbels
+Coriander,family,Apiaceae,wsu-rotation,umbels
+Dill,family,Apiaceae,wsu-rotation,umbels
+Fennel,family,Apiaceae,wsu-rotation,umbels
+Florence fennel,family,Apiaceae,wsu-rotation,umbels
+Parsley,family,Apiaceae,wsu-rotation,umbels
+Parsnip,family,Apiaceae,wsu-rotation,umbels
+Celeriac,family,Apiaceae,wsu-rotation,«celery»; el apionabo es Apium graveolens var. rapaceum
+Beet,family,Chenopodiaceae,wsu-rotation,chenopods
+Swiss chard,family,Chenopodiaceae,wsu-rotation,chenopods
+Spinach,family,Chenopodiaceae,wsu-rotation,chenopods
+Cabbage,family,Brassicaceae,wsu-rotation,brassicas
+Early cabbage,family,Brassicaceae,wsu-rotation,brassicas
+Red cabbage,family,Brassicaceae,wsu-rotation,brassicas
+Broccoli,family,Brassicaceae,wsu-rotation,brassicas
+Brussels sprouts,family,Brassicaceae,wsu-rotation,brassicas
+Kale,family,Brassicaceae,wsu-rotation,brassicas
+Radish,family,Brassicaceae,wsu-rotation,brassicas
+Turnip,family,Brassicaceae,wsu-rotation,brassicas
+Cauliflower,family,Brassicaceae,uga-anr1254,rutabaga = colinabo (swede)
+Kohlrabi,family,Brassicaceae,uga-anr1254,rutabaga = colinabo (swede)
+Chinese cabbage,family,Brassicaceae,uga-anr1254,rutabaga = colinabo (swede)
+Mustard,family,Brassicaceae,uga-anr1254,rutabaga = colinabo (swede)
+Swede,family,Brassicaceae,uga-anr1254,rutabaga = colinabo (swede)
+Garlic,family,Alliaceae,wsu-rotation,alliums
+Onion,family,Alliaceae,wsu-rotation,alliums
+Leek,family,Alliaceae,wsu-rotation,alliums
+Shallot,family,Alliaceae,wsu-rotation,alliums
+Chives,family,Alliaceae,uga-anr1254,
+Cucumber,family,Cucurbitaceae,wsu-rotation,cucurbits
+Ridge cucumber,family,Cucurbitaceae,wsu-rotation,cucurbits
+Squash,family,Cucurbitaceae,wsu-rotation,cucurbits
+Pumpkin,family,Cucurbitaceae,wsu-rotation,cucurbits
+"Marrow, courgette",family,Cucurbitaceae,wsu-rotation,cucurbits
+Melon,family,Cucurbitaceae,uga-anr1254,
+Watermelon,family,Cucurbitaceae,uga-anr1254,
+Okra,family,Malvaceae,uga-anr1254,
+"Sweetcorn,Maize",family,Poaceae,uga-anr1254,
+Wheat,family,Poaceae,psu-families,
+Barley,family,Poaceae,psu-families,
+Oats,family,Poaceae,psu-families,
+Apple,family,Rosaceae,psu-families,
+Peach,family,Rosaceae,psu-families,
+Plum,family,Rosaceae,psu-families,
+Pear,family,Rosaceae,psu-families,
+Cherry,family,Rosaceae,psu-families,
+Strawberry,family,Rosaceae,psu-families,
+Blackberry,family,Rosaceae,psu-families,
+Raspberry,family,Rosaceae,psu-families,
+Blueberry,family,Ericaceae,psu-families,
+Cranberry,family,Ericaceae,psu-families,
+Rhubarb,family,Polygonaceae,psu-families,
+Lavender,family,Lamiaceae,psu-families,catnip = Catmint (Nepeta cataria)
+Basil,family,Lamiaceae,psu-families,catnip = Catmint (Nepeta cataria)
+Rosemary,family,Lamiaceae,psu-families,catnip = Catmint (Nepeta cataria)
+Sage,family,Lamiaceae,psu-families,catnip = Catmint (Nepeta cataria)
+Thyme,family,Lamiaceae,psu-families,catnip = Catmint (Nepeta cataria)
+Mint,family,Lamiaceae,psu-families,catnip = Catmint (Nepeta cataria)
+Peppermint,family,Lamiaceae,psu-families,catnip = Catmint (Nepeta cataria)
+Catmint,family,Lamiaceae,psu-families,catnip = Catmint (Nepeta cataria)
+Asparagus,family,Liliaceae,psu-families,la fuente agrupa espárrago con las aliáceas como Liliaceae
+Tomato,feeder,heavy,wsu-rotation,nightshade = heavy feeder
+Aubergine,feeder,heavy,wsu-rotation,nightshade = heavy feeder
+Sweet pepper,feeder,heavy,wsu-rotation,nightshade = heavy feeder
+Chilli pepper,feeder,heavy,wsu-rotation,nightshade = heavy feeder
+Turnip,feeder,light,wsu-rotation,
+Pea,feeder,builder,wsu-rotation,legume family = soil builder
+Dwarf french bean,feeder,builder,wsu-rotation,legume family = soil builder
+Climbing french bean,feeder,builder,wsu-rotation,legume family = soil builder
+Runner bean,feeder,builder,wsu-rotation,legume family = soil builder
+Clover,feeder,builder,wsu-rotation,legume family = soil builder
+Soya bean,feeder,builder,wsu-rotation,legume family = soil builder
+Broad bean,feeder,builder,wsu-rotation,legume family = soil builder
+Peanut,feeder,builder,wsu-rotation,legume family = soil builder
+Apple,ph,5.0..6.5,uconn-ph,
+Apricot,ph,6.0..7.0,uconn-ph,
+Blackberry,ph,5.0..6.0,uconn-ph,
+Blueberry,ph,4.5..5.5,uconn-ph,
+Cherry,ph,6.0..7.5,uconn-ph,
+Cranberry,ph,5.5..6.5,uconn-ph,
+Grape,ph,6.0..7.0,uconn-ph,«Grapevine»
+Melon,ph,5.5..6.5,uconn-ph,
+Mulberry,ph,6.0..7.5,uconn-ph,
+Nectarine,ph,6.0..7.5,uconn-ph,
+Peach,ph,6.0..7.5,uconn-ph,
+Pear,ph,6.0..7.5,uconn-ph,
+Plum,ph,6.0..7.5,uconn-ph,
+Quince,ph,6.0..7.5,uconn-ph,
+Raspberry,ph,5.0..6.5,uconn-ph,
+Rhubarb,ph,5.5..7.0,uconn-ph,
+Strawberry,ph,5.0..7.5,uconn-ph,
+Watermelon,ph,5.5..6.5,uconn-ph,
+Globe artichoke,ph,6.5..7.5,uconn-ph,«Artichoke»
+Asparagus,ph,6.0..8.0,uconn-ph,
+Basil,ph,5.5..6.5,uconn-ph,
+Runner bean,ph,6.0..7.5,uconn-ph,"«Bean (Runner, Broad, French)»"
+Broad bean,ph,6.0..7.5,uconn-ph,"«Bean (Runner, Broad, French)»"
+Dwarf french bean,ph,6.0..7.5,uconn-ph,"«Bean (Runner, Broad, French)»"
+Climbing french bean,ph,6.0..7.5,uconn-ph,"«Bean (Runner, Broad, French)»"
+Beet,ph,6.0..7.5,uconn-ph,«Beetroot»
+Broccoli,ph,6.0..7.0,uconn-ph,
+Brussels sprouts,ph,6.0..7.5,uconn-ph,
+Cabbage,ph,6.0..7.5,uconn-ph,
+Early cabbage,ph,6.0..7.5,uconn-ph,
+Red cabbage,ph,6.0..7.5,uconn-ph,
+Carrot,ph,5.5..7.0,uconn-ph,
+Cauliflower,ph,5.5..7.5,uconn-ph,
+Celery,ph,6.0..7.0,uconn-ph,
+Chinese cabbage,ph,6.0..7.5,uconn-ph,
+Chives,ph,6.0..7.0,uconn-ph,
+"Sweetcorn,Maize",ph,5.5..7.5,uconn-ph,
+Cucumber,ph,5.5..7.5,uconn-ph,
+Ridge cucumber,ph,5.5..7.5,uconn-ph,
+Fennel,ph,5.0..6.0,uconn-ph,«Fennel»; no distingue el hinojo de Florencia
+Garlic,ph,5.5..7.5,uconn-ph,
+Ginger,ph,6.0..8.0,uconn-ph,
+Horseradish,ph,6.0..7.0,uconn-ph,
+Kale,ph,6.0..7.5,uconn-ph,
+Kohlrabi,ph,6.0..7.5,uconn-ph,
+Leek,ph,6.0..8.0,uconn-ph,
+Lettuce,ph,6.0..7.0,uconn-ph,
+Marjoram,ph,6.0..8.0,uconn-ph,
+Mint,ph,7.0..8.0,uconn-ph,
+Mustard,ph,6.0..7.5,uconn-ph,
+Onion,ph,6.0..7.0,uconn-ph,
+Parsley,ph,5.0..7.0,uconn-ph,
+Parsnip,ph,5.5..7.5,uconn-ph,
+Pea,ph,6.0..7.5,uconn-ph,
+Sweet pepper,ph,5.5..7.0,uconn-ph,
+Chilli pepper,ph,5.5..7.0,uconn-ph,
+Peppermint,ph,6.0..7.5,uconn-ph,
+Potato,ph,4.5..6.0,uconn-ph,
+Pumpkin,ph,5.5..7.5,uconn-ph,
+Radish,ph,6.0..7.0,uconn-ph,
+Rosemary,ph,5.0..6.0,uconn-ph,
+Sage,ph,5.5..6.5,uconn-ph,
+Shallot,ph,5.5..7.0,uconn-ph,
+Spinach,ph,6.0..7.5,uconn-ph,
+Thyme,ph,5.5..7.0,uconn-ph,
+Tomato,ph,5.5..7.5,uconn-ph,
+Turnip,ph,5.5..7.0,uconn-ph,
+Marigold,ph,5.5..7.0,uconn-ph,
+Nasturtium,ph,5.5..7.5,uconn-ph,
+Sunflower,ph,5.0..7.0,uconn-ph,
+Rose,ph,5.5..7.0,uconn-ph,«Rose Hybrid Tea»
+Chrysanthemum,ph,6.0..7.0,uconn-ph,
+Columbine,ph,6.0..7.0,uconn-ph,
+Foxglove,ph,6.0..7.5,uconn-ph,
+Gladiolus,ph,6.0..7.0,uconn-ph,
+Morning glory,ph,6.0..7.5,uconn-ph,
+Sweet pea,ph,6.0..7.5,uconn-ph,

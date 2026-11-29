@@ -2,8 +2,20 @@
 (function () {
   "use strict";
 
-  const model = CPlantCore.createModel(window.CPLANT_DATA);
+  const D = CPlantDesign;
   const STORE_KEY = "cplant.v1";
+  const EDITS_KEY = "cplant.edits.v1";
+  let edits = loadEdits();
+  let model, design;
+  /** Rehace el modelo a partir de los datos base + las ediciones del usuario. */
+  function rebuild() {
+    const r = D.applyEdits(window.CPLANT_DATA, window.CPLANT_DESIGN || {}, edits);
+    model = CPlantCore.createModel(r.data, { minConfidence: model ? model.minConfidence : undefined });
+    design = r.design;
+    model.baseData = window.CPLANT_DATA;
+    model.data = r.data;
+  }
+  rebuild();
 
   // ---------------------------------------------------------------- i18n
   const T = {
@@ -35,6 +47,7 @@
       none: "—", affects: "afecta a",
       statusMember: "en el ecosistema", statusGood: "recomendada", statusBad: "amenaza",
       minConf: "Mostrar relaciones",
+      hiddenUnfit: n => `${n} recomendada(s) oculta(s) porque no encajan con el sitio.`,
       conf: { unverified: "sin verificar", traditional: "tradicional", extension: "extensión agraria", research: "investigación" },
       confFilter: { unverified: "todas", traditional: "tradicionales o mejor", extension: "con fuente de extensión o investigación", research: "sólo investigación" },
     },
@@ -66,6 +79,7 @@
       none: "—", affects: "affects",
       statusMember: "in ecosystem", statusGood: "recommended", statusBad: "threat",
       minConf: "Show relations",
+      hiddenUnfit: n => `${n} recommendation(s) hidden because they don't suit the site.`,
       conf: { unverified: "unverified", traditional: "traditional", extension: "extension service", research: "research" },
       confFilter: { unverified: "all", traditional: "traditional or better", extension: "backed by extension or research", research: "research only" },
     },
@@ -91,6 +105,10 @@
     saved: store.saved || {},
     ecoName: store.ecoName || "",
     tab: "analysis",
+    view: ["graph", "plan", "cal"].includes(store.view) ? store.view : "graph",
+    site: store.site || {},
+    plan: normPlan(store.plan),
+    fitOnly: !!store.fitOnly,
   };
   const hashIds = readHash();
   if (hashIds) { state.members = hashIds; state.ecoName = ""; }
@@ -113,9 +131,36 @@
     }
     return el("span", { class: "prov" }, ...parts);
   }
+  const SIDE_TABS = ["analysis", "plant", "site", "edits"];
   const groupLabel = g => (GROUPS[g] || [g, g])[state.lang === "es" ? 0 : 1];
   const isMember = id => state.members.includes(id);
   const byName = (a, b) => name(a).localeCompare(name(b), state.lang);
+
+  function loadEdits() {
+    try {
+      const e = JSON.parse(localStorage.getItem(EDITS_KEY));
+      if (e && e.format === "cplant-edits") return D.mergeEdits(D.emptyEdits(), e);
+    } catch (e) { /* sin almacenamiento */ }
+    return D.emptyEdits();
+  }
+  function persistEdits() {
+    try { localStorage.setItem(EDITS_KEY, JSON.stringify(edits)); } catch (e) { /* sin almacenamiento */ }
+  }
+  /** Plano vacío o normalizado: bancales fijos y plantaciones por temporada. */
+  function normPlan(p) {
+    const y = new Date().getFullYear();
+    const plan = p && typeof p === "object" ? p : {};
+    return {
+      width: Number(plan.width) > 0 ? Number(plan.width) : 10,
+      height: Number(plan.height) > 0 ? Number(plan.height) : 6,
+      defaultRange: Number(plan.defaultRange) > 0 ? Number(plan.defaultRange) : 1,
+      beds: Array.isArray(plan.beds) ? plan.beds : [],
+      seasons: Array.isArray(plan.seasons) && plan.seasons.length ? plan.seasons : [{ name: String(y), year: y, placements: [] }],
+      current: Number.isInteger(plan.current) ? plan.current : 0,
+    };
+  }
+  /** Un ecosistema guardado: antes era una lista de ids; ahora también lleva sitio y plano. */
+  const ecoPlants = v => Array.isArray(v) ? v : (v && v.plants) || [];
 
   function loadStore() {
     try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
@@ -123,7 +168,8 @@
   function persist() {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
-        lang: state.lang, minConf: state.minConf, current: state.members, saved: state.saved, ecoName: state.ecoName }));
+        lang: state.lang, minConf: state.minConf, current: state.members, saved: state.saved, ecoName: state.ecoName,
+        view: state.view, site: state.site, plan: state.plan, fitOnly: state.fitOnly }));
     } catch (e) { /* almacenamiento no disponible: la app sigue funcionando */ }
   }
   function readHash() {
@@ -146,7 +192,12 @@
     for (const c of children.flat()) if (c != null && c !== false) node.append(c);
     return node;
   }
-  const img = (id, cls) => el("img", { src: `img/${id}.webp`, alt: "", class: cls, loading: "lazy", decoding: "async" });
+  /** Miniatura; las plantas creadas en la web no tienen imagen y muestran su inicial. */
+  const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#9bb58a"/><path d="M32 50V26M32 34c-8 0-12-6-12-12 8 0 12 5 12 12zm0-4c0-8 5-13 13-13 0 8-5 13-13 13z" stroke="#fff" stroke-width="3" fill="none"/></svg>');
+  const imgSrc = id => (id >= D.NEW_ID_BASE ? PLACEHOLDER : `img/${id}.webp`);
+  const img = (id, cls) => el("img", { src: imgSrc(id), alt: "", class: cls, loading: "lazy", decoding: "async",
+    onerror: ev => { ev.target.src = PLACEHOLDER; } });
 
   let statusTimer;
   function flash(msg) {
@@ -169,6 +220,7 @@
   }
   function select(id) {
     state.selected = id;
+    state.editing = null;
     state.tab = "plant";
     renderSide();
     renderCatalog();
@@ -204,13 +256,15 @@
     const items = [...model.plants.values()]
       .filter(p => state.group === null || p.group === state.group)
       .filter(p => !q || [p.es, p.en, p.lat].some(s => s.toLowerCase().includes(q)))
+      .filter(p => !state.fitOnly || D.siteFit(design.traits, p.id, state.site).status !== "bad")
       .sort((a, b) => a[state.lang].localeCompare(b[state.lang], state.lang));
     $("#catalog-count").textContent = t("plantsN")(items.length);
     const grid = $("#grid");
     grid.replaceChildren(...items.map(p => {
       const st = status.get(p.id) || "";
       const member = isMember(p.id);
-      return el("li", { class: `card ${st}${state.selected === p.id ? " selected" : ""}` },
+      const fit = D.siteFit(design.traits, p.id, state.site).status;
+      return el("li", { class: `card ${st}${state.selected === p.id ? " selected" : ""} fit-${fit}` },
         el("button", { type: "button", class: "card-main", onclick: () => select(p.id),
                        title: p.lat ? `${p[state.lang]} — ${p.lat}` : p[state.lang] },
           img(p.id, "card-img"), el("span", { class: "card-name" }, p[state.lang])),
@@ -249,7 +303,11 @@
   function renderAnalysis(view) {
     if (!state.members.length) { view.append(el("p", { class: "muted" }, t("emptyAnalysis"))); return; }
     const s = model.summary(state.members);
-    const { good, bad } = model.recommendations(state.members);
+    const rec = model.recommendations(state.members);
+    const fitBad = id => D.siteFit(design.traits, id, state.site).status === "bad";
+    const good = state.fitOnly ? rec.good.filter(r => !fitBad(r.id)) : rec.good;
+    const bad = rec.bad;
+    const hiddenUnfit = rec.good.length - good.length;
 
     const conflicts = s.edges.filter(e => e.kind !== "good");
     view.append(el("h3", {}, t("conflicts"), el("span", { class: "count" }, conflicts.length)));
@@ -262,6 +320,7 @@
       `${t("helps")} ${names(r.helps)}`,
       r.harmedBy.length ? el("span", { class: "warn" }, ` · ⚠ ${t("harmedBy")} ${names(r.harmedBy)}`) : null)))
       : el("p", { class: "muted" }, t("noRecommended")));
+    if (hiddenUnfit) view.append(el("p", { class: "muted" }, t("hiddenUnfit")(hiddenUnfit)));
 
     view.append(el("h3", {}, t("threats"), el("span", { class: "count" }, bad.length)));
     view.append(bad.length ? collapsible(bad, 6, r => plantChip(r.id, el("span", { class: "rel-why bad" },
@@ -288,6 +347,7 @@
 
   function renderPlant(view) {
     const id = state.selected;
+    if (state.editing != null) { ui.renderPlantEditor(view, state.editing); return; }
     if (id == null) { view.append(el("p", { class: "muted" }, t("selectPlant"))); return; }
     const p = model.plants.get(id);
     const other = state.lang === "es" ? p.en : p.es;
@@ -320,17 +380,18 @@
     section(t("hurtBy"), recv, l => l.b, -1);
     section(t("helpsTo"), emit, l => l.a, +1);
     section(t("hurtsTo"), emit, l => l.a, -1);
+    ui.plantExtras(view, id);
   }
 
   function renderSide() {
-    for (const tab of ["analysis", "plant"]) {
+    for (const tab of SIDE_TABS) {
       const on = state.tab === tab;
       $(`#tab-${tab}`).setAttribute("aria-selected", String(on));
       $(`#view-${tab}`).hidden = !on;
     }
     const view = $(`#view-${state.tab}`);
     view.replaceChildren();
-    (state.tab === "analysis" ? renderAnalysis : renderPlant)(view);
+    ({ analysis: renderAnalysis, plant: renderPlant, ...ui.sideViews })[state.tab](view);
   }
 
   // ---------------------------------------------------------------- resumen y guardado
@@ -363,7 +424,12 @@
     if (v.startsWith("mine:")) {
       const n = v.slice(5);
       state.ecoName = n;
-      setMembers(state.saved[n], { keepName: true });
+      const sv = state.saved[n];
+      if (!Array.isArray(sv)) {
+        if (sv.site) state.site = { ...sv.site };
+        if (sv.plan) state.plan = normPlan(JSON.parse(JSON.stringify(sv.plan)));
+      }
+      setMembers(ecoPlants(sv), { keepName: true });
     } else if (v.startsWith("ex:")) {
       const ex = model.examples[Number(v.slice(3))];
       setMembers(ex.plants);
@@ -375,7 +441,7 @@
   function onSave() {
     const n = $("#eco-name").value.trim();
     if (!n) { flash(t("needName")); $("#eco-name").focus(); return; }
-    state.saved[n] = [...state.members];
+    state.saved[n] = { plants: [...state.members], site: { ...state.site }, plan: JSON.parse(JSON.stringify(state.plan)) };
     state.ecoName = n;
     persist();
     renderEcoSelect();
@@ -404,9 +470,12 @@
     const ecos = { ...state.saved };
     if (state.members.length && !state.ecoName) ecos[t("current").replace(/[—\s]+/g, " ").trim()] = state.members;
     const payload = {
-      format: "cplant-ecosystems", version: 1,
-      ecosystems: Object.fromEntries(Object.entries(ecos).map(([n, ids]) =>
-        [n, ids.map(id => ({ id, en: model.plants.get(id).en }))])),
+      format: "cplant-ecosystems", version: 2,
+      // version 2: cada ecosistema puede llevar también su sitio y su plano (los ids del plano son del catálogo)
+      ecosystems: Object.fromEntries(Object.entries(ecos).map(([n, v]) =>
+        [n, ecoPlants(v).filter(id => model.plants.has(id)).map(id => ({ id, en: model.plants.get(id).en }))])),
+      designs: Object.fromEntries(Object.entries(ecos).filter(([, v]) => !Array.isArray(v))
+        .map(([n, v]) => [n, { site: v.site, plan: v.plan }])),
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const a = el("a", { href: URL.createObjectURL(blob), download: "cplant-ecosistemas.json" });
@@ -428,7 +497,12 @@
         // Se resuelve por nombre inglés primero: los ids pueden cambiar entre versiones del catálogo
         const ids = items.map(it => byEn.get(String(it.en || "").toLowerCase()) ?? (model.plants.has(it.id) ? it.id : null))
           .filter(id => id != null);
-        if (ids.length) { state.saved[String(ecoName).slice(0, 60)] = [...new Set(ids)]; n++; }
+        const dz = (data.designs || {})[ecoName];
+        if (ids.length) {
+          const key = String(ecoName).slice(0, 60), plants = [...new Set(ids)];
+          state.saved[key] = dz ? { plants, site: dz.site || {}, plan: normPlan(dz.plan) } : plants;
+          n++;
+        }
       }
       persist();
       renderEcoSelect();
@@ -570,7 +644,7 @@
       for (const id of state.members) {
         const g = s("g", { class: "node", tabindex: "0", role: "button", "aria-label": name(id) });
         g.append(s("circle", { r: R + 3, class: "node-bg" }));
-        const im = s("image", { href: `img/${id}.webp`, x: -R, y: -R, width: R * 2, height: R * 2 });
+        const im = s("image", { href: imgSrc(id), x: -R, y: -R, width: R * 2, height: R * 2 });
         g.append(im);
         const label = s("text", { y: R + 15, class: "node-label" });
         label.textContent = name(id);
@@ -686,8 +760,41 @@
     renderScore();
     renderEcoSelect();
     renderSide();
-    graph.update();
+    renderViews();
   }
+
+  // ---------------------------------------------------------------- vistas centrales: grafo, plano, calendario
+  function renderViews() {
+    for (const v of ["graph", "plan", "cal"]) {
+      $(`#vtab-${v}`).setAttribute("aria-selected", String(state.view === v));
+      $(`#view-${v}`).hidden = state.view !== v;
+    }
+    $("#relayout").hidden = state.view !== "graph";
+    if (state.view === "graph") graph.update();
+    else if (state.view === "plan") ui.renderPlan($("#view-plan"));
+    else ui.renderCalendar($("#view-cal"));
+  }
+
+  /** Lo que necesita design-ui.js. */
+  const app = {
+    get model() { return model; }, get design() { return design; }, get edits() { return edits; },
+    T, state, t, name, el, img, imgSrc, flash, select, toggleMember, isMember, byName, groupLabel, GROUPS, desc, provenance,
+    persist, renderAll, renderSide, renderCatalog, normPlan, PLACEHOLDER,
+    /** Aplica un cambio a las ediciones, rehace el modelo y repinta. */
+    commitEdits(fn) {
+      fn(edits);
+      persistEdits();
+      rebuild();
+      model.setMinConfidence(state.minConf);
+      state.members = state.members.filter(id => model.plants.has(id));
+      if (state.selected != null && !model.plants.has(state.selected)) state.selected = null;
+      persist();
+      renderGroups();
+      renderAll();
+    },
+    replaceEdits(e) { edits = e; app.commitEdits(() => {}); },
+  };
+  const ui = CPlantDesignUI.init(app);
 
   // ---------------------------------------------------------------- eventos
   $("#lang-toggle").addEventListener("click", () => {
@@ -702,6 +809,12 @@
   });
   $("#search").addEventListener("input", ev => { state.query = ev.target.value; renderCatalog(); });
   $("#relayout").addEventListener("click", () => graph.relayout());
+  for (const v of ["graph", "plan", "cal"]) {
+    $(`#vtab-${v}`).addEventListener("click", () => { state.view = v; persist(); renderViews(); });
+  }
+  $("#fit-only").checked = state.fitOnly;
+  $("#fit-only").addEventListener("change", ev => { state.fitOnly = ev.target.checked; persist(); renderCatalog(); renderSide(); });
+  $("#new-plant").addEventListener("click", () => ui.newPlant());
   $("#clear").addEventListener("click", () => { setMembers([]); $("#eco-name").value = ""; });
   $("#eco-select").addEventListener("change", onSelectEco);
   $("#save").addEventListener("click", onSave);
@@ -710,7 +823,7 @@
   $("#share").addEventListener("click", onShare);
   $("#export").addEventListener("click", onExport);
   $("#import").addEventListener("change", onImport);
-  for (const tab of ["analysis", "plant"]) {
+  for (const tab of SIDE_TABS) {
     $(`#tab-${tab}`).addEventListener("click", () => { state.tab = tab; renderSide(); });
   }
   window.addEventListener("hashchange", () => { const ids = readHash(); if (ids) setMembers(ids); });

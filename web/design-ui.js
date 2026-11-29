@@ -1,0 +1,896 @@
+/* CPlant — interfaz de diseño: edición del catálogo, sitio, calendario y plano.
+ * La lógica está en design.js; aquí sólo se pinta y se recogen los cambios. */
+(function (root) {
+  "use strict";
+  const D = root.CPlantDesign;
+
+  const STR = {
+    es: {
+      newPlant: "+ Nueva planta", fitOnly: "Sólo plantas aptas para el sitio",
+      vGraph: "Grafo", vPlan: "Plano", vCal: "Calendario", site: "Sitio", editsTab: "Cambios",
+      // rasgos
+      crop: "Cultivo", noTraits: "Sin datos de cultivo con fuente.", missingTraits: n => `${n} datos sin rellenar`,
+      field: {
+        family: "Familia", life_cycle: "Ciclo", feeder: "Exigencia", frost: "Helada",
+        sun: "Insolación", soil: "Suelo", moisture: "Humedad / riego", drainage: "Drenaje", ph: "pH",
+        zone: "Zonas USDA", spacing_cm: "Marco (cm)", size_cm: "Espacio adulto (cm)", depth_cm: "Profundidad (cm)", method: "Método",
+        transplant_age_weeks: "Edad del plantón (sem.)", plant_out_weeks: "Siembra/plantación (sem. respecto a la última helada)",
+        fall_weeks: "Siembra de otoño (sem. respecto a la primera helada)", harvest_days: "Días a cosecha",
+      },
+      enumv: {
+        heavy: "exigente", medium: "media", light: "poco exigente", builder: "mejorante (leguminosa)",
+        hardy: "resistente", "semi-hardy": "semirresistente", tender: "sensible", "very-tender": "muy sensible",
+        full: "pleno sol", partial: "semisombra", shade: "sombra",
+        sand: "arenoso", loam: "franco", clay: "arcilloso", organic: "rico en materia orgánica", rocky: "pedregoso",
+        dry: "seco a ratos", moist: "fresco", wet: "húmedo a ratos", flooded: "encharcado",
+        good: "necesita buen drenaje", poor: "malo",
+        annual: "anual", biennial: "bienal", perennial: "perenne", woody: "leñosa",
+        seed: "siembra directa", transplant: "plantón",
+      },
+      weeksRel: (a, b, ref) => b == null ? `desde ${wk(a)} ${ref}` : a === b ? `${wk(a)} ${ref}` : `de ${wk(a)} a ${wk(b)} ${ref}`,
+      refLast: "de la última helada", refFirst: "de la primera helada",
+      fitTitle: "Encaje con el sitio",
+      fit: { ok: "apta para el sitio", warn: "con reservas", bad: "no apta para el sitio", unknown: "sin datos para comparar" },
+      reason: {
+        sun: r => `necesita ${r.need.map(v => STR.es.enumv[v]).join(" o ")}`,
+        soil: r => `suelo ${r.need.map(v => STR.es.enumv[v]).join(", ")}`,
+        moisture: r => `humedad: ${r.need.map(v => STR.es.enumv[v]).join(", ")}`,
+        drainage: () => "necesita buen drenaje",
+        ph: r => `pH ${rng(r.need)}`,
+        zoneCold: r => `zonas USDA ${zr(r.need)}: el invierno es demasiado frío`,
+        zoneWarm: r => `zonas USDA ${zr(r.need)}: puede faltarle frío invernal o sobrarle calor`,
+        season: r => `necesita unos ${r.need} días sin heladas y el sitio tiene ${r.have}`,
+      },
+      edit: "Editar", editPlant: "Editar planta", cancel: "Cancelar", saveBtn: "Guardar", deletePlant: "Borrar planta",
+      confirm: "¿Seguro? Pulsa otra vez", nameEs: "Nombre en español", nameEn: "Nombre en inglés", nameLat: "Nombre latino",
+      group: "Grupo", value: "Valor", source: "Fuente", note: "Nota", needSource: "Falta la fuente de algún dato",
+      needName: "Escribe al menos un nombre", badValue: f => `Valor no válido en «${f}»`,
+      plantSaved: "Planta guardada", plantDeleted: "Planta borrada", editingNew: "Nueva planta",
+      hintRange: "p. ej. 30..45", hintWeeks: "p. ej. -4..-2 (antes) o 2.. (desde)", hintList: "full;partial",
+      relsOf: "Relaciones de esta planta", addRel: "+ Añadir relación", relSaved: "Relación guardada", relDeleted: "Relación borrada",
+      dirOut: "Esta planta afecta a…", dirIn: "Le afecta…", other: "Otra planta", effect: "Efecto",
+      eff: { 2: "beneficia mucho", 1: "beneficia", "-1": "perjudica", "-2": "perjudica mucho" },
+      reasonLbl: "Motivo", newReason: "— Motivo nuevo —", reasonEn: "Motivo (inglés)", reasonEs: "Motivo (español)",
+      needReason: "Escribe el motivo o elige uno de la lista", confLbl: "Confianza", unknownPlant: "Elige una planta del catálogo",
+      ctxTitle: "Distancia y momento", rangeLbl: "Actúa hasta (m)", nearLbl: "Muy cerca: por debajo de (m)", nearSignLbl: "y entonces",
+      timingLbl: "Cuándo", timing: { same: "mientras conviven", next: "sobre el cultivo siguiente", both: "las dos cosas" },
+      ctxDefault: "vacío = distancia de vecindad del plano",
+      // sitio
+      siteIntro: "Datos de tu terreno. Se usan para filtrar el catálogo, calcular el calendario y avisar en el plano. Lo que dejes vacío no se comprueba.",
+      lastFrost: "Última helada de primavera (fecha media)", firstFrost: "Primera helada de otoño (fecha media)",
+      zone: "Zona USDA", sunLbl: "Insolación", soilLbl: "Textura del suelo", moistLbl: "Humedad del suelo (con el riego que vas a dar)",
+      drainLbl: "Drenaje", phLbl: "pH del suelo",
+      frostFree: n => `${n} días sin heladas`, siteEco: "Plantas del ecosistema",
+      siteNote: "La zona USDA sólo mide el frío mínimo del invierno. Para las hortalizas anuales importan las fechas de helada.",
+      drainGood: "bueno", drainPoor: "malo (se encharca)",
+      // cambios
+      editsIntro: "Los cambios se guardan en este navegador, encima del catálogo original. Expórtalos para llevarlos a otro equipo o pasarlos a la base de datos con tools/apply_web_edits.py.",
+      noEdits: "Todavía no has cambiado nada.", exportEdits: "Exportar cambios", importEdits: "Importar cambios",
+      discard: "Descartar todos", editsImported: "Cambios importados", editsDiscarded: "Cambios descartados",
+      importErr: "El fichero no es una exportación de cambios de CPlant",
+      cnt: { plants: "plantas", links: "relaciones", types: "motivos nuevos", traits: "datos de cultivo", context: "distancias y momentos" },
+      created: "creada", modified: "modificada", removed: "borrada",
+      sourcesTitle: "Fuentes propias", srcKey: "Clave", srcTitle: "Título", srcUrl: "URL", addSource: "Añadir fuente",
+      // calendario
+      calNeedSite: "Indica las fechas medias de helada en la pestaña Sitio para calcular el calendario.",
+      goSite: "Ir a Sitio", calEmpty: "Añade plantas al ecosistema para ver su calendario.",
+      calKinds: { indoor: "semillero", out: "siembra/plantación", fall: "siembra de otoño", harvest: "primera cosecha" },
+      calOpen: "la fuente sólo da el inicio", calNoData: "Sin datos de calendario", today: "hoy",
+      calNote: "Las ventanas salen de las semanas respecto a la helada que da la fuente de cada planta. La primera cosecha suma los días a cosecha (desde el trasplante en las que van en plantón).",
+      months: ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+      // plano
+      season: "Temporada", addSeason: "+ Temporada", copyPrev: "Copiar la anterior", delSeason: "Borrar temporada",
+      planSize: "Terreno (m)", defRange: "Vecindad (m)", defRangeHint: "Distancia a la que se considera que dos plantas se afectan cuando la relación no tiene distancia documentada. Es una suposición tuya.",
+      addBed: "+ Bancal", bedName: n => `Bancal ${n}`, delBed: "Quitar bancal", delPlant: "Quitar planta",
+      palette: "Elige una planta y haz clic en el plano para colocarla:", paletteEmpty: "Añade plantas al ecosistema para poder colocarlas.",
+      showBenefits: "Mostrar beneficios", planWarnings: "Avisos del plano", noWarnings: "Sin avisos.",
+      wConflict: (a, b, d, r, as) => `${a} perjudica a ${b} a ${d} m (actúa hasta ${r} m${as ? ", supuesto" : ""})`,
+      wBenefit: (a, b, d) => `${a} beneficia a ${b} a ${d} m`,
+      wCrowd: (a, b, d, n) => `${a} y ${b} están a ${d} m; su marco pide ${n} m`,
+      wNear: (a, b) => `${a} puede perjudicar a ${b} si está muy cerca (la fuente no da la distancia)`,
+      rot: {
+        family: w => `${w.plant} repite familia (${w.family}) en ${w.bed}: hubo ${w.prev} en ${w.season}. Espera ${w.minYears} años.`,
+        notAfter: w => `${w.plant} detrás de ${w.prev} en ${w.bed} (${w.season}): ${w.rule.note}`,
+        sequence: w => `${w.plant} es exigente y en ${w.bed} ya hubo otro exigente (${w.prev}, ${w.season}).`,
+        carry: w => `${w.prev} (${w.season}) ${w.link.s > 0 ? "beneficia" : "perjudica"} a ${w.plant} en ${w.bed}: ${w.desc}`,
+      },
+      rotTitle: "Rotación", suggest: (b, g) => `${b}: según la secuencia toca un cultivo ${g}.`,
+      benefitsN: n => `${n} beneficios entre vecinas`, unknownSpacing: "marco sin dato (se dibuja con 30 cm)",
+      planHint: "Arrastra para mover. Supr borra lo seleccionado.",
+    },
+    en: {
+      newPlant: "+ New plant", fitOnly: "Only plants suited to the site",
+      vGraph: "Graph", vPlan: "Plan", vCal: "Calendar", site: "Site", editsTab: "Changes",
+      crop: "Growing", noTraits: "No sourced growing data.", missingTraits: n => `${n} fields empty`,
+      field: {
+        family: "Family", life_cycle: "Life cycle", feeder: "Nutrient demand", frost: "Frost",
+        sun: "Light", soil: "Soil", moisture: "Moisture / watering", drainage: "Drainage", ph: "pH",
+        zone: "USDA zones", spacing_cm: "Spacing (cm)", size_cm: "Mature space (cm)", depth_cm: "Depth (cm)", method: "Method",
+        transplant_age_weeks: "Transplant age (wk)", plant_out_weeks: "Plant out (wk from last frost)",
+        fall_weeks: "Fall sowing (wk from first frost)", harvest_days: "Days to harvest",
+      },
+      enumv: {
+        heavy: "heavy feeder", medium: "medium", light: "light feeder", builder: "soil builder (legume)",
+        hardy: "hardy", "semi-hardy": "semi-hardy", tender: "tender", "very-tender": "very tender",
+        full: "full sun", partial: "partial shade", shade: "shade",
+        sand: "sandy", loam: "loam", clay: "clay", organic: "high organic matter", rocky: "shallow rocky",
+        dry: "occasionally dry", moist: "moist", wet: "occasionally wet", flooded: "standing water",
+        good: "needs good drainage", poor: "poor",
+        annual: "annual", biennial: "biennial", perennial: "perennial", woody: "woody",
+        seed: "direct seed", transplant: "transplant",
+      },
+      weeksRel: (a, b, ref) => b == null ? `from ${wkEn(a)} ${ref}` : a === b ? `${wkEn(a)} ${ref}` : `${wkEn(a)} to ${wkEn(b)} ${ref}`,
+      refLast: "the last frost", refFirst: "the first frost",
+      fitTitle: "Site suitability",
+      fit: { ok: "suits the site", warn: "with caveats", bad: "doesn't suit the site", unknown: "no data to compare" },
+      reason: {
+        sun: r => `needs ${r.need.map(v => STR.en.enumv[v]).join(" or ")}`,
+        soil: r => `${r.need.map(v => STR.en.enumv[v]).join(", ")} soil`,
+        moisture: r => `moisture: ${r.need.map(v => STR.en.enumv[v]).join(", ")}`,
+        drainage: () => "needs good drainage",
+        ph: r => `pH ${rng(r.need)}`,
+        zoneCold: r => `USDA zones ${zr(r.need)}: winter is too cold`,
+        zoneWarm: r => `USDA zones ${zr(r.need)}: may lack winter chill or get too hot`,
+        season: r => `needs about ${r.need} frost-free days; the site has ${r.have}`,
+      },
+      edit: "Edit", editPlant: "Edit plant", cancel: "Cancel", saveBtn: "Save", deletePlant: "Delete plant",
+      confirm: "Sure? Click again", nameEs: "Spanish name", nameEn: "English name", nameLat: "Latin name",
+      group: "Group", value: "Value", source: "Source", note: "Note", needSource: "A value is missing its source",
+      needName: "Type at least one name", badValue: f => `Invalid value in “${f}”`,
+      plantSaved: "Plant saved", plantDeleted: "Plant deleted", editingNew: "New plant",
+      hintRange: "e.g. 30..45", hintWeeks: "e.g. -4..-2 (before) or 2.. (from)", hintList: "full;partial",
+      relsOf: "Relations of this plant", addRel: "+ Add relation", relSaved: "Relation saved", relDeleted: "Relation deleted",
+      dirOut: "This plant affects…", dirIn: "It is affected by…", other: "Other plant", effect: "Effect",
+      eff: { 2: "helps a lot", 1: "helps", "-1": "harms", "-2": "harms a lot" },
+      reasonLbl: "Reason", newReason: "— New reason —", reasonEn: "Reason (English)", reasonEs: "Reason (Spanish)",
+      needReason: "Type the reason or pick one from the list", confLbl: "Confidence", unknownPlant: "Pick a plant from the catalog",
+      ctxTitle: "Distance and timing", rangeLbl: "Acts up to (m)", nearLbl: "Too close: below (m)", nearSignLbl: "and then",
+      timingLbl: "When", timing: { same: "while growing together", next: "on the following crop", both: "both" },
+      ctxDefault: "empty = the plan's neighbour distance",
+      siteIntro: "Your site's data. Used to filter the catalog, compute the calendar and warn on the plan. Empty fields aren't checked.",
+      lastFrost: "Last spring frost (average date)", firstFrost: "First autumn frost (average date)",
+      zone: "USDA zone", sunLbl: "Light", soilLbl: "Soil texture", moistLbl: "Soil moisture (with the watering you'll give)",
+      drainLbl: "Drainage", phLbl: "Soil pH",
+      frostFree: n => `${n} frost-free days`, siteEco: "Ecosystem plants",
+      siteNote: "USDA zones only measure winter minimum temperature. For annual vegetables, frost dates matter.",
+      drainGood: "good", drainPoor: "poor (waterlogs)",
+      editsIntro: "Changes are stored in this browser on top of the original catalog. Export them to move them to another device or into the database with tools/apply_web_edits.py.",
+      noEdits: "You haven't changed anything yet.", exportEdits: "Export changes", importEdits: "Import changes",
+      discard: "Discard all", editsImported: "Changes imported", editsDiscarded: "Changes discarded",
+      importErr: "This file is not a CPlant changes export",
+      cnt: { plants: "plants", links: "relations", types: "new reasons", traits: "growing data", context: "distances and timings" },
+      created: "created", modified: "modified", removed: "deleted",
+      sourcesTitle: "Your sources", srcKey: "Key", srcTitle: "Title", srcUrl: "URL", addSource: "Add source",
+      calNeedSite: "Enter the average frost dates in the Site tab to compute the calendar.",
+      goSite: "Go to Site", calEmpty: "Add plants to the ecosystem to see their calendar.",
+      calKinds: { indoor: "start indoors", out: "sow/plant out", fall: "fall sowing", harvest: "first harvest" },
+      calOpen: "the source only gives the start", calNoData: "No calendar data", today: "today",
+      calNote: "Windows come from the weeks relative to frost given by each plant's source. First harvest adds days to harvest (from transplant for transplanted crops).",
+      months: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+      season: "Season", addSeason: "+ Season", copyPrev: "Copy previous", delSeason: "Delete season",
+      planSize: "Site (m)", defRange: "Neighbour distance (m)", defRangeHint: "Distance at which two plants are assumed to affect each other when the relation has no documented distance. This is your assumption.",
+      addBed: "+ Bed", bedName: n => `Bed ${n}`, delBed: "Remove bed", delPlant: "Remove plant",
+      palette: "Pick a plant and click on the plan to place it:", paletteEmpty: "Add plants to the ecosystem to place them.",
+      showBenefits: "Show benefits", planWarnings: "Plan warnings", noWarnings: "No warnings.",
+      wConflict: (a, b, d, r, as) => `${a} harms ${b} at ${d} m (acts up to ${r} m${as ? ", assumed" : ""})`,
+      wBenefit: (a, b, d) => `${a} helps ${b} at ${d} m`,
+      wCrowd: (a, b, d, n) => `${a} and ${b} are ${d} m apart; their spacing needs ${n} m`,
+      wNear: (a, b) => `${a} may harm ${b} if too close (the source gives no distance)`,
+      rot: {
+        family: w => `${w.plant} repeats a family (${w.family}) in ${w.bed}: ${w.prev} was there in ${w.season}. Wait ${w.minYears} years.`,
+        notAfter: w => `${w.plant} after ${w.prev} in ${w.bed} (${w.season}): ${w.rule.note}`,
+        sequence: w => `${w.plant} is a heavy feeder and ${w.bed} already had one (${w.prev}, ${w.season}).`,
+        carry: w => `${w.prev} (${w.season}) ${w.link.s > 0 ? "helps" : "harms"} ${w.plant} in ${w.bed}: ${w.desc}`,
+      },
+      rotTitle: "Rotation", suggest: (b, g) => `${b}: the sequence suggests a ${g} crop next.`,
+      benefitsN: n => `${n} benefits between neighbours`, unknownSpacing: "no spacing data (drawn at 30 cm)",
+      planHint: "Drag to move. Del removes the selection.",
+    },
+  };
+  const wk = w => w === 0 ? "en la semana" : `${Math.abs(w)} sem. ${w < 0 ? "antes" : "después"}`;
+  const wkEn = w => w === 0 ? "the week" : `${Math.abs(w)} wk ${w < 0 ? "before" : "after"}`;
+  const zr = r => [r[0], r[1]].map(v => v == null ? "" : Number.isInteger(v) ? `${v}a` : `${Math.floor(v)}b`).join("–");
+  const rng = r => r[0] == null ? `≤ ${r[1]}` : r[1] == null ? `≥ ${r[0]}` : r[0] === r[1] ? String(r[0]) : `${r[0]}–${r[1]}`;
+  const fmt = n => (Math.round(n * 100) / 100).toLocaleString();
+
+  function init(app) {
+    const { el, state, T } = app;
+    for (const lang of ["es", "en"]) Object.assign(T[lang], STR[lang]);
+    const t = app.t;
+    const $ = s => document.querySelector(s);
+    const model = () => app.model, design = () => app.design;
+    const pname = id => (app.model.plants.has(id) ? app.name(id) : "?");
+    const sources = () => app.model.sources;
+
+    function srcLink(key, note) {
+      const [title, url] = sources()[key] || [key, ""];
+      const tip = note ? `${title}\n${note}` : title;
+      return url ? el("a", { class: "src", href: url, target: "_blank", rel: "noopener", title: tip }, key)
+                 : el("span", { class: "src", title: tip }, key);
+    }
+
+    // ------------------------------------------------------------ rasgos en la ficha
+    function traitText(f, v) {
+      const kind = (D.TRAIT_FIELDS.find(x => x[0] === f) || [])[1];
+      if (kind === "enum") return t("enumv")[v] || v;
+      if (kind === "list") return v.map(x => t("enumv")[x] || x).join(", ");
+      if (f === "plant_out_weeks") return t("weeksRel")(v[0], v[1], t("refLast"));
+      if (f === "fall_weeks") return t("weeksRel")(v[0], v[1], t("refFirst"));
+      if (f === "zone") return zr(v);
+      if (kind === "range") return rng(v);
+      return String(v);
+    }
+
+    function fitLine(id) {
+      if (!Object.values(state.site).some(v => v !== "" && v != null)) return null;
+      const f = D.siteFit(design().traits, id, state.site);
+      return el("p", { class: `fit-line fit-${f.status}` }, el("b", {}, t("fit")[f.status]),
+        f.reasons.length ? ": " + f.reasons.map(r => t("reason")[r.code](r)).join("; ") : "");
+    }
+
+    function plantExtras(view, id) {
+      const head = view.querySelector(".plant-head");
+      const tr = design().traits[id] || {};
+      const box = el("div", { class: "traits" });
+      box.append(el("div", { class: "row-actions" },
+        el("button", { type: "button", class: "btn ghost small", onclick: () => { state.editing = id; app.renderSide(); } }, t("editPlant"))));
+      const fl = fitLine(id);
+      if (fl) box.append(fl);
+      box.append(el("h3", {}, t("crop")));
+      const filled = D.TRAIT_FIELDS.filter(([f]) => tr[f]);
+      if (!filled.length) box.append(el("p", { class: "muted" }, t("noTraits")));
+      else {
+        box.append(el("dl", { class: "trait-list" }, filled.flatMap(([f]) => [
+          el("dt", {}, t("field")[f]),
+          el("dd", {}, traitText(f, tr[f][0]), " ", srcLink(tr[f][1], tr[f][2])),
+        ])));
+        const miss = D.TRAIT_FIELDS.length - filled.length;
+        if (miss) box.append(el("p", { class: "muted small" }, t("missingTraits")(miss)));
+      }
+      if (head) head.after(box); else view.prepend(box);
+    }
+
+    // ------------------------------------------------------------ editor de plantas
+    let confirmDelete = false;
+    function renderPlantEditor(view, id) {
+      const isNew = id === "new";
+      const p = isNew ? { en: "", es: "", lat: "", group: "" } : model().plants.get(id);
+      if (!p) { state.editing = null; app.renderSide(); return; }
+      const tr = isNew ? {} : (design().traits[id] || {});
+      const groups = [...new Set([...Object.keys(app.GROUPS), ...[...model().plants.values()].map(x => x.group)])];
+      const srcKeys = Object.keys(sources());
+      const dl = el("datalist", { id: "src-keys" }, srcKeys.map(k => el("option", { value: k }, sources()[k][0])));
+      const inp = (name, value, attrs) => el("input", { class: "input", name, value: value == null ? "" : value, ...attrs });
+      const form = el("form", { class: "editor", onsubmit: ev => { ev.preventDefault(); savePlant(form, id); } },
+        dl,
+        el("h3", {}, isNew ? t("editingNew") : `${t("edit")}: ${p[state.lang] || p.en}`),
+        el("label", {}, t("nameEs"), inp("es", p.es)),
+        el("label", {}, t("nameEn"), inp("en", p.en)),
+        el("label", {}, t("nameLat"), inp("lat", p.lat)),
+        el("label", {}, t("group"), el("select", { class: "input", name: "group" },
+          groups.map(g => el("option", { value: g, selected: g === p.group }, app.groupLabel(g))))),
+        el("h3", {}, t("crop")),
+        el("div", { class: "trait-grid" },
+          el("span", { class: "muted small" }), el("span", { class: "muted small" }, t("value")),
+          el("span", { class: "muted small" }, t("source")), el("span", { class: "muted small" }, t("note")),
+          D.TRAIT_FIELDS.flatMap(([f, kind, opts]) => {
+            const cur = tr[f];
+            const v = cur ? D.formatTrait(kind, cur[0]) : "";
+            const input = kind === "enum"
+              ? el("select", { class: "input", name: "v_" + f }, el("option", { value: "" }, "—"),
+                  opts.map(o => el("option", { value: o, selected: o === v }, t("enumv")[o] || o)))
+              : inp("v_" + f, v, { placeholder: kind === "list" ? t("hintList") : /weeks$/.test(f) && f !== "transplant_age_weeks" ? t("hintWeeks") : kind === "range" ? t("hintRange") : "" });
+            return [el("span", { class: "trait-lbl" }, t("field")[f]), input,
+              inp("s_" + f, cur ? cur[1] : "", { list: "src-keys", "aria-label": t("source") }),
+              inp("n_" + f, cur ? cur[2] : "", { "aria-label": t("note") })];
+          })),
+        el("p", { class: "form-error", role: "alert" }),
+        el("div", { class: "row-actions" },
+          el("button", { type: "submit", class: "btn" }, t("saveBtn")),
+          el("button", { type: "button", class: "btn ghost", onclick: () => { state.editing = null; app.renderSide(); } }, t("cancel")),
+          isNew ? null : el("button", { type: "button", class: "btn ghost danger", onclick: ev => {
+            if (!confirmDelete) { confirmDelete = true; ev.target.textContent = t("confirm"); return; }
+            confirmDelete = false;
+            state.editing = null; state.selected = null;
+            app.commitEdits(e => { e.plants[id] = null; });
+            app.flash(t("plantDeleted"));
+          } }, t("deletePlant"))));
+      confirmDelete = false;
+      view.append(form);
+      if (!isNew) view.append(relationEditor(id));
+    }
+
+    function savePlant(form, id) {
+      const fd = new FormData(form);
+      const err = form.querySelector(".form-error");
+      const names = { es: fd.get("es").trim(), en: fd.get("en").trim(), lat: fd.get("lat").trim(), group: fd.get("group") };
+      if (!names.es && !names.en) { err.textContent = t("needName"); return; }
+      names.en = names.en || names.es; names.es = names.es || names.en;
+      const traitChanges = {};
+      const cur = id === "new" ? {} : (design().traits[id] || {});
+      for (const [f, kind] of D.TRAIT_FIELDS) {
+        let v;
+        try { v = D.parseTrait(kind, fd.get("v_" + f)); } catch (e) { err.textContent = t("badValue")(t("field")[f]); return; }
+        const src = fd.get("s_" + f).trim(), note = fd.get("n_" + f).trim();
+        if (v === undefined) { if (cur[f]) traitChanges[f] = null; continue; }
+        if (!src) { err.textContent = t("needSource") + `: ${t("field")[f]}`; return; }
+        const next = [v, src, note];
+        if (!cur[f] || JSON.stringify(cur[f]) !== JSON.stringify(next)) traitChanges[f] = next;
+      }
+      let newId = id;
+      app.commitEdits(e => {
+        if (id === "new") newId = D.nextPlantId(e, app.model.data);
+        const old = id === "new" ? null : app.model.plants.get(id);
+        if (!old || ["es", "en", "lat", "group"].some(k => (old[k] || "") !== names[k])) e.plants[newId] = names;
+        if (Object.keys(traitChanges).length) e.traits[newId] = { ...(e.traits[newId] || {}), ...traitChanges };
+        for (const [, v] of Object.entries(traitChanges)) {
+          if (v && !app.model.sources[v[1]] && !e.sources[v[1]]) e.sources[v[1]] = [v[1], ""];
+        }
+      });
+      state.editing = null;
+      app.select(newId);
+      app.flash(t("plantSaved"));
+    }
+
+    // ------------------------------------------------------------ editor de relaciones
+    function relationEditor(id) {
+      const box = el("div", { class: "rel-editor" });
+      // allLinks: el editor muestra todas, no sólo las que pasan el filtro de confianza
+      const all = model().allLinks.filter(l => l.a === id || l.b === id);
+      const shown = all.map(l => ({ l, out: l.b === id }));
+      box.append(el("h3", {}, t("relsOf"), el("span", { class: "count" }, shown.length)));
+      const formSlot = el("div");
+      box.append(el("div", { class: "row-actions" },
+        el("button", { type: "button", class: "btn ghost small", onclick: () => openForm(null) }, t("addRel"))), formSlot);
+      const ul = el("ul", { class: "edge-list", role: "list" });
+      shown.sort((x, y) => (y.out - x.out) || app.byName(x.out ? x.l.a : x.l.b, y.out ? y.l.a : y.l.b));
+      for (const { l, out } of shown) {
+        const other = out ? l.a : l.b;
+        const ctx = D.relationContext(design(), model().types, l);
+        const ctxTxt = [ctx.range != null ? `≤ ${ctx.range} m` : null, ctx.timing !== "same" ? t("timing")[ctx.timing] : null].filter(Boolean).join(" · ");
+        ul.append(el("li", { class: `edge ${l.s > 0 ? "good" : "bad"}` },
+          el("div", { class: "edge-pair" },
+            el("span", {}, out ? "→" : "←"), el("b", {}, pname(other)), el("span", { class: "muted" }, t("eff")[l.s] || l.s),
+            el("span", { class: "spacer" }),
+            el("button", { type: "button", class: "btn ghost small", onclick: () => openForm(l) }, t("edit")),
+            el("button", { type: "button", class: "btn ghost small danger", "aria-label": t("relDeleted"), onclick: () => {
+              app.commitEdits(e => { e.links[D.linkKey(l.a, l.b, l.t)] = null; });
+              app.flash(t("relDeleted"));
+            } }, "✕")),
+          el("div", { class: "edge-desc" }, app.desc(l.t), " ", app.provenance([l]), ctxTxt ? el("span", { class: "muted" }, " · " + ctxTxt) : null)));
+      }
+      box.append(ul);
+
+      function openForm(l) {
+        formSlot.replaceChildren(linkForm(id, l, () => formSlot.replaceChildren()));
+        formSlot.scrollIntoView({ block: "nearest" });
+      }
+      return box;
+    }
+
+    function linkForm(id, l, close) {
+      const m = model();
+      const out = l ? l.b === id : true;
+      const other = l ? (out ? l.a : l.b) : null;
+      const s = l ? l.s : 1;
+      const ctx = l ? D.relationContext(design(), m.types, l) : {};
+      const userCtx = l ? (app.edits.context[`${l.a}:${l.b}`] || null) : null;
+      const plantsSorted = [...m.plants.values()].filter(p => p.id !== id).sort((a, b) => a[state.lang].localeCompare(b[state.lang], state.lang));
+      const listId = "plant-names";
+      const label = p => `${p[state.lang]}${p.lat ? ` (${p.lat})` : ""}`;
+      const typeOpts = sign => Object.entries(m.types)
+        .filter(([, v]) => (sign > 0 ? v[2] !== "Bad" : v[2] !== "Good"))
+        .sort((a, b) => a[1][state.lang === "es" ? 1 : 0].localeCompare(b[1][state.lang === "es" ? 1 : 0]));
+      const inp = (name, value, attrs) => el("input", { class: "input", name, value: value == null ? "" : value, ...attrs });
+      const reasonSel = el("select", { class: "input", name: "type" });
+      const fillReasons = sign => {
+        const cur = l ? String(l.t) : "";
+        reasonSel.replaceChildren(el("option", { value: "new" }, t("newReason")),
+          typeOpts(sign).map(([k, v]) => el("option", { value: k, selected: k === cur }, v[state.lang === "es" ? 1 : 0])));
+        if (!l) reasonSel.value = "new";
+        toggleNew();
+      };
+      const newBox = el("div", { class: "new-reason" },
+        el("label", {}, t("reasonEs"), inp("rEs", "")), el("label", {}, t("reasonEn"), inp("rEn", "")));
+      const toggleNew = () => { newBox.hidden = reasonSel.value !== "new"; };
+      reasonSel.addEventListener("change", toggleNew);
+      const effSel = el("select", { class: "input", name: "s", onchange: ev => fillReasons(Number(ev.target.value)) },
+        [2, 1, -1, -2].map(v => el("option", { value: v, selected: v === Math.max(-2, Math.min(2, s)) }, t("eff")[v])));
+      const form = el("form", { class: "editor link-form", onsubmit: ev => { ev.preventDefault(); save(); } },
+        el("datalist", { id: listId }, plantsSorted.map(p => el("option", { value: label(p) }))),
+        el("label", {}, el("select", { class: "input", name: "dir" },
+          el("option", { value: "out", selected: out }, t("dirOut")), el("option", { value: "in", selected: !out }, t("dirIn")))),
+        el("label", {}, t("other"), inp("other", other != null ? label(m.plants.get(other)) : "", { list: listId, autocomplete: "off" })),
+        el("label", {}, t("effect"), effSel),
+        el("label", {}, t("reasonLbl"), reasonSel), newBox,
+        el("label", {}, t("confLbl"), el("select", { class: "input", name: "conf" },
+          m.CONFIDENCE.map(c => el("option", { value: c, selected: c === (l ? l.conf : "unverified") }, t("conf")[c])))),
+        el("label", {}, t("source"), inp("src", l ? l.src : "", { list: "src-keys" })),
+        el("fieldset", {}, el("legend", {}, t("ctxTitle")),
+          el("label", {}, t("rangeLbl"), inp("range", userCtx ? userCtx.range : "", { type: "number", min: "0", step: "0.1", placeholder: ctx.range != null ? String(ctx.range) : t("ctxDefault") })),
+          el("label", {}, t("nearLbl"), inp("near", userCtx ? userCtx.near : "", { type: "number", min: "0", step: "0.05", placeholder: ctx.near != null ? String(ctx.near) : "" })),
+          el("label", {}, t("nearSignLbl"), el("select", { class: "input", name: "nearSign" }, el("option", { value: "" }, "—"),
+            [1, -1].map(v => el("option", { value: v, selected: userCtx && userCtx.nearSign === v }, t("eff")[v])))),
+          el("label", {}, t("timingLbl"), el("select", { class: "input", name: "timing" },
+            ["same", "next", "both"].map(v => el("option", { value: v, selected: v === (ctx.timing || "same") }, t("timing")[v]))))),
+        el("p", { class: "form-error", role: "alert" }),
+        el("div", { class: "row-actions" },
+          el("button", { type: "submit", class: "btn" }, t("saveBtn")),
+          el("button", { type: "button", class: "btn ghost", onclick: close }, t("cancel"))));
+      fillReasons(s);
+
+      function save() {
+        const fd = new FormData(form);
+        const err = form.querySelector(".form-error");
+        const txt = fd.get("other").trim().toLowerCase();
+        const op = plantsSorted.find(p => label(p).toLowerCase() === txt) ||
+                   plantsSorted.find(p => [p.es, p.en, p.lat].some(x => x && x.toLowerCase() === txt));
+        if (!op) { err.textContent = t("unknownPlant"); return; }
+        const src = fd.get("src").trim();
+        if (!src) { err.textContent = t("needSource"); return; }
+        const sv = Number(fd.get("s"));
+        if (fd.get("type") === "new" && !fd.get("rEs").trim() && !fd.get("rEn").trim()) { err.textContent = t("needReason"); return; }
+        const isOut = fd.get("dir") === "out";
+        const a = isOut ? op.id : id, b = isOut ? id : op.id;   // a = afectada, b = la que afecta
+        const range = fd.get("range"), near = fd.get("near"), nearSign = fd.get("nearSign"), timing = fd.get("timing");
+        app.commitEdits(e => {
+          let type = fd.get("type");
+          if (type === "new") {
+            const es = fd.get("rEs").trim(), en = fd.get("rEn").trim();
+            {
+              type = String(D.nextTypeId(e, app.model.data));
+              e.types[type] = [en || es, es || en, sv > 0 ? "Good" : "Bad"];
+            }
+          }
+          if (l) e.links[D.linkKey(l.a, l.b, l.t)] = null;
+          e.links[D.linkKey(a, b, type)] = [a, b, sv, Number(type), fd.get("conf"), src];
+          if (!app.model.sources[src] && !e.sources[src]) e.sources[src] = [src, ""];
+          const baseCtx = D.relationContext({ ...app.design, pairContext: {} }, app.model.types, { a, b, t: Number(type) });
+          const c = {
+            range: range === "" ? null : Number(range), near: near === "" ? null : Number(near),
+            nearSign: nearSign === "" ? null : Number(nearSign), timing, note: "", src,
+          };
+          const differs = c.range != null || c.near != null || c.nearSign != null || c.timing !== baseCtx.timing;
+          if (l && `${l.a}:${l.b}` !== `${a}:${b}`) delete e.context[`${l.a}:${l.b}`];
+          if (differs) e.context[`${a}:${b}`] = c; else delete e.context[`${a}:${b}`];
+        });
+        app.flash(t("relSaved"));
+      }
+      return form;
+    }
+
+    function newPlant() {
+      state.editing = "new";
+      state.tab = "plant";
+      app.renderSide();
+    }
+
+    // ------------------------------------------------------------ pestaña Sitio
+    const toDate = md => md ? `2025-${md}` : "";
+    const fromDate = v => v ? v.slice(5) : "";
+    function renderSite(view) {
+      const s = state.site;
+      const upd = (k, v) => {
+        if (v === "" || v == null) delete state.site[k]; else state.site[k] = v;
+        app.persist(); app.renderCatalog(); app.renderAll();
+      };
+      const sel = (k, opts) => el("select", { class: "input", onchange: ev => upd(k, ev.target.value) },
+        el("option", { value: "" }, "—"), opts.map(o => el("option", { value: o, selected: s[k] === o }, t("enumv")[o])));
+      view.append(el("p", { class: "muted" }, t("siteIntro")));
+      const form = el("div", { class: "editor" },
+        el("label", {}, t("lastFrost"), el("input", { class: "input", type: "date", value: toDate(s.lastFrost), onchange: ev => upd("lastFrost", fromDate(ev.target.value)) })),
+        el("label", {}, t("firstFrost"), el("input", { class: "input", type: "date", value: toDate(s.firstFrost), onchange: ev => upd("firstFrost", fromDate(ev.target.value)) })),
+        el("label", {}, t("sunLbl"), sel("sun", ["full", "partial", "shade"])),
+        el("label", {}, t("soilLbl"), sel("soil", ["sand", "loam", "clay", "organic", "rocky"])),
+        el("label", {}, t("moistLbl"), sel("moisture", ["dry", "moist", "wet", "flooded"])),
+        el("label", {}, t("drainLbl"), el("select", { class: "input", onchange: ev => upd("drainage", ev.target.value) },
+          el("option", { value: "" }, "—"), ["good", "poor"].map(o => el("option", { value: o, selected: s.drainage === o }, t(o === "good" ? "drainGood" : "drainPoor"))))),
+        el("label", {}, t("phLbl"), el("input", { class: "input", type: "number", min: "3", max: "10", step: "0.1", value: s.ph == null ? "" : s.ph,
+          onchange: ev => upd("ph", ev.target.value === "" ? "" : Number(ev.target.value)) })),
+        el("label", {}, t("zone"), el("input", { class: "input", value: s.zone || "", placeholder: "8b", onchange: ev => upd("zone", ev.target.value.trim()) })));
+      view.append(form);
+      const free = D.frostFreeDays(s);
+      if (free != null) view.append(el("p", {}, el("b", {}, t("frostFree")(free))));
+      view.append(el("p", { class: "muted small" }, t("siteNote")));
+      if (!state.members.length) return;
+      view.append(el("h3", {}, t("siteEco")));
+      const ul = el("ul", { class: "rel-list", role: "list" });
+      for (const id of [...state.members].sort(app.byName)) {
+        const f = D.siteFit(design().traits, id, s);
+        ul.append(el("li", { class: `fit-item fit-${f.status}` },
+          el("button", { type: "button", class: "link-btn", onclick: () => app.select(id) }, pname(id)), " ",
+          el("span", { class: "fit-tag" }, t("fit")[f.status]),
+          f.reasons.length ? el("div", { class: "muted small" }, f.reasons.map(r => t("reason")[r.code](r)).join("; ")) : null));
+      }
+      view.append(ul);
+    }
+
+    // ------------------------------------------------------------ pestaña Cambios
+    let confirmDiscard = false;
+    function renderEdits(view) {
+      const e = app.edits;
+      const c = D.countEdits(e);
+      view.append(el("p", { class: "muted" }, t("editsIntro")));
+      const total = Object.values(c).reduce((a, b) => a + b, 0);
+      if (!total) view.append(el("p", {}, t("noEdits")));
+      else view.append(el("ul", { class: "counts" }, Object.entries(c).filter(([, n]) => n).map(([k, n]) => el("li", {}, el("b", {}, String(n)), " ", t("cnt")[k]))));
+      const file = el("input", { type: "file", accept: "application/json,.json", onchange: ev => {
+        const f = ev.target.files[0]; ev.target.value = "";
+        if (!f) return;
+        f.text().then(txt => {
+          const imp = D.importEdits(txt, app.model.baseData);
+          app.replaceEdits(D.mergeEdits(app.edits, imp));
+          app.flash(t("editsImported"));
+        }).catch(() => app.flash(t("importErr")));
+      } });
+      view.append(el("div", { class: "row-actions" },
+        el("button", { type: "button", class: "btn ghost small", disabled: !total, onclick: () => {
+          const blob = new Blob([JSON.stringify(D.exportEdits(e, app.model.baseData), null, 2)], { type: "application/json" });
+          const a = el("a", { href: URL.createObjectURL(blob), download: "cplant-cambios.json" });
+          document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        } }, t("exportEdits")),
+        el("label", { class: "btn ghost small file-btn" }, el("span", {}, t("importEdits")), file),
+        el("button", { type: "button", class: "btn ghost small danger", disabled: !total, onclick: ev => {
+          if (!confirmDiscard) { confirmDiscard = true; ev.target.textContent = t("confirm"); return; }
+          confirmDiscard = false;
+          app.replaceEdits(D.emptyEdits());
+          app.flash(t("editsDiscarded"));
+        } }, t("discard"))));
+      confirmDiscard = false;
+
+      // detalle de plantas cambiadas
+      const base = new Map(app.model.baseData.plants.map(p => [p.id, p]));
+      const pl = Object.entries(e.plants);
+      if (pl.length) {
+        view.append(el("h3", {}, t("cnt").plants));
+        view.append(el("ul", { class: "rel-list" }, pl.map(([id, v]) => {
+          const n = v ? v[state.lang] || v.en : (base.get(Number(id)) || {})[state.lang];
+          const kind = v === null ? "removed" : base.has(Number(id)) ? "modified" : "created";
+          return el("li", {}, v ? el("button", { type: "button", class: "link-btn", onclick: () => app.select(Number(id)) }, n) : el("s", {}, n),
+            " ", el("span", { class: "muted" }, t(kind)));
+        })));
+      }
+      const lk = Object.entries(e.links);
+      if (lk.length) {
+        view.append(el("h3", {}, t("cnt").links));
+        const nm = id => app.model.plants.has(id) ? app.name(id) : ((base.get(id) || {})[state.lang] || "?");
+        view.append(el("ul", { class: "rel-list" }, lk.map(([k, v]) => {
+          const [a, b, ty] = k.split(":").map(Number);
+          const baseHas = app.model.baseData.links.some(x => x[0] === a && x[1] === b && x[3] === ty);
+          const kind = v === null ? "removed" : baseHas ? "modified" : "created";
+          return el("li", {}, `${nm(b)} → ${nm(a)}`, " ", el("span", { class: "muted" }, t(kind)));
+        })));
+      }
+
+      // fuentes propias
+      view.append(el("h3", {}, t("sourcesTitle")));
+      const own = Object.entries(e.sources);
+      if (own.length) view.append(el("ul", { class: "rel-list" }, own.map(([k, [ti, u]]) =>
+        el("li", {}, el("b", {}, k), ": ", u ? el("a", { href: u, target: "_blank", rel: "noopener" }, ti) : ti))));
+      const sf = el("form", { class: "editor inline", onsubmit: ev => {
+        ev.preventDefault();
+        const fd = new FormData(sf);
+        const k = fd.get("k").trim();
+        if (!k) return;
+        app.commitEdits(x => { x.sources[k] = [fd.get("ti").trim() || k, fd.get("u").trim()]; });
+      } },
+        el("input", { class: "input", name: "k", placeholder: t("srcKey"), required: true }),
+        el("input", { class: "input", name: "ti", placeholder: t("srcTitle") }),
+        el("input", { class: "input", name: "u", type: "url", placeholder: t("srcUrl") }),
+        el("button", { type: "submit", class: "btn ghost small" }, t("addSource")));
+      view.append(sf);
+    }
+
+    // ------------------------------------------------------------ calendario
+    function renderCalendar(box) {
+      box.replaceChildren();
+      if (!state.members.length) { box.append(el("p", { class: "muted pad" }, t("calEmpty"))); return; }
+      const s = state.site;
+      if (!s.lastFrost && !s.firstFrost) {
+        box.append(el("p", { class: "muted pad" }, t("calNeedSite"), " ",
+          el("button", { type: "button", class: "btn ghost small", onclick: () => { state.tab = "site"; app.renderSide(); } }, t("goSite"))));
+      }
+      const rows = [], nodata = [];
+      for (const id of [...state.members].sort(app.byName)) {
+        const c = D.calendar(design().traits, id, s);
+        if (c.windows.length) rows.push([id, c.windows]); else nodata.push(id);
+      }
+      const legend = el("div", { class: "cal-legend" }, ["indoor", "out", "fall", "harvest"].map(k =>
+        el("span", {}, el("i", { class: `cal-sw ${k}` }), t("calKinds")[k])),
+        el("span", {}, el("i", { class: "cal-sw out open" }), t("calOpen")));
+      const months = el("div", { class: "cal-row cal-head" }, el("span", { class: "cal-name" }),
+        el("div", { class: "cal-bar" }, t("months").map((m, i) => el("span", { class: "cal-month", style: `left:${(i / 12) * 100}%` }, m))));
+      const now = new Date();
+      const todayDoy = Math.round((Date.UTC(2025, now.getMonth(), now.getDate()) - Date.UTC(2025, 0, 1)) / 864e5);
+      const table = el("div", { class: "cal" }, months);
+      for (const [id, ws] of rows) {
+        const bar = el("div", { class: "cal-bar" });
+        for (let i = 1; i < 12; i++) bar.append(el("i", { class: "cal-grid", style: `left:${(i / 12) * 100}%` }));
+        for (const w of ws) {
+          for (const [a, b] of wrap(w.from, w.to)) {
+            bar.append(el("span", { class: `cal-win ${w.kind}${w.open ? " open" : ""}`,
+              style: `left:${(a / 365) * 100}%;width:${Math.max(0.6, ((b - a) / 365) * 100)}%`,
+              title: `${t("calKinds")[w.kind]}: ${dayLabel(w.from)} – ${dayLabel(w.to)}${w.open ? ` (${t("calOpen")})` : ""}` }));
+          }
+        }
+        bar.append(el("i", { class: "cal-today", style: `left:${(todayDoy / 365) * 100}%`, title: t("today") }));
+        table.append(el("div", { class: "cal-row" },
+          el("button", { type: "button", class: "cal-name link-btn", onclick: () => app.select(id) }, pname(id)), bar));
+      }
+      box.append(legend, table);
+      if (nodata.length) box.append(el("p", { class: "muted small pad" }, `${t("calNoData")}: ${nodata.map(pname).join(", ")}`));
+      box.append(el("p", { class: "muted small pad" }, t("calNote")));
+    }
+    function wrap(a, b) {
+      const out = [];
+      let x = ((a % 365) + 365) % 365, len = b - a;
+      while (len > 0) {
+        const seg = Math.min(len, 365 - x);
+        out.push([x, x + seg]);
+        len -= seg; x = 0;
+      }
+      return out;
+    }
+    function dayLabel(d) {
+      const dt = new Date(Date.UTC(2025, 0, 1) + (((d % 365) + 365) % 365) * 864e5);
+      return dt.toLocaleDateString(state.lang, { day: "numeric", month: "short", timeZone: "UTC" });
+    }
+
+    // ------------------------------------------------------------ plano
+    const NS = "http://www.w3.org/2000/svg";
+    const sv = (tag, attrs, ...kids) => {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) if (v != null) n.setAttribute(k, v);
+      for (const c of kids) if (c != null) n.append(c);
+      return n;
+    };
+    const planUi = { tool: null, sel: null, showBenefits: false };
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const DEFAULT_R = 0.15;
+
+    function season() { const p = state.plan; p.current = Math.min(Math.max(0, p.current), p.seasons.length - 1); return p.seasons[p.current]; }
+    function savePlan() { app.persist(); }
+
+    function renderPlan(box) {
+      box.replaceChildren();
+      const p = state.plan, cur = season();
+      const num = (value, onchange, attrs) => el("input", { class: "input tiny", type: "number", value, onchange: ev => onchange(Number(ev.target.value)), ...attrs });
+
+      // barra 1: temporadas y terreno
+      const seasonSel = el("select", { class: "input small", onchange: ev => { p.current = Number(ev.target.value); planUi.sel = null; savePlan(); renderPlan(box); } },
+        p.seasons.map((s, i) => el("option", { value: i, selected: i === p.current }, s.name)));
+      const bar1 = el("div", { class: "plan-bar" },
+        el("label", {}, t("season"), seasonSel),
+        el("button", { type: "button", class: "btn ghost small", onclick: () => {
+          const last = p.seasons[p.seasons.length - 1];
+          const year = (last.year || new Date().getFullYear()) + 1;
+          p.seasons.push({ name: String(year), year, placements: [] });
+          p.current = p.seasons.length - 1; savePlan(); renderPlan(box);
+        } }, t("addSeason")),
+        p.current > 0 ? el("button", { type: "button", class: "btn ghost small", onclick: () => {
+          cur.placements = p.seasons[p.current - 1].placements.map(x => ({ ...x, uid: uid() }));
+          savePlan(); renderPlan(box);
+        } }, t("copyPrev")) : null,
+        p.seasons.length > 1 ? el("button", { type: "button", class: "btn ghost small danger", onclick: () => {
+          p.seasons.splice(p.current, 1); p.current = Math.max(0, p.current - 1); savePlan(); renderPlan(box);
+        } }, t("delSeason")) : null,
+        el("span", { class: "spacer" }),
+        el("label", {}, t("planSize"), num(p.width, v => { if (v > 0) { p.width = v; savePlan(); renderPlan(box); } }, { min: "1", step: "0.5" }),
+          "×", num(p.height, v => { if (v > 0) { p.height = v; savePlan(); renderPlan(box); } }, { min: "1", step: "0.5" })),
+        el("label", { title: t("defRangeHint") }, t("defRange"), num(p.defaultRange, v => { if (v >= 0) { p.defaultRange = v; savePlan(); renderPlan(box); } }, { min: "0", step: "0.1" })));
+
+      // barra 2: paleta
+      const pal = el("div", { class: "plan-palette" });
+      if (!state.members.length) pal.append(el("span", { class: "muted" }, t("paletteEmpty")));
+      else {
+        pal.append(el("span", { class: "muted small" }, t("palette")));
+        for (const id of [...state.members].sort(app.byName)) {
+          pal.append(el("button", { type: "button", class: "chip pal" + (planUi.tool === id ? " on" : ""), "aria-pressed": String(planUi.tool === id),
+            onclick: () => { planUi.tool = planUi.tool === id ? null : id; renderPlan(box); } },
+            el("img", { src: app.imgSrc(id), alt: "", class: "pal-img", onerror: ev => { ev.target.src = app.PLACEHOLDER; } }), pname(id)));
+        }
+      }
+      const bar2 = el("div", { class: "plan-bar" },
+        el("button", { type: "button", class: "btn ghost small", onclick: () => {
+          const n = p.beds.length + 1;
+          const w = Math.min(1.2, p.width), h = Math.min(4, p.height);
+          const x = Math.min(p.width - w, 0.5 + (n - 1) * (w + 0.6)) || 0;
+          p.beds.push({ id: uid(), name: t("bedName")(n), x: Math.max(0, x), y: Math.min(0.5, p.height - h), w, h });
+          savePlan(); renderPlan(box);
+        } }, t("addBed")),
+        selectionTools(box),
+        el("label", { class: "check" }, el("input", { type: "checkbox", checked: planUi.showBenefits,
+          onchange: ev => { planUi.showBenefits = ev.target.checked; renderPlan(box); } }), " ", t("showBenefits")));
+
+      // análisis
+      const res = D.analysePlan(cur.placements, { model: model(), design: design(), defaultRange: p.defaultRange });
+      const rot = D.rotationCheck(p.beds, p.seasons, p.current, { model: model(), design: design() });
+
+      const svg = drawPlan(box, res);
+      box.append(bar1, bar2, pal, el("div", { class: "plan-wrap" }, svg), el("p", { class: "muted small" }, t("planHint")), planWarnings(res, rot, cur));
+    }
+
+    function selectionTools(box) {
+      const p = state.plan, cur = season();
+      if (!planUi.sel) return null;
+      if (planUi.sel.kind === "bed") {
+        const bed = p.beds.find(b => b.id === planUi.sel.id);
+        if (!bed) return null;
+        return el("span", { class: "sel-tools" },
+          el("input", { class: "input small", value: bed.name, "aria-label": "nombre", onchange: ev => { bed.name = ev.target.value; savePlan(); renderPlan(box); } }),
+          el("input", { class: "input tiny", type: "number", min: "0.2", step: "0.1", value: bed.w, onchange: ev => { bed.w = Math.max(0.2, Number(ev.target.value)); savePlan(); renderPlan(box); } }),
+          "×",
+          el("input", { class: "input tiny", type: "number", min: "0.2", step: "0.1", value: bed.h, onchange: ev => { bed.h = Math.max(0.2, Number(ev.target.value)); savePlan(); renderPlan(box); } }),
+          el("button", { type: "button", class: "btn ghost small danger", onclick: () => { p.beds = p.beds.filter(b => b !== bed); planUi.sel = null; savePlan(); renderPlan(box); } }, t("delBed")));
+      }
+      const pl = cur.placements.find(x => x.uid === planUi.sel.id);
+      if (!pl) return null;
+      return el("span", { class: "sel-tools" }, el("b", {}, pname(pl.plant)),
+        el("button", { type: "button", class: "btn ghost small danger", onclick: () => removeSel(box) }, t("delPlant")));
+    }
+    function removeSel(box) {
+      const p = state.plan, cur = season();
+      if (!planUi.sel) return;
+      if (planUi.sel.kind === "bed") p.beds = p.beds.filter(b => b.id !== planUi.sel.id);
+      else cur.placements = cur.placements.filter(x => x.uid !== planUi.sel.id);
+      planUi.sel = null; savePlan(); renderPlan(box);
+    }
+
+    function drawPlan(box, res) {
+      const p = state.plan, cur = season();
+      const W = p.width, H = p.height;
+      const svg = sv("svg", { class: "plan", viewBox: `-0.3 -0.3 ${W + 0.6} ${H + 0.6}`, role: "img", tabindex: "0", "aria-label": t("vPlan") });
+      svg.addEventListener("keydown", ev => { if (ev.key === "Delete" || ev.key === "Backspace") { ev.preventDefault(); removeSel(box); } });
+      const g = sv("g");
+      g.append(sv("rect", { x: 0, y: 0, width: W, height: H, class: "plan-ground" }));
+      for (let x = 0; x <= W + 1e-9; x += 0.5) g.append(sv("line", { x1: x, y1: 0, x2: x, y2: H, class: Math.abs(x % 1) < 1e-9 ? "plan-grid major" : "plan-grid" }));
+      for (let y = 0; y <= H + 1e-9; y += 0.5) g.append(sv("line", { x1: 0, y1: y, x2: W, y2: y, class: Math.abs(y % 1) < 1e-9 ? "plan-grid major" : "plan-grid" }));
+      for (let x = 0; x <= W; x++) { const tx = sv("text", { x, y: -0.08, class: "plan-axis" }); tx.textContent = x; g.append(tx); }
+      for (let y = 1; y <= H; y++) { const tx = sv("text", { x: -0.1, y: y + 0.05, class: "plan-axis end" }); tx.textContent = y; g.append(tx); }
+      svg.append(g);
+
+      const toPt = ev => {
+        const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+        return pt.matrixTransform(svg.getScreenCTM().inverse());
+      };
+      // colocar plantas
+      svg.addEventListener("click", ev => {
+        if (ev.target.closest(".plan-item")) return;
+        if (ev.target.closest(".plan-bed") && planUi.tool == null) return;
+        if (planUi.tool == null) { if (planUi.sel) { planUi.sel = null; renderPlan(box); } return; }
+        const q = toPt(ev);
+        if (q.x < 0 || q.y < 0 || q.x > W || q.y > H) return;
+        const item = { uid: uid(), plant: planUi.tool, x: round(q.x), y: round(q.y) };
+        cur.placements.push(item);
+        planUi.sel = { kind: "plant", id: item.uid };
+        savePlan(); renderPlan(box);
+      });
+
+      for (const bed of p.beds) {
+        const bg = sv("g", { class: "plan-bed" + (planUi.sel && planUi.sel.id === bed.id ? " selected" : "") });
+        bg.append(sv("rect", { x: bed.x, y: bed.y, width: bed.w, height: bed.h, rx: 0.05 }));
+        const lb = sv("text", { x: bed.x + 0.06, y: bed.y + 0.2, class: "plan-bed-label" }); lb.textContent = bed.name;
+        bg.append(lb);
+        drag(bg, svg, toPt, bed, () => ({ kind: "bed", id: bed.id }), box, (o, dx, dy) => {
+          o.x = clamp(round(o.ox + dx), 0, W - o.w); o.y = clamp(round(o.oy + dy), 0, H - o.h);
+          bg.firstChild.setAttribute("x", o.x); bg.firstChild.setAttribute("y", o.y);
+          lb.setAttribute("x", o.x + 0.06); lb.setAttribute("y", o.y + 0.2);
+        });
+        svg.append(bg);
+      }
+
+      const byUid = new Map(cur.placements.map(x => [x.uid, x]));
+      const lines = sv("g", { class: "plan-lines" });
+      const line = (a, b, cls, title) => {
+        const A = byUid.get(a), B = byUid.get(b);
+        const ln = sv("line", { x1: A.x, y1: A.y, x2: B.x, y2: B.y, class: cls });
+        const tt = sv("title"); tt.textContent = title; ln.append(tt);
+        lines.append(ln);
+      };
+      const nm = uidv => pname(byUid.get(uidv).plant);
+      for (const c of res.conflicts) line(c.from, c.to, "pl-bad" + (c.assumed ? " assumed" : ""), t("wConflict")(nm(c.from), nm(c.to), fmt(c.d), fmt(c.range), c.assumed));
+      if (planUi.showBenefits) for (const c of res.benefits) line(c.from, c.to, "pl-good", t("wBenefit")(nm(c.from), nm(c.to), fmt(c.d)));
+      for (const c of res.crowded) line(c.a, c.b, "pl-crowd", t("wCrowd")(nm(c.a), nm(c.b), fmt(c.d), fmt(c.need)));
+      const crowdedSet = new Set(res.crowded.flatMap(c => [c.a, c.b]));
+      const badSet = new Set(res.conflicts.flatMap(c => [c.from, c.to]));
+
+      const items = sv("g");
+      for (const it of cur.placements) {
+        const sp = D.val(design().traits, it.plant, "spacing_cm");
+        const r = sp ? sp[0] / 200 : DEFAULT_R;
+        const ig = sv("g", { class: "plan-item" + (planUi.sel && planUi.sel.id === it.uid ? " selected" : "") + (badSet.has(it.uid) ? " bad" : "") + (crowdedSet.has(it.uid) ? " crowd" : ""),
+          transform: `translate(${it.x},${it.y})` });
+        ig.append(sv("circle", { r, class: "plan-spacing" + (sp ? "" : " unknown") }));
+        const ir = Math.min(0.18, Math.max(0.08, r * 0.8));
+        ig.append(sv("image", { href: app.imgSrc(it.plant), x: -ir, y: -ir, width: ir * 2, height: ir * 2 }));
+        const tt = sv("title"); tt.textContent = pname(it.plant) + (sp ? ` · ${rng(sp)} cm` : ` · ${t("unknownSpacing")}`); ig.append(tt);
+        drag(ig, svg, toPt, it, () => ({ kind: "plant", id: it.uid }), box, (o, dx, dy) => {
+          o.x = clamp(round(o.ox + dx), 0, W); o.y = clamp(round(o.oy + dy), 0, H);
+          ig.setAttribute("transform", `translate(${o.x},${o.y})`);
+        });
+        items.append(ig);
+      }
+      svg.append(lines, items);
+      return svg;
+    }
+    const round = v => Math.round(v * 100) / 100;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+    function drag(node, svg, toPt, obj, selOf, box, move) {
+      let start = null, moved = false;
+      // con una planta elegida en la paleta, un clic sobre un bancal coloca la planta en vez de moverlo
+      const passThrough = () => selOf().kind === "bed" && planUi.tool != null;
+      node.addEventListener("pointerdown", ev => {
+        if (passThrough()) return;
+        ev.stopPropagation(); ev.preventDefault();
+        node.setPointerCapture(ev.pointerId);
+        const q = toPt(ev);
+        start = { x: q.x, y: q.y }; moved = false;
+        obj.ox = obj.x; obj.oy = obj.y;
+      });
+      node.addEventListener("pointermove", ev => {
+        if (!start) return;
+        const q = toPt(ev);
+        const dx = q.x - start.x, dy = q.y - start.y;
+        if (!moved && Math.hypot(dx, dy) < 0.03) return;
+        moved = true;
+        move(obj, dx, dy);
+      });
+      const end = () => {
+        if (!start) return;
+        start = null;
+        delete obj.ox; delete obj.oy;
+        planUi.sel = selOf();
+        savePlan(); renderPlan(box);
+        const s = box.querySelector("svg.plan"); if (s) s.focus({ preventScroll: true });
+      };
+      node.addEventListener("pointerup", end);
+      node.addEventListener("pointercancel", end);
+      node.addEventListener("click", ev => { if (!passThrough()) ev.stopPropagation(); });
+    }
+
+    function planWarnings(res, rot, cur) {
+      const byUid = new Map(cur.placements.map(x => [x.uid, x]));
+      const nm = u => pname(byUid.get(u).plant);
+      const bedName = id => (state.plan.beds.find(b => b.id === id) || {}).name || "?";
+      const box = el("div", { class: "plan-warnings" }, el("h3", {}, t("planWarnings")));
+      const items = [];
+      const seen = new Set();
+      for (const c of res.conflicts) {
+        const k = `${c.from}>${c.to}`; if (seen.has(k)) continue; seen.add(k);
+        items.push(el("li", { class: "edge bad" + (c.assumed ? " unknown" : "") }, t("wConflict")(nm(c.from), nm(c.to), fmt(c.d), fmt(c.range), c.assumed),
+          el("div", { class: "edge-desc" }, app.desc(c.link.t), " ", app.provenance([c.link]), c.ctx.note ? el("span", { class: "muted" }, " · " + c.ctx.note) : null)));
+      }
+      for (const c of res.nearRisk) items.push(el("li", { class: "edge mixed" }, t("wNear")(nm(c.from), nm(c.to))));
+      for (const c of res.crowded) items.push(el("li", { class: "edge mixed" }, t("wCrowd")(nm(c.a), nm(c.b), fmt(c.d), fmt(c.need))));
+      if (res.benefits.length) items.push(el("li", { class: "edge good" }, t("benefitsN")(new Set(res.benefits.map(b => `${b.from}>${b.to}`)).size)));
+      box.append(items.length ? el("ul", { class: "edge-list" }, items) : el("p", { class: "muted" }, t("noWarnings")));
+
+      if (state.plan.seasons.length > 1 || rot.length) {
+        box.append(el("h3", {}, t("rotTitle")));
+        const r = rot.map(w => el("li", { class: `edge ${w.code === "carry" && w.link.s > 0 ? "good" : "bad"}` },
+          t("rot")[w.code]({ ...w, plant: pname(w.plant), prev: pname(w.prev), bed: bedName(w.bed), desc: w.link ? app.desc(w.link.t) : "" }),
+          " ", w.rule ? srcLink(w.rule.src, w.rule.note) : w.code === "family" && design().rules.minYears ? srcLink(design().rules.minYears.src, design().rules.minYears.note) : null));
+        // sugerencias por bancal a partir de la temporada anterior
+        const prevS = state.plan.seasons[state.plan.current - 1];
+        if (prevS) {
+          for (const bed of state.plan.beds) {
+            const prevPlants = prevS.placements.filter(x => D.inBed(bed, x)).map(x => x.plant);
+            const g = D.nextInSequence(design(), prevPlants);
+            if (g) r.push(el("li", { class: "edge" }, t("suggest")(bed.name, t("enumv")[g]), " ", srcLink(design().rules.sequence.src, design().rules.sequence.note)));
+          }
+        }
+        box.append(r.length ? el("ul", { class: "edge-list" }, r) : el("p", { class: "muted" }, t("noWarnings")));
+      }
+      return box;
+    }
+
+    return {
+      sideViews: { site: renderSite, edits: renderEdits },
+      renderPlan, renderCalendar, newPlant, plantExtras, renderPlantEditor,
+    };
+  }
+
+  root.CPlantDesignUI = { init };
+})(typeof window !== "undefined" ? window : globalThis);
