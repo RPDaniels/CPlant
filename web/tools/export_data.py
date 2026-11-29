@@ -75,17 +75,22 @@ def main():
             es = f"{es} ({lat or en})"
         plants.append({"id": nid, "en": en, "es": es, "lat": lat or "", "group": group or ""})
 
-    types_en = dict(q("SELECT LT_ID, LT_DESCRIPTION FROM LINK_TYPES"))
     types_es = load_es_descriptions(args.es_db)
-    types = {tid: [d, types_es.get(tid, d)] for tid, d in types_en.items()}
+    # [descripción en inglés, en español, clase: Good / Bad / Unknown]
+    types = {tid: [d, types_es.get(tid, d), kind or ""]
+             for tid, d, kind in q("SELECT LT_ID, LT_DESCRIPTION, LT_TYPE FROM LINK_TYPES")}
+    has_review = "LK_CONFIDENCE" in [r[1] for r in q("PRAGMA table_info(LINK)")]
+    sources = {k: [t, u] for k, t, u in q("SELECT SR_KEY, SR_TITLE, SR_URL FROM SOURCE")} if has_review else {}
 
     links, dropped = [], 0
-    for lid, prim, comp, strength, ltype in q("SELECT LK_ID, LK_PRIM, LK_COMPANION, LK_STRENGTH, LK_TYPE FROM LINK ORDER BY LK_ID"):
+    extra = ", LK_CONFIDENCE, LK_SOURCE" if has_review else ", NULL, NULL"
+    for row in q(f"SELECT LK_ID, LK_PRIM, LK_COMPANION, LK_STRENGTH, LK_TYPE{extra} FROM LINK ORDER BY LK_ID"):
+        lid, prim, comp, strength, ltype, conf, source = row
         if prim not in ids or comp not in ids or ltype not in types:
             dropped += 1
             continue
-        # [planta afectada, planta que afecta, fuerza, tipo]
-        links.append([prim, comp, strength, ltype])
+        # [planta afectada, planta que afecta, fuerza, tipo, confianza, fuente]
+        links.append([prim, comp, strength, ltype, conf or "unverified", source or "cplant"])
 
     ecosystems = []
     for eid, name in q("SELECT ES_ID, ES_NAME FROM ECOSYSTEM ORDER BY ES_NAME"):
@@ -94,7 +99,7 @@ def main():
         if members:
             ecosystems.append({"name": name, "plants": members})
 
-    data = {"plants": plants, "links": links, "types": types, "examples": ecosystems}
+    data = {"plants": plants, "links": links, "types": types, "sources": sources, "examples": ecosystems}
     out = os.path.join(WEB, "data", "cplant.js")
     with open(out, "w", encoding="utf-8") as f:
         f.write("// Generado por web/tools/export_data.py. No editar a mano.\n")

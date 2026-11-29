@@ -12,7 +12,7 @@
       catalog: "Catálogo", search: "Buscar planta…", all: "Todas",
       ecosystem: "Ecosistema", relayout: "Reordenar", clear: "Vaciar",
       emptyEco: "Añade plantas con el botón + del catálogo para ver sus relaciones.",
-      legendGood: "beneficia", legendBad: "perjudica", legendMixed: "ambas", legendUnknown: "motivo desconocido",
+      legendGood: "beneficia", legendBad: "perjudica", legendMixed: "ambas", legendUnknown: "sin verificar",
       load: "Cargar ecosistema", current: "— Ecosistema sin guardar —", mine: "Mis ecosistemas", examples: "Ejemplos",
       ecoName: "Nombre del ecosistema", save: "Guardar", delete: "Borrar",
       share: "Copiar enlace", export: "Exportar", import: "Importar",
@@ -21,7 +21,7 @@
       cantDeleteExample: "Los ejemplos no se pueden borrar", linkCopied: "Enlace copiado",
       imported: n => `${n} ecosistema(s) importado(s)`, importError: "El fichero no es una exportación de CPlant",
       plantsN: n => `${n} plantas`, relN: n => `${n} relaciones`,
-      scoreGood: "beneficiosas", scoreBad: "perjudiciales", scoreMixed: "mixtas", scoreUnknown: "sin motivo conocido",
+      scoreGood: "beneficiosas", scoreBad: "perjudiciales", scoreMixed: "mixtas", scoreUnknown: "sin verificar",
       conflicts: "Conflictos", noConflicts: "Sin relaciones perjudiciales entre las plantas del ecosistema.",
       recommended: "Recomendadas", noRecommended: "Ninguna planta del catálogo beneficia a este ecosistema sin perjudicarlo.",
       threats: "Amenazas", noThreats: "Ninguna planta del catálogo perjudica a este ecosistema.",
@@ -34,14 +34,16 @@
       helpedBy: "Le benefician", hurtBy: "Le perjudican", helpsTo: "Beneficia a", hurtsTo: "Perjudica a",
       none: "—", affects: "afecta a",
       statusMember: "en el ecosistema", statusGood: "recomendada", statusBad: "amenaza",
-      unknownNote: "motivo no registrado",
+      minConf: "Mostrar relaciones",
+      conf: { unverified: "sin verificar", traditional: "tradicional", extension: "extensión agraria", research: "investigación" },
+      confFilter: { unverified: "todas", traditional: "tradicionales o mejor", extension: "con fuente de extensión o investigación", research: "sólo investigación" },
     },
     en: {
       tagline: "Design companion-plant ecosystems",
       catalog: "Catalog", search: "Search plant…", all: "All",
       ecosystem: "Ecosystem", relayout: "Re-layout", clear: "Clear",
       emptyEco: "Add plants with the + button in the catalog to see how they relate.",
-      legendGood: "helps", legendBad: "harms", legendMixed: "both", legendUnknown: "unknown reason",
+      legendGood: "helps", legendBad: "harms", legendMixed: "both", legendUnknown: "unverified",
       load: "Load ecosystem", current: "— Unsaved ecosystem —", mine: "My ecosystems", examples: "Examples",
       ecoName: "Ecosystem name", save: "Save", delete: "Delete",
       share: "Copy link", export: "Export", import: "Import",
@@ -50,7 +52,7 @@
       cantDeleteExample: "Examples can't be deleted", linkCopied: "Link copied",
       imported: n => `${n} ecosystem(s) imported`, importError: "This file is not a CPlant export",
       plantsN: n => `${n} plants`, relN: n => `${n} relations`,
-      scoreGood: "beneficial", scoreBad: "harmful", scoreMixed: "mixed", scoreUnknown: "unknown reason",
+      scoreGood: "beneficial", scoreBad: "harmful", scoreMixed: "mixed", scoreUnknown: "unverified",
       conflicts: "Conflicts", noConflicts: "No harmful relations between the plants in this ecosystem.",
       recommended: "Recommended", noRecommended: "No catalog plant helps this ecosystem without harming it.",
       threats: "Threats", noThreats: "No catalog plant harms this ecosystem.",
@@ -63,7 +65,9 @@
       helpedBy: "Helped by", hurtBy: "Harmed by", helpsTo: "Helps", hurtsTo: "Harms",
       none: "—", affects: "affects",
       statusMember: "in ecosystem", statusGood: "recommended", statusBad: "threat",
-      unknownNote: "reason not recorded",
+      minConf: "Show relations",
+      conf: { unverified: "unverified", traditional: "traditional", extension: "extension service", research: "research" },
+      confFilter: { unverified: "all", traditional: "traditional or better", extension: "backed by extension or research", research: "research only" },
     },
   };
 
@@ -80,6 +84,7 @@
   const state = {
     lang: store.lang || ((navigator.language || "es").startsWith("es") ? "es" : "en"),
     members: (store.current || []).filter(id => model.plants.has(id)),
+    minConf: model.CONFIDENCE.includes(store.minConf) ? store.minConf : "unverified",
     selected: null,
     group: null,
     query: "",
@@ -92,12 +97,22 @@
 
   const t = key => T[state.lang][key];
   const name = id => model.plants.get(id)[state.lang];
-  // 1110 de 1482 relaciones tienen el tipo "Unknown advantage", también las perjudiciales:
-  // se muestra como "motivo no registrado" para no decir "ventaja" en una relación negativa.
-  const desc = typeId => {
-    const d = model.types[typeId] || ["", ""];
-    return d[0] === "Unknown advantage" ? t("unknownNote") : d[state.lang === "es" ? 1 : 0];
-  };
+  const desc = typeId => (model.types[typeId] || ["", ""])[state.lang === "es" ? 1 : 0];
+  const confRank = c => model.CONFIDENCE.indexOf(c);
+  const bestConf = links => model.CONFIDENCE[Math.max(...links.map(l => confRank(l.conf)))];
+  /** Insignia de confianza + enlaces a las fuentes de un grupo de relaciones. */
+  function provenance(links) {
+    const conf = bestConf(links);
+    const srcs = [...new Set(links.map(l => l.src))].filter(k => k !== "cplant");
+    const parts = [el("span", { class: `conf ${conf}` }, t("conf")[conf])];
+    for (const k of srcs) {
+      const [title, url] = model.sources[k] || [k, ""];
+      parts.push(url
+        ? el("a", { class: "src", href: url, target: "_blank", rel: "noopener", title }, k)
+        : el("span", { class: "src", title }, k));
+    }
+    return el("span", { class: "prov" }, ...parts);
+  }
   const groupLabel = g => (GROUPS[g] || [g, g])[state.lang === "es" ? 0 : 1];
   const isMember = id => state.members.includes(id);
   const byName = (a, b) => name(a).localeCompare(name(b), state.lang);
@@ -108,7 +123,7 @@
   function persist() {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
-        lang: state.lang, current: state.members, saved: state.saved, ecoName: state.ecoName }));
+        lang: state.lang, minConf: state.minConf, current: state.members, saved: state.saved, ecoName: state.ecoName }));
     } catch (e) { /* almacenamiento no disponible: la app sigue funcionando */ }
   }
   function readHash() {
@@ -263,12 +278,12 @@
 
   function edgeItem(e) {
     const texts = [...new Set(e.links.map(l => desc(l.t)))];
-    return el("li", { class: `edge ${e.kind}${e.unknown ? " unknown" : ""}` },
+    return el("li", { class: `edge ${e.kind}${e.conf === "unverified" ? " unknown" : ""}` },
       el("div", { class: "edge-pair" },
         el("button", { type: "button", class: "link-btn", onclick: () => select(e.from) }, name(e.from)),
         el("span", { class: "arrow", "aria-label": t("affects") }, "→"),
         el("button", { type: "button", class: "link-btn", onclick: () => select(e.to) }, name(e.to))),
-      el("div", { class: "edge-desc" }, texts.join(" · ")));
+      el("div", { class: "edge-desc" }, texts.join(" · "), " ", provenance(e.links)));
   }
 
   function renderPlant(view) {
@@ -291,12 +306,13 @@
       for (const l of list) {
         const other = pick(l);
         const prev = uniq.get(other);
-        uniq.set(other, prev ? { ...prev, texts: [...new Set([...prev.texts, desc(l.t)])] } : { id: other, texts: [desc(l.t)] });
+        uniq.set(other, prev ? { id: other, texts: [...new Set([...prev.texts, desc(l.t)])], links: [...prev.links, l] }
+                             : { id: other, texts: [desc(l.t)], links: [l] });
       }
       const items = [...uniq.values()].sort((a, b) => byName(a.id, b.id));
       view.append(el("h3", {}, title, el("span", { class: "count" }, items.length)));
       view.append(items.length
-        ? collapsible(items, 10, it => plantChip(it.id, el("span", { class: "rel-why" + (sign < 0 ? " bad" : "") }, it.texts.join(" · "))))
+        ? collapsible(items, 10, it => plantChip(it.id, el("span", { class: "rel-why" + (sign < 0 ? " bad" : "") }, it.texts.join(" · "), " ", provenance(it.links))))
         : el("p", { class: "muted" }, t("none")));
     };
     const recv = model.affectedBy.get(id) || [], emit = model.affects.get(id) || [];
@@ -540,7 +556,7 @@
       nodeEls = new Map(); edgeEls = [];
       const pairs = new Set(edges.map(e => e.from + ">" + e.to));
       for (const e of edges) {
-        const path = s("path", { class: `gedge ${e.kind}${e.unknown ? " unknown" : ""}`,
+        const path = s("path", { class: `gedge ${e.kind}${e.conf === "unverified" ? " unknown" : ""}`,
           "marker-end": `url(#arrow-${e.kind})`, "stroke-width": String(1.2 + e.strength * 0.8) });
         const hit = s("path", { class: "edge-hit" });
         const show = ev => showTip(ev, e);
@@ -596,7 +612,10 @@
 
     function showTip(ev, e) {
       const texts = [...new Set(e.links.map(l => desc(l.t)))];
-      tip.replaceChildren(el("b", {}, `${name(e.from)} → ${name(e.to)}`), el("br"), texts.join(" · "));
+      const srcs = [...new Set(e.links.map(l => l.src))].filter(k => k !== "cplant")
+        .map(k => (model.sources[k] || [k])[0]);
+      tip.replaceChildren(el("b", {}, `${name(e.from)} → ${name(e.to)}`), el("br"), texts.join(" · "),
+        el("br"), el("i", {}, t("conf")[e.conf] + (srcs.length ? " · " + srcs.join("; ") : "")));
       tip.hidden = false;
       const box = svg.parentElement.getBoundingClientRect();
       const x = Math.min(box.width - 230, Math.max(4, ev.clientX - box.left + 12));
@@ -656,6 +675,12 @@
     $("#lang-toggle").textContent = state.lang === "es" ? "EN" : "ES";
   }
 
+  function renderConfFilter() {
+    const sel = $("#min-conf");
+    sel.replaceChildren(...model.CONFIDENCE.map(c => el("option", { value: c }, t("confFilter")[c])));
+    sel.value = state.minConf;
+  }
+
   function renderAll() {
     renderCatalog();
     renderScore();
@@ -668,7 +693,12 @@
   $("#lang-toggle").addEventListener("click", () => {
     state.lang = state.lang === "es" ? "en" : "es";
     persist();
-    applyI18n(); renderGroups(); renderAll();
+    applyI18n(); renderGroups(); renderConfFilter(); renderAll();
+  });
+  $("#min-conf").addEventListener("change", ev => {
+    state.minConf = ev.target.value;
+    model.setMinConfidence(state.minConf);
+    persist(); renderAll();
   });
   $("#search").addEventListener("input", ev => { state.query = ev.target.value; renderCatalog(); });
   $("#relayout").addEventListener("click", () => graph.relayout());
@@ -685,7 +715,9 @@
   }
   window.addEventListener("hashchange", () => { const ids = readHash(); if (ids) setMembers(ids); });
 
+  model.setMinConfidence(state.minConf);
   applyI18n();
   renderGroups();
+  renderConfFilter();
   renderAll();
 })();
