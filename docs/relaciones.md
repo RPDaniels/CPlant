@@ -131,3 +131,7 @@ Cada cambio está en el CSV con la acción `conflicto resuelto por fuentes`, `bo
 ## Limitación conocida
 
 La versión de escritorio sigue pudiendo crear y editar relaciones, pero no rellena la confianza ni la fuente. Una relación nueva creada desde el escritorio se exporta como `unverified`. Si se edita una relación que ya tenía fuente, conserva la confianza antigua aunque se cambie su fuerza.
+
+## Plantas añadidas después
+
+Las 31 plantas mediterráneas y subtropicales, con sus relaciones y fuentes, están en [`plantas_mediterraneas.md`](plantas_mediterraneas.md).
