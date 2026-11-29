@@ -1,0 +1,177 @@
+// node --test web/tests/*.test.js
+const test = require("node:test");
+const assert = require("node:assert");
+const path = require("node:path");
+
+global.window = {};
+require(path.join(__dirname, "..", "data", "cplant.js"));
+require(path.join(__dirname, "..", "data", "design.js"));
+const { createModel } = require(path.join(__dirname, "..", "core.js"));
+const D = require(path.join(__dirname, "..", "design.js"));
+const base = window.CPLANT_DATA, dsg = window.CPLANT_DESIGN;
+const id = en => base.plants.find(p => p.en === en).id;
+
+function build(edits) {
+  const { data, design } = D.applyEdits(base, dsg, edits || D.emptyEdits());
+  return { data, design, model: createModel(data) };
+}
+
+test("datos de diseño: todo dato lleva fuente definida", () => {
+  const known = { ...base.sources, ...dsg.sources };
+  for (const tr of Object.values(dsg.traits)) {
+    for (const [f, [, src]] of Object.entries(tr)) assert.ok(known[src], `${f}: fuente ${src}`);
+  }
+  for (const c of dsg.context) assert.ok(known[c.src], c.src);
+});
+
+test("ediciones: crear, modificar y borrar plantas y relaciones", () => {
+  const e = D.emptyEdits();
+  const nid = D.nextPlantId(e, base);
+  assert.ok(nid >= D.NEW_ID_BASE);
+  e.plants[nid] = { en: "Yacon", es: "Yacón", lat: "Smallanthus sonchifolius", group: "Vegetables" };
+  const tom = id("Tomato"), bas = id("Basil");
+  e.links[D.linkKey(tom, nid, 1)] = [tom, nid, -1, 1, "unverified", "cplant"];
+  e.plants[bas] = null;   // borrar albahaca: se van también sus relaciones
+  const { model } = build(e);
+  assert.ok(model.plants.has(nid));
+  assert.ok(!model.plants.has(bas));
+  assert.ok(model.links.every(l => l.a !== bas && l.b !== bas));
+  assert.ok((model.affectedBy.get(tom) || []).some(l => l.b === nid && l.s === -1));
+  // el original no se toca
+  assert.ok(base.plants.some(p => p.id === bas));
+});
+
+test("ediciones: exportar e importar reconcilia por nombre inglés", () => {
+  const e = D.emptyEdits();
+  const carrot = id("Carrot");
+  e.traits[carrot] = { sun: [["full"], "mi-fuente", ""] };
+  const exp = JSON.parse(JSON.stringify(D.exportEdits(e, base)));
+  assert.strictEqual(exp.names[carrot], "Carrot");
+  // simulamos un catálogo donde la zanahoria tiene otro id
+  const moved = { ...base, plants: base.plants.map(p => p.id === carrot ? { ...p, id: 9999 } : p) };
+  const imp = D.importEdits(exp, moved);
+  assert.deepStrictEqual(Object.keys(imp.traits), ["9999"]);
+  assert.throws(() => D.importEdits({ format: "otra" }, base));
+});
+
+test("rasgos: lectura de rangos del formulario", () => {
+  assert.deepStrictEqual(D.parseTrait("range", "6..7,5"), [6, 7.5]);
+  assert.deepStrictEqual(D.parseTrait("range", "2.."), [2, null]);
+  assert.deepStrictEqual(D.parseTrait("range", "-4..-2"), [-4, -2]);
+  assert.deepStrictEqual(D.parseTrait("range", "5-7"), [5, 7]);
+  assert.deepStrictEqual(D.parseTrait("range", "30"), [30, 30]);
+  assert.strictEqual(D.parseTrait("range", ""), undefined);
+  assert.strictEqual(D.formatTrait("range", [2, null]), "2..");
+});
+
+test("sitio: el pH y la temporada corta excluyen o avisan; lo desconocido no excluye", () => {
+  const { design } = build();
+  const blue = id("Blueberry"), mel = id("Melon"), bindweed = id("Bindweed");
+  assert.strictEqual(D.siteFit(design.traits, blue, { ph: 7.5 }).status, "bad");
+  assert.strictEqual(D.siteFit(design.traits, blue, { ph: 5 }).status, "ok");
+  assert.strictEqual(D.siteFit(design.traits, bindweed, { ph: 7.5 }).status, "unknown");
+  // melón: muy sensible a la helada, 85 días + 2 semanas de espera; no cabe en 60 días sin heladas
+  const short = D.siteFit(design.traits, mel, { lastFrost: "06-01", firstFrost: "07-31" });
+  assert.strictEqual(short.status, "warn");
+  assert.strictEqual(D.siteFit(design.traits, mel, { lastFrost: "03-15", firstFrost: "11-15" }).status, "ok");
+  assert.strictEqual(D.zoneNum("8b"), 8.5);
+});
+
+test("nicho: suelo, humedad, drenaje y zonas en rango", () => {
+  const { design } = build();
+  const rosemary = id("Rosemary"), angelica = id("Angelica");
+  // romero: no tolera arcilla (NC State), necesita drenaje
+  assert.strictEqual(D.siteFit(design.traits, rosemary, { soil: "clay" }).status, "bad");
+  assert.strictEqual(D.siteFit(design.traits, rosemary, { soil: "loam" }).status, "ok");
+  assert.ok(D.siteFit(design.traits, rosemary, { drainage: "poor" }).reasons.some(r => r.code === "drainage"));
+  // angélica: tolera suelo húmedo a ratos, así que el mal drenaje no la excluye
+  assert.strictEqual(D.siteFit(design.traits, angelica, { moisture: "wet", drainage: "poor" }).status, "ok");
+  // zonas 8a-10b: en 7a hace demasiado frío; en 11a avisa
+  assert.strictEqual(D.siteFit(design.traits, rosemary, { zone: "7a" }).status, "bad");
+  assert.strictEqual(D.siteFit(design.traits, rosemary, { zone: "11a" }).status, "warn");
+  assert.deepStrictEqual(D.parseTrait("range", "..6"), [null, 6]);
+});
+
+test("calendario: ventanas relativas a la última helada", () => {
+  const { design } = build();
+  const tom = id("Tomato"), pea = id("Pea");
+  const site = { lastFrost: "04-01", firstFrost: "11-01" };
+  const L = 90;   // 1 de abril = día 90 (año no bisiesto)
+  const t = D.calendar(design.traits, tom, site).windows;
+  const out = t.find(w => w.kind === "out"), indoor = t.find(w => w.kind === "indoor");
+  assert.strictEqual(out.from, L + 14);         // 2 semanas después de la helada
+  assert.ok(out.open);                          // la fuente dice "2 o más semanas"
+  assert.strictEqual(indoor.from, L + 14 - 7 * 7);   // plantón de 5-7 semanas
+  const p = D.calendar(design.traits, pea, site).windows.find(w => w.kind === "out");
+  assert.deepStrictEqual([p.from, p.to], [L - 28, L - 14]);
+  assert.deepStrictEqual(D.calendar(design.traits, tom, {}).missing, ["lastFrost"]);
+});
+
+test("relaciones no binarias: distancia y momento", () => {
+  const { model, design } = build();
+  const walnut = id("Walnut"), tom = id("Tomato");
+  const wl = (model.affectedBy.get(tom) || []).find(l => l.b === walnut);
+  assert.ok(wl && wl.s < 0);
+  const ctx = D.relationContext(design, model.types, wl);
+  assert.strictEqual(ctx.range, 24);
+  assert.strictEqual(ctx.timing, "both");
+  // a 10 m el nogal sigue perjudicando, aunque la vecindad por defecto sea 1 m
+  const plan = [{ uid: 1, plant: walnut, x: 0, y: 0 }, { uid: 2, plant: tom, x: 10, y: 0 }];
+  const r = D.analysePlan(plan, { model, design, defaultRange: 1 });
+  assert.ok(r.conflicts.some(c => c.from === 1 && c.to === 2 && !c.assumed));
+  // una edición del usuario para el par manda sobre la regla general
+  const e = D.emptyEdits();
+  e.context[`${tom}:${walnut}`] = { range: 5, timing: "same", note: "", src: "yo" };
+  const b = build(e);
+  const r2 = D.analysePlan(plan, { model: b.model, design: b.design, defaultRange: 1 });
+  assert.ok(!r2.conflicts.length);
+});
+
+test("plano: vecinos que se perjudican y marcos demasiado juntos", () => {
+  const { model, design } = build();
+  const fennel = id("Fennel"), bean = id("Dwarf french bean"), tom = id("Tomato");
+  const plan = [
+    { uid: 1, plant: fennel, x: 0, y: 0 },
+    { uid: 2, plant: bean, x: 0.5, y: 0 },
+    { uid: 3, plant: tom, x: 3, y: 0 },
+    { uid: 4, plant: tom, x: 3.3, y: 0 },     // tomates a 30 cm, marco de 61 cm
+  ];
+  const r = D.analysePlan(plan, { model, design, defaultRange: 1 });
+  assert.ok(r.conflicts.some(c => c.from === 1 && c.to === 2 && c.assumed));
+  assert.ok(r.crowded.some(c => c.a === 3 && c.b === 4));
+  const far = D.analysePlan(plan.map(p => p.uid === 2 ? { ...p, x: 2 } : p), { model, design, defaultRange: 1 });
+  assert.ok(!far.conflicts.some(c => c.from === 1 && c.to === 2));
+});
+
+test("rotación: misma familia, sucesiones prohibidas y efecto sobre el cultivo siguiente", () => {
+  const { model, design } = build();
+  const tom = id("Tomato"), pot = id("Potato"), straw = id("Strawberry"), pea = id("Pea"), cab = id("Cabbage");
+  const beds = [{ id: "b1", name: "B1", x: 0, y: 0, w: 1, h: 4 }];
+  const at = (plant) => [{ uid: Math.random(), plant, x: 0.5, y: 1 }];
+  let w = D.rotationCheck(beds, [
+    { name: "2025", year: 2025, placements: at(pot) },
+    { name: "2026", year: 2026, placements: at(tom) },
+  ], 1, { model, design });
+  assert.ok(w.some(x => x.code === "family" && x.family === "Solanaceae"));
+  w = D.rotationCheck(beds, [
+    { name: "2022", year: 2022, placements: at(pot) },
+    { name: "2026", year: 2026, placements: at(tom) },
+  ], 1, { model, design });
+  assert.ok(!w.some(x => x.code === "family"), "4 años después ya se puede");
+  w = D.rotationCheck(beds, [
+    { name: "2025", year: 2025, placements: at(straw) },
+    { name: "2026", year: 2026, placements: at(tom) },
+  ], 1, { model, design });
+  assert.ok(w.some(x => x.code === "notAfter"));
+  w = D.rotationCheck(beds, [
+    { name: "2025", year: 2025, placements: at(pea) },
+    { name: "2026", year: 2026, placements: at(cab) },
+  ], 1, { model, design });
+  assert.ok(w.some(x => x.code === "carry" && x.link.s > 0), "el guisante deja nitrógeno a la col");
+  assert.strictEqual(D.nextInSequence(design, [tom]), "light");
+  // el usuario puede desactivar criterios y cambiar los años
+  const two = [{ name: "2025", year: 2025, placements: at(pot) }, { name: "2026", year: 2026, placements: at(tom) }];
+  assert.ok(!D.rotationCheck(beds, two, 1, { model, design, criteria: { family: false } }).some(x => x.code === "family"));
+  const far = [{ name: "2022", year: 2022, placements: at(pot) }, { name: "2026", year: 2026, placements: at(tom) }];
+  assert.ok(D.rotationCheck(beds, far, 1, { model, design, minYears: 5 }).some(x => x.code === "family"));
+});

@@ -1,27 +1,73 @@
-# import sqlite3
-from sqlite3 import connect
+"""Acceso a datos de CPlant (SQLite).
 
-dbname = "CPlants.db"
+Cambios respecto a la versión original:
+- Una única conexión reutilizada en lugar de abrir/cerrar una por consulta.
+- Todas las consultas usan parámetros (?) en vez de concatenar texto: los nombres
+  con apóstrofes ya no rompen la aplicación y se elimina la inyección SQL.
+- La ruta de la base de datos se resuelve respecto a este fichero (o a la variable
+  de entorno CPLANT_DB), así que el programa funciona desde cualquier directorio.
+- Se crean índices (si no existen) para las búsquedas por planta y ecosistema.
+"""
+import os
+import sqlite3
 
-def select(query):
-    conn = connect(dbname)
-    cursor = conn.execute(query)
-    mylist = []
-    for record in cursor:
-        mylist.append(record)
-    conn.close()
-    return mylist
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+dbname = os.environ.get("CPLANT_DB", os.path.join(BASE_DIR, "CPlants.db"))
+
+_conn = None
+
+NODE_COLUMNS = "ND_ID, ND_NAME, ND_NAME_LAT, ND_NAME_ES, ND_PARENT, ND_TYPE"
+LINK_COLUMNS = "LK_ID, LK_PRIM, LK_COMPANION, LK_STRENGTH, LK_TYPE, LT_DESCRIPTION"
 
 
-def insert(query):
-    conn = connect(dbname)
-    conn.execute(query)
-    conn.commit()
-    conn.close()
+def get_connection():
+    global _conn
+    if _conn is None:
+        _conn = sqlite3.connect(dbname)
+        _conn.execute("PRAGMA foreign_keys = OFF")  # el esquema actual no las define
+        _ensure_indexes(_conn)
+    return _conn
+
+
+def set_database(path):
+    """Cambia la base de datos activa (útil para tests o para la BD en español)."""
+    global dbname, _conn
+    if _conn is not None:
+        _conn.close()
+        _conn = None
+    dbname = path
+
+
+def _ensure_indexes(conn):
+    try:
+        conn.executescript(
+            "CREATE INDEX IF NOT EXISTS IX_LINK_PRIM ON LINK (LK_PRIM, LK_COMPANION);"
+            "CREATE INDEX IF NOT EXISTS IX_LINK_COMP ON LINK (LK_COMPANION);"
+            "CREATE INDEX IF NOT EXISTS IX_NODE_NAME ON NODE (ND_NAME);"
+            "CREATE INDEX IF NOT EXISTS IX_ECONODES_ECO ON ECONODES (EN_ECOSYS);"
+        )
+        conn.commit()
+    except sqlite3.DatabaseError:
+        pass  # BD de solo lectura: los índices son una optimización, no un requisito
+
+
+def select(query, params=()):
+    return get_connection().execute(query, params).fetchall()
+
+
+def insert(query, params=()):
+    conn = get_connection()
+    with conn:
+        cur = conn.execute(query, params)
+    return cur.lastrowid
+
+
+def _in_clause(ids):
+    return ",".join("?" * len(ids))
 
 
 class link:
-    def __init__(self, row):  # Constructor
+    def __init__(self, row):
         self.id = row[0]
         self.primary = row[1]
         self.companion = row[2]
@@ -31,347 +77,237 @@ class link:
 
 
 class node:
-    def __init__(self, row):  # Constructor
+    def __init__(self, row):
         self.id = row[0]
         self.name = row[1]
         self.name_lat = row[2]
         self.name_es = row[3]
         self.parent = row[4]
         self.type = row[5]
+        # Presentes sólo cuando la consulta incluye datos del enlace
+        self.strength = row[6] if len(row) > 6 else None
+        self.description = row[7] if len(row) > 7 else None
 
-    '''
-   def getname(self):
-      return self.name
 
-   def getPrimaryName(self):
-      query = "SELECT ND_NAME from NODE WHERE ND_ID="+ str(self.primary)+" ORDER BY ND_NAME"
-      records = select(query)
-      return records[0][0]
-
-   def getCompanionName(self):
-      query = "SELECT ND_NAME from NODE WHERE ND_ID="+ str(self.companion) +" ORDER BY ND_NAME"
-      records = select(query)
-      return records[0][0]
-   '''
+EMPTY_NODE = (0, "", "", "", "", "")
+EMPTY_LINK = (0, "", "", "", "", "")
 
 
 ############# NODES ################################
 
 def getAllNodes():
-    query = "SELECT ND_ID, ND_NAME, ND_NAME_LAT, ND_NAME_ES, ND_PARENT, ND_TYPE from NODE"
-    records = select(query)
-    nodelist = []
-    for row in records:
-        # print(row[0], row[1], row[2], row[3], row[4], row[5])
-        nodelist.append(node(row))
-    # for n in nodelist:
-    # print(n.id, n.getname())
-    return nodelist
+    return [node(r) for r in select(f"SELECT {NODE_COLUMNS} FROM NODE")]
+
 
 def getDictionary():
-    query = "SELECT ND_NAME, ND_NAME_ES from NODE ORDER BY ND_NAME"
-    records = select(query)
-    nodedict = {}
-    for row in records:
-        nodedict[row[0]]= row[1]
-    return nodedict
+    return dict(select("SELECT ND_NAME, ND_NAME_ES FROM NODE ORDER BY ND_NAME"))
 
 
 def getnodecount():
-    query = "SELECT COUNT() FROM NODE"
-    records = select(query)
-    count = records[0][0]
-    return count
+    return select("SELECT COUNT(*) FROM NODE")[0][0]
 
 
 def getmaxnode():
-    query = "SELECT MAX(ND_ID) FROM NODE"
-    records = select(query)
-    max = records[0][0]
-    return max
+    return select("SELECT MAX(ND_ID) FROM NODE")[0][0] or 0
 
 
-def savenode(row):
-    node=getNodeByName(row[2])
-    if node.id == 0:
-        query_saveNode = "INSERT INTO NODE (ND_PARENT, ND_TYPE, ND_NAME, ND_NAME_LAT, ND_NAME_ES) VALUES " \
-                         "('" + row[0] + "','" + row[1] + "','" + row[2] + "','" + row[3] + "','" + row[4] + "')"
-        insert(query_saveNode)
-    else:
-        updatenode(row, node.id)
+def savenode(row, node_id=None):
+    """row = [padre, tipo, nombre, nombre_latin, nombre_es].
 
-def updatenode(row,id):
-    query_updateNode = "UPDATE NODE SET ND_PARENT='" + row[0] + \
-                                    "', ND_TYPE='" + row[1] + \
-                                    "', ND_NAME='" + row[2] + \
-                                    "', ND_NAME_LAT='" + row[3] + \
-                                     "', ND_NAME_ES='" + row[4] + \
-                        "' WHERE ND_ID=" + str(id)
-    insert(query_updateNode)
+    Si se pasa node_id se actualiza ese nodo (permite renombrar una planta sin
+    crear un duplicado). Si no, se busca por nombre.
+    """
+    if node_id is None:
+        node_id = getNodeByName(row[2]).id
+    if not node_id:
+        return insert(
+            "INSERT INTO NODE (ND_PARENT, ND_TYPE, ND_NAME, ND_NAME_LAT, ND_NAME_ES) VALUES (?,?,?,?,?)",
+            tuple(row[:5]))
+    updatenode(row, node_id)
+    return node_id
+
+
+def updatenode(row, id):
+    insert("UPDATE NODE SET ND_PARENT=?, ND_TYPE=?, ND_NAME=?, ND_NAME_LAT=?, ND_NAME_ES=? WHERE ND_ID=?",
+           (*row[:5], id))
+
 
 def deletenode(name):
-    node = getNodeByName(name)
-    query_deleteNodeLinks = "DELETE FROM LINK WHERE LK_PRIM = " + str(node.id) + " OR LK_COMPANION = " + str(node.id)
-    insert(query_deleteNodeLinks)
+    n = getNodeByName(name)
+    if not n.id:
+        return False
+    conn = get_connection()
+    with conn:  # transacción: o se borra todo o nada
+        conn.execute("DELETE FROM LINK WHERE LK_PRIM = ? OR LK_COMPANION = ?", (n.id, n.id))
+        conn.execute("DELETE FROM ECONODES WHERE EN_NODE = ?", (n.id,))
+        conn.execute("DELETE FROM NODE WHERE ND_ID = ?", (n.id,))
+    return True
 
-    query_deleteNode = "DELETE FROM NODE WHERE ND_NAME = '" + name + "'"
-    insert(query_deleteNode)
 
 def getSpeciesList(l):
     if l.lang == "es":
         return getSpeciesList_ES()
-    else:
-        return getSpeciesList_EN()
+    return getSpeciesList_EN()
+
 
 def getSpeciesList_EN():
-    query = "SELECT ND_NAME from NODE ORDER BY ND_NAME"
-    records = select(query)
-    namelist = []
-    for row in records:
-        namelist.append(row[0])
-    return namelist
+    return [r[0] for r in select("SELECT ND_NAME FROM NODE ORDER BY ND_NAME")]
+
 
 def getSpeciesList_ES():
-    query = "SELECT ND_NAME_ES from NODE ORDER BY ND_NAME_ES"
-    records = select(query)
-    namelist = []
-    for row in records:
-        namelist.append(row[0])
-    return namelist
+    return [r[0] for r in select("SELECT ND_NAME_ES FROM NODE ORDER BY ND_NAME_ES")]
 
 
 def getAllSpecies():
-    query_getAllSpecies = "SELECT ND_ID, ND_NAME, ND_NAME_LAT, ND_NAME_ES,ND_PARENT, ND_TYPE " \
-                          "FROM NODE ORDER BY ND_NAME"
-    records = select(query_getAllSpecies)
-    nodelist = []
-    for row in records:
-        nodelist.append(node(row))
-    return nodelist
+    return [node(r) for r in select(f"SELECT {NODE_COLUMNS} FROM NODE ORDER BY ND_NAME")]
 
 
 def getNodeByName(name):
-    query_getNodeByName = "SELECT ND_ID, ND_NAME, ND_NAME_LAT, ND_NAME_ES, ND_PARENT, ND_TYPE " \
-                          "FROM NODE WHERE ND_NAME = '" + name + "' ORDER BY ND_NAME"
-    records = select(query_getNodeByName)
-    if len(records) > 0:
-        myNode = node(records[0])
-    else:
-        myNode = node(["0", "", "", "", "", "", ""])
-    return myNode
+    records = select(f"SELECT {NODE_COLUMNS} FROM NODE WHERE ND_NAME = ?", (name,))
+    return node(records[0] if records else EMPTY_NODE)
 
 
-def getNodeNamesFromIds(l,idlist, order=True):
-    lista = str(idlist[0])
-    for i in range(len(idlist)):
-        lista = lista + "," + str(idlist[i])
-    if l.lang =="es":
-        query = "SELECT ND_NAME_ES FROM NODE WHERE ND_ID IN (" + lista + ")"
-        if order:
-            query = query + " ORDER BY ND_NAME_ES"
-    else:
-        query = "SELECT ND_NAME FROM NODE WHERE ND_ID IN (" + lista + ")"
-        if order:
-            query = query + " ORDER BY ND_NAME"
-    records = select(query)
-    namelist = []
-    for row in records:
-        namelist.append(row[0])
-    return namelist
+def getNodeNamesFromIds(l, idlist, order=True):
+    ids = [int(i) for i in idlist]
+    if not ids:
+        return []
+    col = "ND_NAME_ES" if l.lang == "es" else "ND_NAME"
+    query = f"SELECT {col} FROM NODE WHERE ND_ID IN ({_in_clause(ids)})"
+    if order:
+        query += f" ORDER BY {col}"
+    return [r[0] for r in select(query, ids)]
 
 
 ################# LINK #############################################
 def getLink(node1, node2):
-    primary = node1.id
-    companion = node2.id
-    myLink = getLinkByIds(primary, companion)
-    return myLink
+    return getLinkByIds(node1.id, node2.id)
 
 
 def getLinkByIds(primary, companion):
-    query = "SELECT LK_ID, LK_PRIM, LK_COMPANION,LK_STRENGTH,LK_TYPE,LT_DESCRIPTION FROM LINK, LINK_TYPES" \
-            " WHERE LK_PRIM = " + str(primary) + " AND LK_COMPANION = " + str(companion) + " AND LK_TYPE = LT_ID"
-    records = select(query)
-    if len(records) > 0:
-        myLink = link(records[0])
-    else:
-        myLink = link([0, "", "", "", "", ""])
-    return myLink
+    records = select(
+        f"SELECT {LINK_COLUMNS} FROM LINK JOIN LINK_TYPES ON LK_TYPE = LT_ID "
+        "WHERE LK_PRIM = ? AND LK_COMPANION = ? ORDER BY LK_ID",
+        (primary, companion))
+    return link(records[0] if records else EMPTY_LINK)
 
 
 def deleteLinkByNodeNames(primaryName, companionName):
-    primary_node = getNodeByName(primaryName)
-    companion_node = getNodeByName(companionName)
-    query = "DELETE FROM LINK WHERE LK_PRIM = " + str(primary_node.id) + " AND LK_COMPANION = " + str(companion_node.id)
-    insert(query)
+    p = getNodeByName(primaryName)
+    c = getNodeByName(companionName)
+    insert("DELETE FROM LINK WHERE LK_PRIM = ? AND LK_COMPANION = ?", (p.id, c.id))
 
 
 def getLinkMatrix():
-    query = "SELECT LK_PRIM, LK_COMPANION, LK_STRENGTH FROM LINK"
-    records = select(query)
-    matrix = []
-    for row in records:
-        matrix.append([row[0], row[1], row[2]])
-    # print(matrix)
-    return matrix
+    return [list(r) for r in select("SELECT LK_PRIM, LK_COMPANION, LK_STRENGTH FROM LINK")]
 
 
 def savelink(row):
-    primary_name = row[0]
-    companion_name = row[1]
-    strength = int(row[2])
-    description = row[3]
-    query_get_linktypeid = "SELECT LT_ID FROM LINK_TYPES WHERE LT_DESCRIPTION = '" + description + "'"
-    records = select(query_get_linktypeid)
-
-    if len(records) > 0:  # Link type already exists
-        linktypeid = records[0][0]
-    else:  # Create link type
-        if strength > 0:
-            linkRating = "Good"
-        else:
-            linkRating = "Bad"
-        query_saveLinkType = "INSERT INTO LINK_TYPES (LT_TYPE,LT_DESCRIPTION) VALUES " \
-                             "('" + linkRating + "','" + description + "')"
-        insert(query_saveLinkType)
-        records = select(query_get_linktypeid)
-        linktypeid = records[0][0]
+    """row = [nombre_primaria, nombre_compañera, fuerza, descripción] (nombres en inglés)."""
+    primary_name, companion_name, strength, description = row[0], row[1], int(row[2]), row[3]
 
     primary_node = getNodeByName(primary_name)
     companion_node = getNodeByName(companion_name)
+    if not primary_node.id or not companion_node.id:
+        raise ValueError(f"Planta desconocida: {primary_name!r} / {companion_name!r}")
 
-    myLink = getLink(primary_node, companion_node)
-    print("myLink:", myLink)
-    print("myLinkid:", myLink.id)
-    if myLink.id != 0:  # Link exists, we have to update it
-        query_updateLink = "UPDATE LINK SET LK_STRENGTH = " + str(strength) + ", LK_TYPE=" + str(linktypeid) + \
-                           " WHERE LK_PRIM = " + str(primary_node.id) + \
-                           " AND LK_COMPANION = " + str(companion_node.id)
-        print(query_updateLink)
-        insert(query_updateLink)
-    else:  # Link does not exist, let's create it
-        query_saveLink = "INSERT INTO LINK (LK_PRIM, LK_COMPANION, LK_STRENGTH, LK_TYPE) VALUES " \
-                         "('" + str(primary_node.id) + "','" + str(companion_node.id) + "','" + str(strength) \
-                         + "','" + str(linktypeid) + "')"
-        print(query_saveLink)
-        insert(query_saveLink)
+    records = select("SELECT LT_ID FROM LINK_TYPES WHERE LT_DESCRIPTION = ?", (description,))
+    if records:
+        linktypeid = records[0][0]
+    else:
+        linktypeid = insert("INSERT INTO LINK_TYPES (LT_TYPE, LT_DESCRIPTION) VALUES (?, ?)",
+                            ("Good" if strength > 0 else "Bad", description))
+
+    if getLink(primary_node, companion_node).id:
+        insert("UPDATE LINK SET LK_STRENGTH = ?, LK_TYPE = ? WHERE LK_PRIM = ? AND LK_COMPANION = ?",
+               (strength, linktypeid, primary_node.id, companion_node.id))
+    else:
+        insert("INSERT INTO LINK (LK_PRIM, LK_COMPANION, LK_STRENGTH, LK_TYPE) VALUES (?,?,?,?)",
+               (primary_node.id, companion_node.id, strength, linktypeid))
 
 
 ############# LINK TYPES #############################################
 def getLinkTypesDescriptions():
-    query = "SELECT LT_DESCRIPTION from LINK_TYPES ORDER BY LT_DESCRIPTION"
-    records = select(query)
-    namelist = []
-    for row in records:
-        namelist.append(row[0])
-    return namelist
+    return [r[0] for r in select("SELECT LT_DESCRIPTION FROM LINK_TYPES ORDER BY LT_DESCRIPTION")]
 
 
-############## ECOSYSTEMS #############################################3
+############## ECOSYSTEMS #############################################
 def getEcosystemIdByName(ecoName):
-    query_getEcosystemId = "SELECT ES_ID FROM ECOSYSTEM WHERE ES_NAME = '" + ecoName + "'"
-    records = select(query_getEcosystemId)
-    if len(records) == 0:
-        ecoId = ''
-    else:
-        ecoId = str(records[0][0])
-    return ecoId
+    records = select("SELECT ES_ID FROM ECOSYSTEM WHERE ES_NAME = ?", (ecoName,))
+    return str(records[0][0]) if records else ''
 
 
 def getEcosystemsList():
-    query = "SELECT ES_NAME from ECOSYSTEM ORDER BY ES_NAME"
-    records = select(query)
-    namelist = []
-    for row in records:
-        namelist.append(row[0])
-    return namelist
+    return [r[0] for r in select("SELECT ES_NAME FROM ECOSYSTEM ORDER BY ES_NAME")]
 
 
 def getEcosystemNodes(ecoName):
-    query_getEcosystemNodes = "SELECT ND_ID, ND_NAME, ND_NAME_LAT, ND_NAME_ES, ND_PARENT, ND_TYPE FROM NODE " \
-                              "WHERE ND_ID IN " + "(SELECT EN_NODE FROM ECONODES, ECOSYSTEM " \
-                                                  "WHERE " + "ES_NAME='" + ecoName + "' " + "AND EN_ECOSYS = ES_ID)" \
-                                                                                            "ORDER BY ND_NAME"
-    # (query_getEcosystemNodes)
-    records = select(query_getEcosystemNodes)
-    nodelist = []
-    for row in records:
-        nodelist.append(node(row))
-    return nodelist
+    records = select(
+        f"SELECT {NODE_COLUMNS} FROM NODE WHERE ND_ID IN "
+        "(SELECT EN_NODE FROM ECONODES JOIN ECOSYSTEM ON EN_ECOSYS = ES_ID WHERE ES_NAME = ?) "
+        "ORDER BY ND_NAME", (ecoName,))
+    return [node(r) for r in records]
+
+
+def _related(name, this_side, other_side):
+    # Devuelve los nodos del "otro lado" del enlace, con la fuerza y la descripción
+    # del enlace: evita una consulta getLink() por cada compañera (N+1).
+    records = select(
+        f"SELECT {NODE_COLUMNS}, LK_STRENGTH, LT_DESCRIPTION "
+        "FROM LINK JOIN NODE ON ND_ID = " + other_side + " JOIN LINK_TYPES ON LT_ID = LK_TYPE "
+        "WHERE " + this_side + " = (SELECT ND_ID FROM NODE WHERE ND_NAME = ?) ORDER BY ND_NAME, LK_ID",
+        (name,))
+    seen, out = set(), []
+    for r in records:  # hay pares duplicados en la BD: nos quedamos con el primero
+        if r[0] not in seen:
+            seen.add(r[0])
+            out.append(node(r))
+    return out
 
 
 def getCompanions(name):
-    query_getCompanionsByName = "SELECT ND_ID, ND_NAME, ND_NAME_LAT, ND_NAME_ES,ND_PARENT, ND_TYPE," \
-                                " LK_STRENGTH, LT_DESCRIPTION FROM NODE," \
-                                " LINK, LINK_TYPES WHERE LK_COMPANION = ND_ID and LK_PRIM IN " \
-                                "(SELECT ND_ID FROM NODE WHERE ND_NAME = '" \
-                                + name + "') " + "AND LT_ID = LK_TYPE " \
-                                                 "ORDER BY ND_NAME"
-    records = select(query_getCompanionsByName)
-    nodelist = []
-    for row in records:
-        nodelist.append(node(row))
-    return nodelist
+    """Plantas que afectan a `name` (name es la primaria del enlace)."""
+    return _related(name, "LK_PRIM", "LK_COMPANION")
+
 
 def getAffectedBy(name):
-    query_getAffectedByName = "SELECT ND_ID, ND_NAME, ND_NAME_LAT, ND_NAME_ES,ND_PARENT, ND_TYPE," \
-                                " LK_STRENGTH, LT_DESCRIPTION FROM NODE," \
-                                " LINK, LINK_TYPES WHERE LK_PRIM = ND_ID and LK_COMPANION IN " \
-                                "(SELECT ND_ID FROM NODE WHERE ND_NAME = '" \
-                                + name + "') " + "AND LT_ID = LK_TYPE " \
-                                                 "ORDER BY ND_NAME"
-    records = select(query_getAffectedByName)
-    nodelist = []
-    for row in records:
-        nodelist.append(node(row))
-    return nodelist
+    """Plantas afectadas por `name` (name es la compañera del enlace)."""
+    return _related(name, "LK_COMPANION", "LK_PRIM")
 
 
 def getEcosystemLinks(ecoName):
-    nodeIds = getEcosystemNodes(ecoName)
-    linklist = getEcosystemLinksBynodeList(nodeIds)
-    return linklist
+    return getEcosystemLinksBynodeList(getEcosystemNodes(ecoName))
 
 
 def getEcosystemLinksBynodeList(nodeIds):
-    idlist = ""
-    for node in nodeIds:
-        idlist = str(node.id) + "," + idlist
-    idlist = idlist[:-1]
-    query = "SELECT LK_ID, LK_PRIM, LK_COMPANION,LK_STRENGTH,LK_TYPE,LT_DESCRIPTION FROM LINK, LINK_TYPES" \
-            " WHERE LK_PRIM IN(" + idlist + ")" + "AND LK_COMPANION IN (" + idlist + ") AND LK_TYPE = LT_ID"
-    # print(query)
-    records = select(query)
-    linklist = []
-    for row in records:
-        linklist.append(link(row))
-    return linklist
+    ids = [n.id for n in nodeIds]
+    if not ids:
+        return []
+    marks = _in_clause(ids)
+    records = select(
+        f"SELECT {LINK_COLUMNS} FROM LINK JOIN LINK_TYPES ON LK_TYPE = LT_ID "
+        f"WHERE LK_PRIM IN ({marks}) AND LK_COMPANION IN ({marks}) ORDER BY LK_ID",
+        ids + ids)
+    return [link(r) for r in records]
 
 
 def saveEcosystem(ecoName, nodeList):
-    # Search Id by name
-    ecoId = getEcosystemIdByName(ecoName)
-
-    if ecoId == '':  # New ecosystem
-        query_saveEcosystem1 = "INSERT INTO ECOSYSTEM (ES_NAME) VALUES ('" + ecoName + "')"
-        insert(query_saveEcosystem1)
+    conn = get_connection()
+    with conn:
         ecoId = getEcosystemIdByName(ecoName)
-    else:  # Delete existing nodes, since we are updating them
-        query_saveEcosystem2 = "DELETE FROM ECONODES WHERE EN_ECOSYS ='" + ecoId + "'"
-        insert(query_saveEcosystem2)
-    ##
-    for myNode in nodeList:
-        nodeId = str(myNode.id)
-        query_saveEcosystem3 = "INSERT INTO ECONODES (EN_ECOSYS, EN_NODE) VALUES (" + ecoId + "," + nodeId + ")"
-        insert(query_saveEcosystem3)
+        if ecoId == '':
+            ecoId = conn.execute("INSERT INTO ECOSYSTEM (ES_NAME) VALUES (?)", (ecoName,)).lastrowid
+        else:
+            conn.execute("DELETE FROM ECONODES WHERE EN_ECOSYS = ?", (ecoId,))
+        conn.executemany("INSERT INTO ECONODES (EN_ECOSYS, EN_NODE) VALUES (?, ?)",
+                         [(ecoId, n.id) for n in nodeList])
 
 
 def removeEcosystem(ecoName):
-    query_getEcosystemId = "SELECT ES_ID FROM ECOSYSTEM WHERE ES_NAME = '" + ecoName + "'"
-    records = select(query_getEcosystemId)
-    ecoId = str(records[0][0])
-    query_removeEcosystem = "DELETE FROM ECONODES WHERE EN_ECOSYS ='" + ecoId + "'"
-    insert(query_removeEcosystem)
-    query_removeEcosystem2 = "DELETE FROM ECOSYSTEM WHERE ES_ID = " + ecoId
-    insert(query_removeEcosystem2)
-
+    ecoId = getEcosystemIdByName(ecoName)
+    if ecoId == '':
+        return False
+    conn = get_connection()
+    with conn:
+        conn.execute("DELETE FROM ECONODES WHERE EN_ECOSYS = ?", (ecoId,))
+        conn.execute("DELETE FROM ECOSYSTEM WHERE ES_ID = ?", (ecoId,))
+    return True

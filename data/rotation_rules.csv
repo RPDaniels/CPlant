@@ -1,0 +1,5 @@
+rule,value,source,note
+min_years_same_family,3,wsu-rotation,"«A rotation cycle of 3-4 years or more is recommended»"
+not_after,Solanaceae>Rosaceae,psu-families,"Fresas (Rosaceae) y solanáceas no deben sucederse: las dos sufren verticilosis"
+not_after,Rosaceae>Solanaceae,psu-families,"Ídem en el otro sentido"
+sequence,heavy>light>builder,wsu-rotation,"«Alternating a heavy feeder with a light feeder followed by a soil builder such as plants from the legume family»"

@@ -10,6 +10,15 @@ Versión web de CPlant: funciona en cualquier navegador (también en el móvil),
 - **Guardar** ecosistemas en el navegador, **exportarlos/importarlos** en JSON y **compartirlos** con un enlace (`#p=ids`).
 - Español / inglés y modo oscuro automático.
 
+### Herramienta de diseño
+
+- **Editar el catálogo**: crear, modificar y borrar plantas y relaciones desde la ficha (*Editar planta*, *Nueva planta*). Los cambios se guardan en el navegador encima del catálogo original y no tocan `data/cplant.js`. La pestaña *Cambios* los resume, los exporta e importa en JSON y los descarta. `tools/apply_web_edits.py` los pasa a la BD de SQLite y a los CSV de `data/`, para que la versión de escritorio también los vea.
+- **Ficha de nicho** de cada planta: insolación, textura del suelo, humedad y riego, drenaje, pH y zonas USDA en rangos, más familia, ciclo, exigencia, tolerancia a la helada, marco y calendario. Cada dato lleva su fuente, y un dato que falta se deja vacío.
+- **Sitio**: fechas medias de helada, zona USDA, sol, suelo, humedad, drenaje y pH del terreno. Con *Sólo plantas aptas para el sitio* el catálogo y las recomendaciones ocultan lo que no encaja. Una planta sin datos nunca se excluye.
+- **Calendario**: semillero, siembra o plantación, siembra de otoño y primera cosecha de cada planta del ecosistema, calculados a partir de las fechas de helada del sitio.
+- **Plano** en metros con bancales y temporadas. Avisa de los vecinos que se perjudican según la distancia a la que actúa cada relación (o una *distancia de vecindad* que fijas tú si la relación no la tiene), de las plantas más juntas que su marco y de los problemas de rotación entre temporadas: misma familia antes de tiempo, sucesiones desaconsejadas y efectos sobre el cultivo siguiente.
+- **Relaciones no binarias**: cada relación puede llevar la distancia a la que actúa, una distancia por debajo de la cual cambia de signo y el momento en que actúa (mientras conviven, sobre el cultivo siguiente o las dos cosas).
+
 ## Uso
 
 Abre `web/index.html` directamente (doble clic) o sírvelo como web estática:
@@ -30,6 +39,23 @@ python web/tools/export_data.py
 ```
 
 El exportador descarta relaciones huérfanas (14 apuntan a plantas borradas y 1 a un tipo inexistente) y distingue los nombres en español repetidos (p. ej. «Menta» para Mint y Peppermint) añadiendo el nombre latino. Las descripciones en español salen de `CPlants.db_es.zip`.
+
+### Datos de diseño
+
+Están en CSV en `data/` (raíz del repositorio), un dato por fila y cada uno con su fuente:
+
+| Fichero | Contenido |
+|---|---|
+| `plant_traits.csv` | rasgos de cada planta (`plant,field,value,source,note`) |
+| `relation_context.csv` | distancia y momento de las relaciones, por planta, por par o por motivo |
+| `rotation_rules.csv` | años entre cultivos de la misma familia, sucesiones desaconsejadas, secuencia por exigencia |
+| `design_sources.csv` | fuentes citadas |
+
+```bash
+python web/tools/export_design_data.py   # escribe web/data/design.js
+```
+
+Los rangos se escriben `a..b`; `a..` y `..b` son rangos abiertos. Las semanas son relativas a la helada (negativo = antes).
 
 El inventario de plagas se edita en `data/plagas.json` y se exporta con:
 

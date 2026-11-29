@@ -4,6 +4,7 @@ import sqlcplants
 import canvasutils
 
 data = []
+editing_id = None  # id del nodo que se está editando (None = planta nueva)
 
 def on_submit():
     nombre = nombre_entry.get()
@@ -14,7 +15,8 @@ def on_submit():
 
     data = [padre, tipo, nombre, nombre_latin, nombre_español]
     if all(data):
-        sqlcplants.savenode(data)
+        # Con el id, renombrar una planta la actualiza en vez de crear un duplicado
+        sqlcplants.savenode(data, editing_id)
         messagebox.showinfo(l.get("Data introduced"),
             f"{l.get('Name')}: {nombre}\n"
             f"{l.get('Latin name')}: {nombre_latin}\n"
@@ -47,21 +49,20 @@ def getPlantDataByName(name):
     return latin, esp, parent, type
 
 def open_edit_dialog(lang,name):
-    global l
+    global l, editing_id
     l = lang
-    if len(name)>0:
-        latin, esp, parent, type = getPlantDataByName(name)
-        data = nodeDialog(name, latin, esp, parent, type)
-    else:
-        data = open_dialog()
-    return data
+    nodeObject = sqlcplants.getNodeByName(name) if name else None
+    if nodeObject is None or not nodeObject.id:  # p. ej. "All": antes abría un diálogo roto
+        return open_dialog(lang)
+    editing_id = nodeObject.id
+    return nodeDialog(name, nodeObject.name_lat, nodeObject.name_es, nodeObject.parent, nodeObject.type)
 
 def open_dialog(lang):
-    global l
+    global l, editing_id
     l = lang
+    editing_id = None
     data = nodeDialog("","","","","")
     return data
-
 
 
 def nodeDialog(name, latin, esp, parent, type):
@@ -125,7 +126,7 @@ def nodeDialog(name, latin, esp, parent, type):
     padre_entry.grid(row=4, column=1, sticky="w")
 
     # -------------
-    tipo_label = Label(dialog, text="Type:")
+    tipo_label = Label(dialog, text=l.get("Type")+":")
     tipo_label.grid(row=5, column=0, sticky="w")
 
     global tipo_entry
