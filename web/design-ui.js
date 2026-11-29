@@ -75,10 +75,11 @@
       created: "creada", modified: "modificada", removed: "borrada",
       sourcesTitle: "Fuentes propias", srcKey: "Clave", srcTitle: "Título", srcUrl: "URL", addSource: "Añadir fuente",
       // calendario
-      calNeedSite: "Indica las fechas medias de helada en la pestaña Sitio para calcular el calendario.",
+      calNeedSite: "El calendario se calcula a partir de las fechas medias de helada de tu sitio. Indícalas arriba (o en la pestaña Sitio).",
+      calNeedOther: "Necesitan la otra fecha de helada",
       goSite: "Ir a Sitio", calEmpty: "Añade plantas al ecosistema para ver su calendario.",
       calKinds: { indoor: "semillero", out: "siembra/plantación", fall: "siembra de otoño", harvest: "primera cosecha" },
-      calOpen: "la fuente sólo da el inicio", calNoData: "Sin datos de calendario", today: "hoy",
+      calOpen: "la fuente sólo da el inicio", calNoData: "Sin datos de calendario en las fuentes", today: "hoy",
       calNote: "Las ventanas salen de las semanas respecto a la helada que da la fuente de cada planta. La primera cosecha suma los días a cosecha (desde el trasplante en las que van en plantón).",
       months: ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
       // plano
@@ -172,10 +173,11 @@
       cnt: { plants: "plants", links: "relations", types: "new reasons", traits: "growing data", context: "distances and timings" },
       created: "created", modified: "modified", removed: "deleted",
       sourcesTitle: "Your sources", srcKey: "Key", srcTitle: "Title", srcUrl: "URL", addSource: "Add source",
-      calNeedSite: "Enter the average frost dates in the Site tab to compute the calendar.",
+      calNeedSite: "The calendar is computed from your site's average frost dates. Enter them above (or in the Site tab).",
+      calNeedOther: "Need the other frost date",
       goSite: "Go to Site", calEmpty: "Add plants to the ecosystem to see their calendar.",
       calKinds: { indoor: "start indoors", out: "sow/plant out", fall: "fall sowing", harvest: "first harvest" },
-      calOpen: "the source only gives the start", calNoData: "No calendar data", today: "today",
+      calOpen: "the source only gives the start", calNoData: "No calendar data in the sources", today: "today",
       calNote: "Windows come from the weeks relative to frost given by each plant's source. First harvest adds days to harvest (from transplant for transplanted crops).",
       months: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
       season: "Season", addSeason: "+ Season", copyPrev: "Copy previous", delSeason: "Delete season",
@@ -611,14 +613,22 @@
       box.replaceChildren();
       if (!state.members.length) { box.append(el("p", { class: "muted pad" }, t("calEmpty"))); return; }
       const s = state.site;
-      if (!s.lastFrost && !s.firstFrost) {
-        box.append(el("p", { class: "muted pad" }, t("calNeedSite"), " ",
-          el("button", { type: "button", class: "btn ghost small", onclick: () => { state.tab = "site"; app.renderSide(); } }, t("goSite"))));
-      }
-      const rows = [], nodata = [];
+      // las fechas de helada del sitio, a mano: sin ellas no hay calendario
+      const updSite = (k, v) => {
+        if (v) state.site[k] = v; else delete state.site[k];
+        app.persist(); app.renderCatalog(); app.renderAll();
+      };
+      const dateIn = k => el("input", { class: "input small", type: "date", value: toDate(s[k]), onchange: ev => updSite(k, fromDate(ev.target.value)) });
+      box.append(el("div", { class: "plan-bar" },
+        el("label", {}, t("lastFrost"), dateIn("lastFrost")),
+        el("label", {}, t("firstFrost"), dateIn("firstFrost"))));
+      if (!s.lastFrost && !s.firstFrost) box.append(el("p", { class: "cal-need" }, t("calNeedSite")));
+      const rows = [], nodata = [], needSite = [];
       for (const id of [...state.members].sort(app.byName)) {
         const c = D.calendar(design().traits, id, s);
-        if (c.windows.length) rows.push([id, c.windows]); else nodata.push(id);
+        if (c.windows.length) rows.push([id, c.windows]);
+        else if (c.missing.includes("timing")) nodata.push(id);
+        else needSite.push(id);
       }
       const legend = el("div", { class: "cal-legend" }, ["indoor", "out", "fall", "harvest"].map(k =>
         el("span", {}, el("i", { class: `cal-sw ${k}` }), t("calKinds")[k])),
@@ -642,7 +652,8 @@
         table.append(el("div", { class: "cal-row" },
           el("button", { type: "button", class: "cal-name link-btn", onclick: () => app.select(id) }, pname(id)), bar));
       }
-      box.append(legend, table);
+      if (rows.length) box.append(legend, table);
+      if (needSite.length && (s.lastFrost || s.firstFrost)) box.append(el("p", { class: "muted small pad" }, `${t("calNeedOther")}: ${needSite.map(pname).join(", ")}`));
       if (nodata.length) box.append(el("p", { class: "muted small pad" }, `${t("calNoData")}: ${nodata.map(pname).join(", ")}`));
       box.append(el("p", { class: "muted small pad" }, t("calNote")));
     }
