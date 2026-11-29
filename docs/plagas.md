@@ -40,11 +40,12 @@ El exportador falla si:
 
 ## Qué hay
 
-43 fichas (31 plagas y 12 enfermedades) con 54 fuentes:
+47 fichas (32 plagas y 15 enfermedades) con 57 fuentes:
 
 - **RHS**: la base para las plagas y enfermedades que ya nombraban las relaciones del dataset, que es británico.
 - **Extensión universitaria de EE. UU.** (Minnesota, California UC IPM, Wisconsin, Maryland): añade los productos ecológicos y convencionales que la RHS no recoge, y las plagas norteamericanas que el dataset nombra (escarabajo japonés, barrenador y chinche de la calabaza, escarabajo mexicano de la judía, mosquito verde).
-- **Mediterráneo**: Guías de Gestión Integrada de Plagas del MAPA (cucurbitáceas y fresa), Junta de Andalucía (RAIF) y Generalitat Valenciana (tuta).
+- **Mediterráneo**: Guías de Gestión Integrada de Plagas del MAPA (cucurbitáceas: mildiu, oídio y mosca blanca; fresa), Junta de Andalucía (RAIF) y Generalitat Valenciana (tuta).
+- **Frutales** (carpocapsa, lepra del melocotonero, monilia): UC IPM, porque las guías del MAPA de frutales de pepita y hueso no se han podido descargar.
 
 ## Cómo se enlaza con las relaciones
 

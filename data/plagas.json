@@ -215,6 +215,18 @@
   "wisc-squash-bug": {
    "title": "University of Wisconsin-Madison Extension, Squash bug, Anasa tristis",
    "url": "https://hort.extension.wisc.edu/articles/squash-bug-anasa-tristis/"
+  },
+  "ucipm-codling-moth": {
+   "title": "UC IPM (University of California), Pest Notes: Codling moth",
+   "url": "https://ipm.ucanr.edu/PMG/PESTNOTES/pn7412.html"
+  },
+  "ucipm-leaf-curl": {
+   "title": "UC IPM (University of California), Lepra o abolladura del duraznero",
+   "url": "https://ipm.ucanr.edu/home-and-landscape/spanish/lepra-o-abolladura-del-duraznero/"
+  },
+  "ucipm-brown-rot": {
+   "title": "UC IPM (University of California), Brown rot blossom and twig blight",
+   "url": "https://ipm.ucanr.edu/PMG/GARDEN/FRUIT/DISEASE/brownrot.html"
   }
  },
  "pests": [
@@ -2633,11 +2645,14 @@
     "Kohlrabi",
     "Red cabbage",
     "Swede",
-    "Turnip"
+    "Turnip",
+    "Ridge cucumber",
+    "Watermelon"
    ],
    "hosts_src": [
     "rhs-powdery-mildews",
-    "ucipm-powdery-veg"
+    "ucipm-powdery-veg",
+    "mapa-gip-cucurbitaceas"
    ],
    "symptoms": {
     "es": "Capa blanca y polvorienta en hojas, tallos, flores y frutos.",
@@ -2683,6 +2698,15 @@
      "src": [
       "rhs-powdery-mildews"
      ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "En cucurbitáceas: hay muchas variedades resistentes de pepino, calabacín y melón, casi ninguna de sandía y calabaza. Retirar restos al final y hojas viejas con síntomas.",
+     "en": "In cucurbits: many resistant cucumber, courgette and melon cultivars, hardly any for watermelon and pumpkin. Remove residues at the end and old symptomatic leaves.",
+     "src": [
+      "mapa-gip-cucurbitaceas"
+     ]
     }
    ],
    "treatment": [
@@ -2721,14 +2745,24 @@
      "src": [
       "ucipm-powdery-veg"
      ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Preventivos a base de microorganismos autorizados; Ampelomyces quisqualis y Lecanicillium lecanii han dado resultados aceptables en ensayos.",
+     "en": "Preventive authorised microbial products; Ampelomyces quisqualis and Lecanicillium lecanii gave acceptable results in trials.",
+     "src": [
+      "mapa-gip-cucurbitaceas"
+     ]
     }
    ],
    "notes": {
-    "es": "La RHS desaconseja los fungicidas, también los ecológicos, por su efecto en la biodiversidad y el suelo. El cobre apenas sirve contra el oídio.",
-    "en": "The RHS advises against fungicides, organic ones included, for their effect on biodiversity and soil. Copper does little against powdery mildew.",
+    "es": "La RHS desaconseja los fungicidas, también los ecológicos, por su efecto en la biodiversidad y el suelo. El cobre apenas sirve contra el oídio. El hongo genera a menudo cepas resistentes: alternar modos de acción y tratar sólo cuando esté justificado (MAPA).",
+    "en": "The RHS advises against fungicides, organic ones included, for their effect on biodiversity and soil. Copper does little against powdery mildew. The fungus often develops resistant strains: rotate modes of action and spray only when justified (MAPA).",
     "src": [
      "rhs-powdery-mildews",
-     "ucipm-powdery-veg"
+     "ucipm-powdery-veg",
+     "mapa-gip-cucurbitaceas"
     ]
    },
    "links": []
@@ -3462,6 +3496,24 @@
      "src": [
       "ucipm-whiteflies"
      ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Lobularia maritima u otras plantas de floración abundante, incluso antes del trasplante, para los parasitoides Eretmocerus.",
+     "en": "Lobularia maritima or other profusely flowering plants, even before transplanting, for Eretmocerus parasitoids.",
+     "src": [
+      "mapa-gip-cucurbitaceas"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Malla de al menos 10×20 hilos/cm² en el invernadero y humedad por encima del 50 % con calor.",
+     "en": "Mesh of at least 10×20 threads/cm² on the greenhouse and humidity above 50% in hot weather.",
+     "src": [
+      "mapa-gip-cucurbitaceas"
+     ]
     }
    ],
    "treatment": [
@@ -3490,6 +3542,24 @@
      "en": "Soil imidacloprid only in special cases: it harms pollinators and natural enemies and can trigger spider mites.",
      "src": [
       "ucipm-whiteflies"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Depredadores (Amblyseius swirskii, Nesidiocoris tenuis, Macrolophus pygmaeus) y parasitoides (Eretmocerus mundus contra Bemisia, Encarsia formosa contra Trialeurodes), alimentando a los ácaros depredadores.",
+     "en": "Predators (Amblyseius swirskii, Nesidiocoris tenuis, Macrolophus pygmaeus) and parasitoids (Eretmocerus mundus for Bemisia, Encarsia formosa for Trialeurodes), feeding the predatory mites.",
+     "src": [
+      "mapa-gip-cucurbitaceas"
+     ]
+    },
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Fitosanitarios sólo si no hay fauna auxiliar instalada y hay daño, o localizados en las entradas si hay Bemisia y riesgo de virus.",
+     "en": "Chemicals only when no beneficials are established and there is damage, or spot sprays at entry points with Bemisia and virus risk.",
+     "src": [
+      "mapa-gip-cucurbitaceas"
      ]
     }
    ],
@@ -4526,6 +4596,308 @@
      "match": "squash bugs"
     }
    ]
+  },
+  {
+   "id": "codling-moth",
+   "kind": "pest",
+   "latin": "Cydia pomonella",
+   "name": {
+    "es": "Carpocapsa (gusano de la manzana)",
+    "en": "Codling moth"
+   },
+   "hosts": [
+    "Apple",
+    "Pear",
+    "Walnut"
+   ],
+   "hosts_src": [
+    "ucipm-codling-moth"
+   ],
+   "symptoms": {
+    "es": "La oruga entra en el fruto dejando un agujero con serrín rojizo y avanza hacia el corazón; sin control puede afectar al 20-90 % de la fruta.",
+    "en": "Caterpillars bore into fruit, leaving holes with reddish-brown frass, and tunnel to the core; uncontrolled, 20-90% of fruit can be hit.",
+    "src": [
+     "ucipm-codling-moth"
+    ]
+   },
+   "enemies": {
+    "es": "Arañas y carábidos comen algunas larvas, pero el control natural no basta. Trichogramma platneri sólo ha funcionado en plantaciones comerciales de nogal y peral.",
+    "en": "Spiders and ground beetles eat some larvae, but natural control is not enough. Trichogramma platneri has only worked in commercial walnut and pear orchards.",
+    "src": [
+     "ucipm-codling-moth"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Variedades menos sensibles: manzanas y peras tempranas, nogales de brotación tardía.",
+     "en": "Less susceptible varieties: early apples and pears, late-leafing walnuts.",
+     "src": [
+      "ucipm-codling-moth"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Revisar la fruta cada una o dos semanas desde 6-8 semanas tras la floración, quitar la agusanada y recoger la caída, sobre todo en mayo y junio.",
+     "en": "Check fruit every week or two from 6-8 weeks after bloom, remove wormy fruit and pick up drops, especially in May and June.",
+     "src": [
+      "ucipm-codling-moth"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Embolsar los frutos con bolsas de papel 4-6 semanas tras la floración, aclarando a uno por ramillete.",
+     "en": "Bag fruit in paper bags 4-6 weeks after bloom, thinned to one per cluster.",
+     "src": [
+      "ucipm-codling-moth"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Virus de la granulosis de Cydia, cada semana durante la eclosión: no daña a la fauna útil ni a las abejas.",
+     "en": "Codling moth granulosis virus, weekly during egg hatch: harmless to beneficials and bees.",
+     "src": [
+      "ucipm-codling-moth"
+     ]
+    },
+    {
+     "method": "chemical",
+     "eco": true,
+     "es": "Spinosad (más tóxico para la fauna útil que el virus), con aceite al 1 % para mejorar la eficacia.",
+     "en": "Spinosad (more toxic to beneficials than the virus), with 1% oil to improve efficacy.",
+     "src": [
+      "ucipm-codling-moth"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Confusión sexual con feromona: eficaz en plantaciones grandes, no en menos de 2 hectáreas, donde puede aumentar el daño.",
+     "en": "Pheromone mating disruption: effective in large plantings, not under 2 hectares, where it can increase damage.",
+     "src": [
+      "ucipm-codling-moth"
+     ]
+    },
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Carbaril en la eclosión: muy perjudicial para enemigos naturales y abejas, y puede desatar ácaros.",
+     "en": "Carbaryl at egg hatch: very disruptive to natural enemies and bees, and can trigger mite outbreaks.",
+     "src": [
+      "ucipm-codling-moth"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Los tratamientos sólo sirven en la eclosión o antes: dentro del fruto la larva está protegida. El Bt y las piretrinas no han resultado eficaces, y las bandas de cartón en el tronco ya no se recomiendan.",
+    "en": "Sprays only work at or before egg hatch: inside the fruit the larva is protected. Bt and pyrethrins were not effective, and cardboard trunk bands are no longer recommended.",
+    "src": [
+     "ucipm-codling-moth"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "peach-leaf-curl",
+   "kind": "disease",
+   "latin": "Taphrina deformans",
+   "name": {
+    "es": "Lepra o abolladura del melocotonero",
+    "en": "Peach leaf curl"
+   },
+   "hosts": [
+    "Peach",
+    "Nectarine"
+   ],
+   "hosts_src": [
+    "ucipm-leaf-curl"
+   ],
+   "symptoms": {
+    "es": "Hojas y brotes de primavera enrojecidos, engrosados y abollados, que amarillean y caen; luego brota una segunda tanda de hojas.",
+    "en": "Spring leaves and shoots turn red, thick and puckered, then yellow and drop; a second flush of leaves follows.",
+    "src": [
+     "ucipm-leaf-curl"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Variedades resistentes donde las haya.",
+     "en": "Resistant varieties where available.",
+     "src": [
+      "ucipm-leaf-curl"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "chemical",
+     "eco": true,
+     "es": "Cobre (jabón de cobre u otros cúpricos) con aceite al 1 % tras la caída de la hoja, y otra vez a final de invierno si llueve mucho. Ojo: el cobre se acumula en el suelo y daña a sus organismos y a la vida acuática.",
+     "en": "Copper (copper soap or fixed copper) with 1% oil at leaf fall, again in late winter if rainy. Caution: copper builds up in soil and harms soil and aquatic life.",
+     "src": [
+      "ucipm-leaf-curl"
+     ]
+    },
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Clorotalonil, alternado con el cobre.",
+     "en": "Chlorothalonil, alternated with copper.",
+     "src": [
+      "ucipm-leaf-curl"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Sólo funciona el tratamiento preventivo en reposo; una vez visibles los síntomas en primavera ya no sirve.",
+    "en": "Only dormant-season prevention works; once spring symptoms show it is too late.",
+    "src": [
+     "ucipm-leaf-curl"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "brown-rot",
+   "kind": "disease",
+   "latin": "Monilinia spp.",
+   "name": {
+    "es": "Monilia (podredumbre parda)",
+    "en": "Brown rot"
+   },
+   "hosts": [
+    "Apricot",
+    "Nectarine",
+    "Peach"
+   ],
+   "hosts_src": [
+    "ucipm-brown-rot"
+   ],
+   "symptoms": {
+    "es": "Flores que se secan, ramillas con chancros que gotean goma y frutos con manchas pardas que se cubren de esporas grises.",
+    "en": "Blossoms wither, twigs die back from gummy cankers, and fruit gets spreading brown spots with grey spore masses.",
+    "src": [
+     "ucipm-brown-rot"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Podar y quitar en tiempo seco las ramillas enfermas, desinfectando las herramientas; poda abierta para que corra el aire.",
+     "en": "Prune out diseased shoots in dry weather, disinfecting tools; open pruning for airflow.",
+     "src": [
+      "ucipm-brown-rot"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Riego que no moje flores, hojas ni frutos, y sin exceso de nitrógeno.",
+     "en": "Irrigation that keeps blossoms, leaves and fruit dry, and no excess nitrogen.",
+     "src": [
+      "ucipm-brown-rot"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Revisar los frutos verdes cada semana, retirar los afectados y los caídos, y controlar otras plagas que los hieren.",
+     "en": "Check green fruit weekly, remove affected and fallen fruit, and control other pests that wound it.",
+     "src": [
+      "ucipm-brown-rot"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Miclobutanil o tiofanato-metil en floración (20-40 %, y 80-100 % si llueve) donde hubo monilia otros años.",
+     "en": "Myclobutanil or thiophanate-methyl at bloom (20-40%, and 80-100% if wet) where brown rot occurred before.",
+     "src": [
+      "ucipm-brown-rot"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "cucurbit-downy-mildew",
+   "kind": "disease",
+   "latin": "Pseudoperonospora cubensis",
+   "name": {
+    "es": "Mildiu de las cucurbitáceas",
+    "en": "Cucurbit downy mildew"
+   },
+   "hosts": [
+    "Cucumber",
+    "Ridge cucumber",
+    "Marrow, courgette",
+    "Melon",
+    "Pumpkin",
+    "Squash",
+    "Watermelon"
+   ],
+   "hosts_src": [
+    "mapa-gip-cucurbitaceas"
+   ],
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Ventilar y regar de forma que baje la humedad, sin aspersión y sin agua libre sobre el cultivo.",
+     "en": "Ventilate and irrigate to lower humidity, no overhead watering and no free water on the crop.",
+     "src": [
+      "mapa-gip-cucurbitaceas"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Marco de plantación amplio y abonado sin exceso de nitrógeno.",
+     "en": "Wide spacing and no excess nitrogen.",
+     "src": [
+      "mapa-gip-cucurbitaceas"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "No abandonar el cultivo al final y destruir los restos.",
+     "en": "Do not abandon the crop at the end and destroy residues.",
+     "src": [
+      "mapa-gip-cucurbitaceas"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Tratamientos preventivos cuando el tiempo favorezca la infección y sistémicos si ya hay síntomas, con productos del Registro.",
+     "en": "Preventive sprays when weather favours infection and systemic products once symptoms appear, from the authorised register.",
+     "src": [
+      "mapa-gip-cucurbitaceas"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "La guía del MAPA no propone medios biológicos para esta enfermedad.",
+    "en": "The MAPA guide gives no biological options for this disease.",
+    "src": [
+     "mapa-gip-cucurbitaceas"
+    ]
+   },
+   "links": []
   }
  ]
 }
