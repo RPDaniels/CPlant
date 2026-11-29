@@ -1,4 +1,32 @@
 {
+ "https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/": {
+  "url": "https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/",
+  "title": "Abelmoschus esculentus (Common Ivy, Gobbo, Gumbo, Ivy Gum Plant, Ladies' Fingers, Ochro, Okra, Okro)",
+  "Family": [
+   "Malvaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/achillea-millefolium/": {
   "url": "https://plants.ces.ncsu.edu/plants/achillea-millefolium/",
   "title": "Achillea millefolium (Common Yarrow, Devil's Nettle, Dog Daisy, Milfoil, Soldier's Woundwort, Thousandleaf, Westen Yarrow, Yarrow)",
@@ -290,6 +318,69 @@
    "12 inches-3 feet"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/apium-graveolens/": {
+  "url": "https://plants.ces.ncsu.edu/plants/apium-graveolens/",
+  "title": "Apium graveolens (Celery, Smallage, Wild Celery)",
+  "Family": [
+   "Apiaceae"
+  ],
+  "Life Cycle": [
+   "Annual",
+   "Biennial",
+   "Perennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/arachis-hypogaea/": {
+  "url": "https://plants.ces.ncsu.edu/plants/arachis-hypogaea/",
+  "title": "Arachis hypogaea (Earthnut, Goober, Goober Peas, Groundnut, Monkey Nut, Peanut, Peanuts, Pindar, Pygmy Nut, Virginia Peanut)",
+  "Family": [
+   "Fabaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/armoracia-rusticana/": {
   "url": "https://plants.ces.ncsu.edu/plants/armoracia-rusticana/",
   "title": "Armoracia rusticana (Horseradish, Red Cole)",
@@ -420,6 +511,33 @@
    "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/asparagus-officinalis/": {
+  "url": "https://plants.ces.ncsu.edu/plants/asparagus-officinalis/",
+  "title": "Asparagus officinalis (Asparagus, Garden Asparagus)",
+  "Family": [
+   "Asparagaceae"
+  ],
+  "Life Cycle": [
+   "Perennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/avena-sativa/": {
   "url": "https://plants.ces.ncsu.edu/plants/avena-sativa/",
   "title": "Avena sativa (Oats)",
@@ -448,6 +566,37 @@
   ],
   "Available Space To Plant": [
    "Less than 12 inches"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/beta-vulgaris-leaf-beet-group/": {
+  "url": "https://plants.ces.ncsu.edu/plants/beta-vulgaris-leaf-beet-group/",
+  "title": "Beta vulgaris Leaf Beet Group (Beet Root, Beets, Beet Spinach, Beet Spinaches, Chard, Leaf Beet, Perpetual Spinach, Red Beet, Roman Kale, Silver Beet, Silver Beets, Swiss Chard)",
+  "Family": [
+   "Amaranthaceae"
+  ],
+  "Life Cycle": [
+   "Annual",
+   "Biennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/borago-officinalis/": {
@@ -510,6 +659,38 @@
   ],
   "Available Space To Plant": [
    "Less than 12 inches"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/brassica-nigra/": {
+  "url": "https://plants.ces.ncsu.edu/plants/brassica-nigra/",
+  "title": "Brassica nigra (Black Mustard, Brown Mustard, Mostaza, Red Mustard, True Mustard)",
+  "Family": [
+   "Brassicaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Dappled Sunlight (Shade through upper canopy all day)",
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/brassica-oleracea-brussels-sprouts-group/": {
@@ -662,6 +843,74 @@
    "Less than 12 inches"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/capsicum-annuum/": {
+  "url": "https://plants.ces.ncsu.edu/plants/capsicum-annuum/",
+  "title": "Capsicum annuum (Cayenne Pepper, Cayenne Peppers, Chili Pepper, Chili Peppers, Christmas Pepper, Christmas Peppers, Ornamental Pepper, Ornamental Peppers, Red Pepper, Red Peppers, Sweet Pepper, Sweet Peppers)",
+  "Family": [
+   "Solanaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Alkaline (>8.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/capsicum-frutescens/": {
+  "url": "https://plants.ces.ncsu.edu/plants/capsicum-frutescens/",
+  "title": "Capsicum frutescens (Bird Pepper, Capsicum, Hot Pepper, Tabasco Pepper)",
+  "Family": [
+   "Solanaceae"
+  ],
+  "Life Cycle": [
+   "Annual",
+   "Perennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Alkaline (>8.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage"
+  ],
+  "Available Space To Plant": [
+   "3 feet-6 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/carum-carvi/": {
   "url": "https://plants.ces.ncsu.edu/plants/carum-carvi/",
   "title": "Carum carvi (Caraway, Meridian Fennel, Persian Cumin)",
@@ -727,6 +976,29 @@
    "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/": {
+  "url": "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/",
+  "title": "Citrullus lanatus (Watermelon, Watermelons)",
+  "Family": [
+   "Cucurbitaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Loam (Silt)"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/citrus/": {
   "url": "https://plants.ces.ncsu.edu/plants/citrus/",
   "title": "Citrus (Citrus, Grapefruit, lemon, lime, orange)",
@@ -737,6 +1009,33 @@
   "Soil pH": [],
   "Soil Drainage": [],
   "USDA Plant Hardiness Zone": []
+ },
+ "https://plants.ces.ncsu.edu/plants/colocasia-esculenta/": {
+  "url": "https://plants.ces.ncsu.edu/plants/colocasia-esculenta/",
+  "title": "Colocasia esculenta (Caladium, Dasheen, Elephant Ears, Green Taro, Malanga, Taro)",
+  "Family": [
+   "Araceae"
+  ],
+  "Life Cycle": [
+   "Bulb",
+   "Perennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "Loam (Silt)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist",
+   "Occasionally Wet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
  },
  "https://plants.ces.ncsu.edu/plants/coriandrum-sativum/": {
   "url": "https://plants.ces.ncsu.edu/plants/coriandrum-sativum/",
@@ -760,6 +1059,77 @@
   ],
   "Available Space To Plant": [
    "12 inches-3 feet"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/cucumis-melo/": {
+  "url": "https://plants.ces.ncsu.edu/plants/cucumis-melo/",
+  "title": "Cucumis melo (Armenian Cucumber, Cantaloupe, Casaba Melon, Honeydew, Honeydew Melon, Melon, Muskmelon, Musk Melon, Rockmelon, Spanspek, Sweet Melon)",
+  "Family": [],
+  "Life Cycle": [],
+  "Light": [],
+  "Soil Texture": [],
+  "Soil pH": [],
+  "Soil Drainage": [],
+  "Available Space To Plant": [],
+  "USDA Plant Hardiness Zone": []
+ },
+ "https://plants.ces.ncsu.edu/plants/cucumis-sativus/": {
+  "url": "https://plants.ces.ncsu.edu/plants/cucumis-sativus/",
+  "title": "Cucumis sativus (Cucumber, Cucumbers, Garden Cucumber, Garden Cucumbers, Gherkin, Gherkins, Immature Cucumbers)",
+  "Family": [
+   "Cucurbitaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/cucurbita-maxima/": {
+  "url": "https://plants.ces.ncsu.edu/plants/cucurbita-maxima/",
+  "title": "Cucurbita maxima (Autumn Squash, Buttercup Squash, Hubbard Squash, Marrow, Pumpkin, Squash, Turban Gourd, Winter Squash)",
+  "Family": [
+   "Cucurbitaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter",
+   "Loam (Silt)"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/cucurbita-pepo/": {
@@ -790,6 +1160,38 @@
   ],
   "USDA Plant Hardiness Zone": [
    "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/": {
+  "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+  "title": "Daucus carota subsp. sativus (Carrot, Carrot Flower, Carrots, Garden Carrot)",
+  "Family": [
+   "Apiaceae"
+  ],
+  "Life Cycle": [
+   "Annual",
+   "Biennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/daucus-carota/": {
@@ -825,6 +1227,36 @@
   ],
   "USDA Plant Hardiness Zone": [
    "4a, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/": {
+  "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+  "title": "Digitalis purpurea (Common Foxglove, Foxglove)",
+  "Family": [
+   "Plantaginaceae"
+  ],
+  "Life Cycle": [
+   "Biennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/ficus-carica/": {
@@ -920,6 +1352,72 @@
    "5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/glycine-max/": {
+  "url": "https://plants.ces.ncsu.edu/plants/glycine-max/",
+  "title": "Glycine max (Edamame, Soy, Soybean, Soy Bean)",
+  "Family": [
+   "Fabaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Occasionally Dry"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/helianthus-annuus/": {
+  "url": "https://plants.ces.ncsu.edu/plants/helianthus-annuus/",
+  "title": "Helianthus annuus (Comb Flower, Common Sunflower, Golden Flower of Peru, Kansas Sunflower, Sunflower, Wild Sunflower)"
+ },
+ "https://plants.ces.ncsu.edu/plants/helianthus-tuberosus/": {
+  "url": "https://plants.ces.ncsu.edu/plants/helianthus-tuberosus/",
+  "title": "Helianthus tuberosus (Earth Apple, Jerusalem Artichoke, Sunchoke, Sunroot)",
+  "Family": [
+   "Asteraceae"
+  ],
+  "Life Cycle": [
+   "Perennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Alkaline (>8.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Occasionally Dry"
+  ],
+  "Available Space To Plant": [
+   "3 feet-6 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/hordeum-vulgare/": {
   "url": "https://plants.ces.ncsu.edu/plants/hordeum-vulgare/",
   "title": "Hordeum vulgare (Barley)",
@@ -983,6 +1481,126 @@
   ],
   "USDA Plant Hardiness Zone": [
    "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/juglans-regia/": {
+  "url": "https://plants.ces.ncsu.edu/plants/juglans-regia/",
+  "title": "Juglans regia (Black Sea Walnut, Common Walnut, English Walnut, Persian Walnut)",
+  "Family": [
+   "Juglandaceae"
+  ],
+  "Life Cycle": [
+   "Woody"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "more than 60 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/lactuca-sativa/": {
+  "url": "https://plants.ces.ncsu.edu/plants/lactuca-sativa/",
+  "title": "Lactuca sativa (Butterhead, Butterheads, Cos, Head Lettuce, Lactuca, Leaf Lettuce, Lettuce, Lettuces, Romaine, Romaines)",
+  "Family": [
+   "Asteraceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/": {
+  "url": "https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/",
+  "title": "Lathyrus odoratus (Annual Sweet Pea, Sweet Pea)",
+  "Family": [
+   "Fabacaeae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "3 feet-6 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/": {
+  "url": "https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/",
+  "title": "Lathyrus oleraceus (Austrian Winter Pea, Austrian Winter Peas, English Pea, English Peas, Field Pea, Field Peas, Green Pea, Green Peas, Pea, Peas)",
+  "Family": [
+   "Fabaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/laurus-nobilis/": {
@@ -1083,6 +1701,41 @@
    "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/linum-usitatissimum/": {
+  "url": "https://plants.ces.ncsu.edu/plants/linum-usitatissimum/",
+  "title": "Linum usitatissimum (Common Flax, Flax, Linseed)",
+  "Family": [
+   "Linaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter",
+   "Loam (Silt)",
+   "Shallow Rocky"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Alkaline (>8.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist",
+   "Occasionally Dry"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/malus-domestica/": {
   "url": "https://plants.ces.ncsu.edu/plants/malus-domestica/",
   "title": "Malus domestica (Apple, Apples)",
@@ -1148,6 +1801,36 @@
   ],
   "USDA Plant Hardiness Zone": [
    "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/": {
+  "url": "https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/",
+  "title": "Matricaria chamomilla (Annual Chamomile, Chamomile, German Chamomile, Scented Mayweed, Sweet False Chamomile, Wild Chamomile)",
+  "Family": [
+   "Asteraceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Alkaline (>8.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist",
+   "Occasionally Dry"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/melissa-officinalis/": {
@@ -1338,6 +2021,30 @@
    "9a, 9b, 10a, 10b"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/pastinaca-sativa/": {
+  "url": "https://plants.ces.ncsu.edu/plants/pastinaca-sativa/",
+  "title": "Pastinaca sativa (Parsnip, Parsnips, Wild Parsnip, Wild Parsnips)",
+  "Family": [
+   "Apiaceae"
+  ],
+  "Life Cycle": [
+   "Biennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist",
+   "Occasionally Dry",
+   "Occasionally Wet"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/petroselinum-crispum/": {
   "url": "https://plants.ces.ncsu.edu/plants/petroselinum-crispum/",
   "title": "Petroselinum crispum (Curly-leaved Parsley, Italian Parsley, Parsley)",
@@ -1365,6 +2072,60 @@
   ],
   "Available Space To Plant": [
    "12 inches-3 feet"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/": {
+  "url": "https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/",
+  "title": "Phaseolus coccineus (Aztec Bean, Butterfly Runner, Fire Bean, Multiflora Bean, Runner Bean, Scarlet Runner Bean, Snap Bean)",
+  "Family": [
+   "Fabaceae"
+  ],
+  "Life Cycle": [
+   "Annual",
+   "Perennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/": {
+  "url": "https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/",
+  "title": "Phaseolus vulgaris (Bean, Beans, Bush Bean, Green Bean, Green Beans, Pole Bean, Snap Bean, String Bean)",
+  "Family": [
+   "Fabaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter"
+  ],
+  "Soil Drainage": [
+   "Good Drainage"
+  ],
+  "Available Space To Plant": [
+   "6-feet-12 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/pimpinella-anisum/": {
@@ -1462,6 +2223,10 @@
    "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/prunus-persica/": {
+  "url": "https://plants.ces.ncsu.edu/plants/prunus-persica/",
+  "title": "Prunus persica (Clingstone peach, Common Peach, Freestone peach, Nectarine, Peach, White peach)"
+ },
  "https://plants.ces.ncsu.edu/plants/pyrus-communis/": {
   "url": "https://plants.ces.ncsu.edu/plants/pyrus-communis/",
   "title": "Pyrus communis (Common Pear, European Pear, Pear)",
@@ -1491,6 +2256,67 @@
   ],
   "USDA Plant Hardiness Zone": [
    "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/": {
+  "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+  "title": "Raphanus raphanistrum subsp. sativus (Daikon, Daikons, Forage Radish, Mooli, Moolis, Radish, Radishes, Rat's Tail, Tillage Radish)",
+  "Family": [
+   "Brassicaceae"
+  ],
+  "Life Cycle": [
+   "Annual",
+   "Biennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/rosa-rugosa/": {
+  "url": "https://plants.ces.ncsu.edu/plants/rosa-rugosa/",
+  "title": "Rosa rugosa (Beach Tomato, Japanese Rose, Rugosa Rose, Seaside Rose, Sea Tomato, Shrub Rose, Wild Rose)",
+  "Family": [
+   "Rosaceae"
+  ],
+  "Life Cycle": [
+   "Woody"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "6-feet-12 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/rubus-idaeus/": {
@@ -1719,6 +2545,41 @@
    "5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/solanum-dulcamara/": {
+  "url": "https://plants.ces.ncsu.edu/plants/solanum-dulcamara/",
+  "title": "Solanum dulcamara (Bitter Nightshade, Bittersweet, Bittersweet Nightshade, Blue Blindweed, Blue Nightshade, Climbing Nightshade, Devil's Apple, European Bittersweet, Fellonwort, Felonwood, Poisonous Nightshade, Scarlet Berry, Snakeberry, Soda Apple, Violet Bloom, Wolfgrape, Woody Nightshade)",
+  "Family": [
+   "Solanaceae"
+  ],
+  "Life Cycle": [
+   "Perennial",
+   "Woody"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Alkaline (>8.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "12-24 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/": {
   "url": "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/",
   "title": "Tomato - Solanum lycopersicum",
@@ -1748,6 +2609,37 @@
   ],
   "Available Space To Plant": [
    "3 feet-6 feet"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/solanum-melongena/": {
+  "url": "https://plants.ces.ncsu.edu/plants/solanum-melongena/",
+  "title": "Solanum melongena (Aubergine, Brinjal, Eggplant, Mad Apple, Raging Apple)",
+  "Family": [
+   "Solanaceae"
+  ],
+  "Life Cycle": [
+   "Annual",
+   "Perennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "3 feet-6 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "9a, 9b, 10a, 10b, 11a, 11b, 12a, 12b"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/solanum-nigrum/": {
@@ -1783,6 +2675,49 @@
    "10a, 10b, 11a, 11b"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/solanum-tuberosum/": {
+  "url": "https://plants.ces.ncsu.edu/plants/solanum-tuberosum/",
+  "title": "Solanum tuberosum (Irish Potato, Irish Potatoes, Pomme de Terre, Potato, Potatoes, White Potato, White Potatoes)",
+  "Family": [
+   "Solanaceae"
+  ],
+  "Life Cycle": [
+   "Annual",
+   "Perennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "High Organic Matter",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/spinacia-oleracea/": {
+  "url": "https://plants.ces.ncsu.edu/plants/spinacia-oleracea/",
+  "title": "Spinacia oleracea (Spinach, Spinaches)",
+  "Family": [],
+  "Life Cycle": [],
+  "Light": [],
+  "Soil Texture": [],
+  "Soil pH": [],
+  "Soil Drainage": [],
+  "Available Space To Plant": [],
+  "USDA Plant Hardiness Zone": []
+ },
  "https://plants.ces.ncsu.edu/plants/symphytum-officinale/": {
   "url": "https://plants.ces.ncsu.edu/plants/symphytum-officinale/",
   "title": "Symphytum officinale (Black wort, Boneset, Bruise wort, Comfrey, Common Comfrey, Consound, Cultivated Comfrey, Knitbone, Quaker Comfrey, Slippery-Root, True Comfrey)",
@@ -1816,6 +2751,43 @@
   ],
   "USDA Plant Hardiness Zone": [
    "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/tagetes-erecta/": {
+  "url": "https://plants.ces.ncsu.edu/plants/tagetes-erecta/",
+  "title": "Tagetes erecta (African Marigold, American Marigold, Aztec Marigold, Big Marigold, Mexican Marigold)",
+  "Family": [
+   "Asteraceae"
+  ],
+  "Life Cycle": [
+   "Annual",
+   "Perennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Alkaline (>8.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Occasionally Dry"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches",
+   "12 inches-3 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/tanacetum-vulgare/": {
@@ -1900,6 +2872,68 @@
    "5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/tragopogon-porrifolius/": {
+  "url": "https://plants.ces.ncsu.edu/plants/tragopogon-porrifolius/",
+  "title": "Tragopogon porrifolius (Common Salsify, Jack Go To Bed, Jerusalem Star, Oyster Plant, Purple Goat's Beard, Purple Salsify, Vegetable Oyster Plant)",
+  "Family": [
+   "Asteraceae"
+  ],
+  "Life Cycle": [
+   "Biennial"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Alkaline (>8.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/triticum-aestivum/": {
+  "url": "https://plants.ces.ncsu.edu/plants/triticum-aestivum/",
+  "title": "Triticum aestivum (Wheat, Winter Wheat)",
+  "Family": [
+   "Poaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist",
+   "Occasionally Dry"
+  ],
+  "Available Space To Plant": [
+   "Less than 12 inches"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/tropaeolum-majus/": {
   "url": "https://plants.ces.ncsu.edu/plants/tropaeolum-majus/",
   "title": "Tropaeolum majus (Brunnenkress, Common Nasturtium, Garden Nasturtium, Indian Cress, Mexican Cress, Nasturtium, Nose-Tweaker, Nose-Twister, Peruvian Cress, Watercress)",
@@ -1931,6 +2965,40 @@
   ],
   "USDA Plant Hardiness Zone": [
    "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/urtica-dioica/": {
+  "url": "https://plants.ces.ncsu.edu/plants/urtica-dioica/",
+  "title": "Urtica dioica (Common Nettle, Stinging Nettle)",
+  "Family": [
+   "Urticaceae"
+  ],
+  "Life Cycle": [
+   "Perennial"
+  ],
+  "Light": [
+   "Dappled Sunlight (Shade through upper canopy all day)",
+   "Full sun (6 or more hours of direct sunlight a day)",
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Moist",
+   "Occasionally Wet"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet",
+   "3 feet-6 feet",
+   "6-feet-12 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "4a, 4b, 5a, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b"
   ]
  },
  "https://plants.ces.ncsu.edu/plants/vaccinium-corymbosum/": {
@@ -2037,6 +3105,36 @@
    "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b"
   ]
  },
+ "https://plants.ces.ncsu.edu/plants/vicia-faba/": {
+  "url": "https://plants.ces.ncsu.edu/plants/vicia-faba/",
+  "title": "Vicia faba (Bell Bean, Broad Bean, English Bean, Faba Bean, Fava Bean, Field Bean, Horse Bean, Pidgeon Bean, Tick Bean, Windsor Bean)",
+  "Family": [
+   "Fabaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Alkaline (>8.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage",
+   "Occasionally Dry"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ]
+ },
  "https://plants.ces.ncsu.edu/plants/vitis-vinifera/": {
   "url": "https://plants.ces.ncsu.edu/plants/vitis-vinifera/",
   "title": "Vitis vinifera (Common Grape, Common Grape Vine, European Wine Grape, Grape, Purpleleaf Grape, Vine, Wine Grape)",
@@ -2072,6 +3170,71 @@
   ],
   "USDA Plant Hardiness Zone": [
    "6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/zea-mays/": {
+  "url": "https://plants.ces.ncsu.edu/plants/zea-mays/",
+  "title": "Zea mays (Corn, Indian corn, Maize)",
+  "Family": [
+   "Poaceae"
+  ],
+  "Life Cycle": [
+   "Annual"
+  ],
+  "Light": [
+   "Full sun (6 or more hours of direct sunlight a day)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Good Drainage"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b"
+  ]
+ },
+ "https://plants.ces.ncsu.edu/plants/zingiber-officinale/": {
+  "url": "https://plants.ces.ncsu.edu/plants/zingiber-officinale/",
+  "title": "Zingiber officinale (Canton Ginger, Common Ginger, Cooking Ginger, Ginger, Stem Ginger, True Ginger)",
+  "Family": [
+   "Zingiberaceae"
+  ],
+  "Life Cycle": [
+   "Perennial"
+  ],
+  "Light": [
+   "Partial Shade (Direct sunlight only part of the day, 2-6 hours)"
+  ],
+  "Soil Texture": [
+   "Clay",
+   "High Organic Matter",
+   "Loam (Silt)",
+   "Sand"
+  ],
+  "Soil pH": [
+   "Acid (<6.0)",
+   "Alkaline (>8.0)",
+   "Neutral (6.0-8.0)"
+  ],
+  "Soil Drainage": [
+   "Moist",
+   "Occasionally Wet"
+  ],
+  "Available Space To Plant": [
+   "12 inches-3 feet"
+  ],
+  "USDA Plant Hardiness Zone": [
+   "9a, 9b, 10a, 10b, 11a, 11b, 12a, 12b"
   ]
  }
 }

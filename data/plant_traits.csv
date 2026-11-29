@@ -365,6 +365,13 @@ Foxglove,ph,6.0..7.5,uconn-ph,
 Gladiolus,ph,6.0..7.0,uconn-ph,
 Morning glory,ph,6.0..7.5,uconn-ph,
 Sweet pea,ph,6.0..7.5,uconn-ph,
+Okra,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/
+Okra,soil,clay;organic;loam,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt)»; https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/
+Okra,ph,6..8,ncsu-toolbox,«Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/
+Okra,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/
+Okra,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/
+Okra,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/
+Okra,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/
 Yarrow,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; el catálogo dice sólo Achillea; https://plants.ces.ncsu.edu/plants/achillea-millefolium/
 Yarrow,soil,organic;loam;sand,ncsu-toolbox,«High Organic Matter; Loam (Silt); Sand»; el catálogo dice sólo Achillea; https://plants.ces.ncsu.edu/plants/achillea-millefolium/
 Yarrow,ph,6..8,ncsu-toolbox,«Neutral (6.0-8.0)»; el catálogo dice sólo Achillea; https://plants.ces.ncsu.edu/plants/achillea-millefolium/
@@ -440,6 +447,29 @@ Chervil,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.ed
 Chervil,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/anthriscus-cerefolium/
 Chervil,life_cycle,annual;biennial,ncsu-toolbox,«Annual; Biennial»; https://plants.ces.ncsu.edu/plants/anthriscus-cerefolium/
 Chervil,family,Apiaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/anthriscus-cerefolium/
+Celery,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celeriac,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; ficha de la especie; el apionabo es la var. rapaceum; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celery,soil,organic,ncsu-toolbox,«High Organic Matter»; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celeriac,soil,organic,ncsu-toolbox,«High Organic Matter»; ficha de la especie; el apionabo es la var. rapaceum; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celeriac,ph,6..8,ncsu-toolbox,«Neutral (6.0-8.0)»; ficha de la especie; el apionabo es la var. rapaceum; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celery,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celeriac,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; ficha de la especie; el apionabo es la var. rapaceum; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celery,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celeriac,drainage,good,ncsu-toolbox,«Good Drainage»; ficha de la especie; el apionabo es la var. rapaceum; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celery,zone,3..6.5,ncsu-toolbox,"«3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b»; https://plants.ces.ncsu.edu/plants/apium-graveolens/"
+Celeriac,zone,3..6.5,ncsu-toolbox,"«3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b»; ficha de la especie; el apionabo es la var. rapaceum; https://plants.ces.ncsu.edu/plants/apium-graveolens/"
+Celery,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celeriac,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; ficha de la especie; el apionabo es la var. rapaceum; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celery,life_cycle,annual;biennial;perennial,ncsu-toolbox,«Annual; Biennial; Perennial»; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Celeriac,life_cycle,annual;biennial;perennial,ncsu-toolbox,«Annual; Biennial; Perennial»; ficha de la especie; el apionabo es la var. rapaceum; https://plants.ces.ncsu.edu/plants/apium-graveolens/
+Peanut,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/arachis-hypogaea/
+Peanut,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/arachis-hypogaea/
+Peanut,ph,..8,ncsu-toolbox,«Acid (<6.0); Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/arachis-hypogaea/
+Peanut,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/arachis-hypogaea/
+Peanut,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/arachis-hypogaea/
+Peanut,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/arachis-hypogaea/"
+Peanut,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/arachis-hypogaea/
+Peanut,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/arachis-hypogaea/
 Horseradish,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/armoracia-rusticana/"
 Horseradish,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/armoracia-rusticana/
 Horseradish,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/armoracia-rusticana/
@@ -482,6 +512,12 @@ Tarragon,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncs
 French tarragon,life_cycle,perennial,ncsu-toolbox,"«Perennial»; ficha de la especie, no de la variedad sativa; https://plants.ces.ncsu.edu/plants/artemisia-dracunculus/"
 Tarragon,family,Asteraceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/artemisia-dracunculus/
 French tarragon,family,Asteraceae,ncsu-toolbox,"ficha de la especie, no de la variedad sativa; https://plants.ces.ncsu.edu/plants/artemisia-dracunculus/"
+Asparagus,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/asparagus-officinalis/
+Asparagus,soil,organic;sand,ncsu-toolbox,«High Organic Matter; Sand»; https://plants.ces.ncsu.edu/plants/asparagus-officinalis/
+Asparagus,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/asparagus-officinalis/
+Asparagus,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/asparagus-officinalis/
+Asparagus,zone,2..9.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b»; https://plants.ces.ncsu.edu/plants/asparagus-officinalis/"
+Asparagus,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/asparagus-officinalis/
 Oats,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/avena-sativa/
 Oats,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/avena-sativa/
 Oats,ph,6..8,ncsu-toolbox,«Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/avena-sativa/
@@ -489,6 +525,14 @@ Oats,moisture,moist;wet,ncsu-toolbox,«Good Drainage; Moist; Occasionally Wet»;
 Oats,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/avena-sativa/
 Oats,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/avena-sativa/
 Oats,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/avena-sativa/
+Swiss chard,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/beta-vulgaris-leaf-beet-group/"
+Swiss chard,soil,organic,ncsu-toolbox,«High Organic Matter»; https://plants.ces.ncsu.edu/plants/beta-vulgaris-leaf-beet-group/
+Swiss chard,ph,6..8,ncsu-toolbox,«Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/beta-vulgaris-leaf-beet-group/
+Swiss chard,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/beta-vulgaris-leaf-beet-group/
+Swiss chard,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/beta-vulgaris-leaf-beet-group/
+Swiss chard,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/beta-vulgaris-leaf-beet-group/"
+Swiss chard,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/beta-vulgaris-leaf-beet-group/
+Swiss chard,life_cycle,annual;biennial,ncsu-toolbox,«Annual; Biennial»; https://plants.ces.ncsu.edu/plants/beta-vulgaris-leaf-beet-group/
 Borage,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/borago-officinalis/"
 Borage,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/borago-officinalis/
 Borage,moisture,dry,ncsu-toolbox,«Good Drainage; Occasionally Dry»; https://plants.ces.ncsu.edu/plants/borago-officinalis/
@@ -503,6 +547,12 @@ Swede,ph,..8,ncsu-toolbox,«Acid (<6.0); Neutral (6.0-8.0)»; https://plants.ces
 Swede,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/brassica-napus-napobrassica-group/
 Swede,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/brassica-napus-napobrassica-group/
 Swede,life_cycle,annual;biennial,ncsu-toolbox,«Annual; Biennial»; https://plants.ces.ncsu.edu/plants/brassica-napus-napobrassica-group/
+Mustard,sun,partial;full,ncsu-toolbox,"«Dappled Sunlight (Shade through upper canopy all day); Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/brassica-nigra/"
+Mustard,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/brassica-nigra/
+Mustard,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/brassica-nigra/
+Mustard,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/brassica-nigra/
+Mustard,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/brassica-nigra/
+Mustard,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/brassica-nigra/
 Cabbage,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/brassica-oleracea-cabbage-group/"
 Early cabbage,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; ficha del grupo Cabbage; https://plants.ces.ncsu.edu/plants/brassica-oleracea-cabbage-group/"
 Red cabbage,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; ficha del grupo Cabbage; https://plants.ces.ncsu.edu/plants/brassica-oleracea-cabbage-group/"
@@ -540,6 +590,18 @@ Turnip,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.
 Turnip,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/brassica-rapa-rapifera-group/
 Turnip,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/brassica-rapa-rapifera-group/
 Turnip,life_cycle,annual;biennial,ncsu-toolbox,«Annual; Biennial»; https://plants.ces.ncsu.edu/plants/brassica-rapa-rapifera-group/
+Sweet pepper,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/capsicum-annuum/
+Sweet pepper,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/capsicum-annuum/
+Sweet pepper,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/capsicum-annuum/
+Sweet pepper,zone,4..11.5,ncsu-toolbox,"«4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/capsicum-annuum/"
+Sweet pepper,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/capsicum-annuum/
+Sweet pepper,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/capsicum-annuum/
+Chilli pepper,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/capsicum-frutescens/"
+Chilli pepper,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/capsicum-frutescens/
+Chilli pepper,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/capsicum-frutescens/
+Chilli pepper,zone,9..11.5,ncsu-toolbox,"«9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/capsicum-frutescens/"
+Chilli pepper,size_cm,91..183,ncsu-toolbox,«3 feet-6 feet»; https://plants.ces.ncsu.edu/plants/capsicum-frutescens/
+Chilli pepper,life_cycle,annual;perennial,ncsu-toolbox,«Annual; Perennial»; https://plants.ces.ncsu.edu/plants/capsicum-frutescens/
 Caraway,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/carum-carvi/"
 Caraway,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/carum-carvi/
 Caraway,ph,..8,ncsu-toolbox,«Acid (<6.0); Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/carum-carvi/
@@ -555,12 +617,45 @@ Chamomile,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.
 Chamomile,zone,4..9.5,ncsu-toolbox,"«4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b»; https://plants.ces.ncsu.edu/plants/chamaemelum-nobile/"
 Chamomile,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/chamaemelum-nobile/
 Chamomile,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/chamaemelum-nobile/
+Watermelon,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/citrullus-lanatus/
+Watermelon,soil,loam,ncsu-toolbox,«Loam (Silt)»; https://plants.ces.ncsu.edu/plants/citrullus-lanatus/
+Watermelon,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/citrullus-lanatus/
+Watermelon,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/citrullus-lanatus/
+Watermelon,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/citrullus-lanatus/
+Taro,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/colocasia-esculenta/"
+Taro,soil,clay;loam,ncsu-toolbox,«Clay; Loam (Silt)»; https://plants.ces.ncsu.edu/plants/colocasia-esculenta/
+Taro,moisture,moist;wet,ncsu-toolbox,«Good Drainage; Moist; Occasionally Wet»; https://plants.ces.ncsu.edu/plants/colocasia-esculenta/
+Taro,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/colocasia-esculenta/
+Taro,zone,8..11.5,ncsu-toolbox,"«8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/colocasia-esculenta/"
+Taro,life_cycle,perennial,ncsu-toolbox,«Bulb; Perennial»; https://plants.ces.ncsu.edu/plants/colocasia-esculenta/
+Taro,family,Araceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/colocasia-esculenta/
 Coriander,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/coriandrum-sativum/"
 Coriander,soil,loam,ncsu-toolbox,«Loam (Silt)»; https://plants.ces.ncsu.edu/plants/coriandrum-sativum/
 Coriander,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/coriandrum-sativum/
 Coriander,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/coriandrum-sativum/
 Coriander,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/coriandrum-sativum/
 Coriander,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/coriandrum-sativum/
+Cucumber,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Ridge cucumber,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; ficha de la especie; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Cucumber,soil,organic,ncsu-toolbox,«High Organic Matter»; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Ridge cucumber,soil,organic,ncsu-toolbox,«High Organic Matter»; ficha de la especie; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Cucumber,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Ridge cucumber,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; ficha de la especie; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Cucumber,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Ridge cucumber,drainage,good,ncsu-toolbox,«Good Drainage»; ficha de la especie; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Cucumber,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/cucumis-sativus/"
+Ridge cucumber,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; ficha de la especie; https://plants.ces.ncsu.edu/plants/cucumis-sativus/"
+Cucumber,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Ridge cucumber,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; ficha de la especie; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Cucumber,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Ridge cucumber,life_cycle,annual,ncsu-toolbox,«Annual»; ficha de la especie; https://plants.ces.ncsu.edu/plants/cucumis-sativus/
+Pumpkin,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/cucurbita-maxima/
+Pumpkin,soil,organic;loam,ncsu-toolbox,«High Organic Matter; Loam (Silt)»; https://plants.ces.ncsu.edu/plants/cucurbita-maxima/
+Pumpkin,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/cucurbita-maxima/
+Pumpkin,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/cucurbita-maxima/
+Pumpkin,zone,3..11.5,ncsu-toolbox,"«3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/cucurbita-maxima/"
+Pumpkin,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/cucurbita-maxima/
+Pumpkin,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/cucurbita-maxima/
 "Marrow, courgette",sun,full,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day)»; ficha de la especie (calabacín, calabazas de verano y de invierno); https://plants.ces.ncsu.edu/plants/cucurbita-pepo/"
 Squash,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; ficha de la especie Cucurbita pepo; https://plants.ces.ncsu.edu/plants/cucurbita-pepo/
 "Marrow, courgette",soil,organic;loam,ncsu-toolbox,"«High Organic Matter; Loam (Silt)»; ficha de la especie (calabacín, calabazas de verano y de invierno); https://plants.ces.ncsu.edu/plants/cucurbita-pepo/"
@@ -577,6 +672,21 @@ Squash,zone,3..11.5,ncsu-toolbox,"«3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 
 Squash,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; ficha de la especie Cucurbita pepo; https://plants.ces.ncsu.edu/plants/cucurbita-pepo/
 "Marrow, courgette",life_cycle,annual,ncsu-toolbox,"«Annual»; ficha de la especie (calabacín, calabazas de verano y de invierno); https://plants.ces.ncsu.edu/plants/cucurbita-pepo/"
 Squash,life_cycle,annual,ncsu-toolbox,«Annual»; ficha de la especie Cucurbita pepo; https://plants.ces.ncsu.edu/plants/cucurbita-pepo/
+Carrot,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/"
+Carrot,soil,loam;sand,ncsu-toolbox,«Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/
+Carrot,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/
+Carrot,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/
+Carrot,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/"
+Carrot,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/
+Carrot,life_cycle,annual;biennial,ncsu-toolbox,«Annual; Biennial»; https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/
+Foxglove,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; ficha de Digitalis purpurea; el catálogo dice Digitalis; https://plants.ces.ncsu.edu/plants/digitalis-purpurea/"
+Foxglove,soil,organic,ncsu-toolbox,«High Organic Matter»; ficha de Digitalis purpurea; el catálogo dice Digitalis; https://plants.ces.ncsu.edu/plants/digitalis-purpurea/
+Foxglove,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; ficha de Digitalis purpurea; el catálogo dice Digitalis; https://plants.ces.ncsu.edu/plants/digitalis-purpurea/
+Foxglove,drainage,good,ncsu-toolbox,«Good Drainage»; ficha de Digitalis purpurea; el catálogo dice Digitalis; https://plants.ces.ncsu.edu/plants/digitalis-purpurea/
+Foxglove,zone,4..9.5,ncsu-toolbox,"«4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b»; ficha de Digitalis purpurea; el catálogo dice Digitalis; https://plants.ces.ncsu.edu/plants/digitalis-purpurea/"
+Foxglove,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; ficha de Digitalis purpurea; el catálogo dice Digitalis; https://plants.ces.ncsu.edu/plants/digitalis-purpurea/
+Foxglove,life_cycle,biennial,ncsu-toolbox,«Biennial»; ficha de Digitalis purpurea; el catálogo dice Digitalis; https://plants.ces.ncsu.edu/plants/digitalis-purpurea/
+Foxglove,family,Plantaginaceae,ncsu-toolbox,ficha de Digitalis purpurea; el catálogo dice Digitalis; https://plants.ces.ncsu.edu/plants/digitalis-purpurea/
 Fig,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/ficus-carica/"
 Fig,soil,organic,ncsu-toolbox,«High Organic Matter»; https://plants.ces.ncsu.edu/plants/ficus-carica/
 Fig,ph,..8,ncsu-toolbox,«Acid (<6.0); Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/ficus-carica/
@@ -606,6 +716,21 @@ Strawberry,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.
 Strawberry,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/
 Strawberry,zone,5..9.5,ncsu-toolbox,"«5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b»; https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/"
 Strawberry,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/
+Soya bean,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/glycine-max/
+Soya bean,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/glycine-max/
+Soya bean,ph,6..8,ncsu-toolbox,«Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/glycine-max/
+Soya bean,moisture,dry,ncsu-toolbox,«Good Drainage; Occasionally Dry»; https://plants.ces.ncsu.edu/plants/glycine-max/
+Soya bean,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/glycine-max/
+Soya bean,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/glycine-max/
+Soya bean,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/glycine-max/
+Jerusalem artichoke,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/helianthus-tuberosus/"
+Jerusalem artichoke,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/helianthus-tuberosus/
+Jerusalem artichoke,ph,6..,ncsu-toolbox,«Alkaline (>8.0); Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/helianthus-tuberosus/
+Jerusalem artichoke,moisture,dry,ncsu-toolbox,«Good Drainage; Occasionally Dry»; https://plants.ces.ncsu.edu/plants/helianthus-tuberosus/
+Jerusalem artichoke,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/helianthus-tuberosus/
+Jerusalem artichoke,zone,3..9.5,ncsu-toolbox,"«3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b»; https://plants.ces.ncsu.edu/plants/helianthus-tuberosus/"
+Jerusalem artichoke,size_cm,91..183,ncsu-toolbox,«3 feet-6 feet»; https://plants.ces.ncsu.edu/plants/helianthus-tuberosus/
+Jerusalem artichoke,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/helianthus-tuberosus/
 Barley,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/hordeum-vulgare/
 Barley,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/hordeum-vulgare/
 Barley,ph,6..8,ncsu-toolbox,«Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/hordeum-vulgare/
@@ -622,6 +747,37 @@ Hyssop,zone,4..9.5,ncsu-toolbox,"«4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9
 Hyssop,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/hyssopus-officinalis/
 Hyssop,life_cycle,perennial;woody,ncsu-toolbox,«Perennial; Woody»; https://plants.ces.ncsu.edu/plants/hyssopus-officinalis/
 Hyssop,family,Lamiaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/hyssopus-officinalis/
+Walnut,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/juglans-regia/
+Walnut,soil,clay;organic;loam,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt)»; https://plants.ces.ncsu.edu/plants/juglans-regia/
+Walnut,ph,6..8,ncsu-toolbox,«Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/juglans-regia/
+Walnut,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/juglans-regia/
+Walnut,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/juglans-regia/
+Walnut,zone,3..7.5,ncsu-toolbox,"«3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b»; https://plants.ces.ncsu.edu/plants/juglans-regia/"
+Walnut,size_cm,1829..,ncsu-toolbox,«more than 60 feet»; https://plants.ces.ncsu.edu/plants/juglans-regia/
+Walnut,life_cycle,woody,ncsu-toolbox,«Woody»; https://plants.ces.ncsu.edu/plants/juglans-regia/
+Walnut,family,Juglandaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/juglans-regia/
+Lettuce,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/lactuca-sativa/"
+Lettuce,soil,organic,ncsu-toolbox,«High Organic Matter»; https://plants.ces.ncsu.edu/plants/lactuca-sativa/
+Lettuce,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/lactuca-sativa/
+Lettuce,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/lactuca-sativa/
+Lettuce,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/lactuca-sativa/"
+Lettuce,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/lactuca-sativa/
+Lettuce,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/lactuca-sativa/
+Sweet pea,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/
+Sweet pea,soil,organic,ncsu-toolbox,«High Organic Matter»; https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/
+Sweet pea,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/
+Sweet pea,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/
+Sweet pea,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/"
+Sweet pea,size_cm,91..183,ncsu-toolbox,«3 feet-6 feet»; https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/
+Sweet pea,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/
+Sweet pea,family,Fabacaeae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/
+Pea,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; la Toolbox usa el nombre actual Lathyrus oleraceus (= Pisum sativum); https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/"
+Pea,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; la Toolbox usa el nombre actual Lathyrus oleraceus (= Pisum sativum); https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/
+Pea,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; la Toolbox usa el nombre actual Lathyrus oleraceus (= Pisum sativum); https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/
+Pea,drainage,good,ncsu-toolbox,«Good Drainage»; la Toolbox usa el nombre actual Lathyrus oleraceus (= Pisum sativum); https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/
+Pea,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; la Toolbox usa el nombre actual Lathyrus oleraceus (= Pisum sativum); https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/"
+Pea,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; la Toolbox usa el nombre actual Lathyrus oleraceus (= Pisum sativum); https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/
+Pea,life_cycle,annual,ncsu-toolbox,«Annual»; la Toolbox usa el nombre actual Lathyrus oleraceus (= Pisum sativum); https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/
 Bay,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/laurus-nobilis/"
 Bay,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/laurus-nobilis/
 Bay,moisture,dry;wet,ncsu-toolbox,«Good Drainage; Occasionally Dry; Occasionally Wet»; https://plants.ces.ncsu.edu/plants/laurus-nobilis/
@@ -645,6 +801,14 @@ Lovage,zone,4..9.5,ncsu-toolbox,"«4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9
 Lovage,size_cm,183..366,ncsu-toolbox,«6-feet-12 feet»; https://plants.ces.ncsu.edu/plants/levisticum-officinale/
 Lovage,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/levisticum-officinale/
 Lovage,family,Apiaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/levisticum-officinale/
+Flax,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/linum-usitatissimum/"
+Flax,soil,organic;loam;rocky,ncsu-toolbox,«High Organic Matter; Loam (Silt); Shallow Rocky»; https://plants.ces.ncsu.edu/plants/linum-usitatissimum/
+Flax,moisture,moist;dry,ncsu-toolbox,«Good Drainage; Moist; Occasionally Dry»; https://plants.ces.ncsu.edu/plants/linum-usitatissimum/
+Flax,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/linum-usitatissimum/
+Flax,zone,4..8.5,ncsu-toolbox,"«4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b»; https://plants.ces.ncsu.edu/plants/linum-usitatissimum/"
+Flax,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/linum-usitatissimum/
+Flax,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/linum-usitatissimum/
+Flax,family,Linaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/linum-usitatissimum/
 Apple,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; ficha de Malus domestica; el catálogo dice M. sylvestris; https://plants.ces.ncsu.edu/plants/malus-domestica/"
 Apple,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; ficha de Malus domestica; el catálogo dice M. sylvestris; https://plants.ces.ncsu.edu/plants/malus-domestica/
 Apple,moisture,moist;dry,ncsu-toolbox,«Good Drainage; Moist; Occasionally Dry»; ficha de Malus domestica; el catálogo dice M. sylvestris; https://plants.ces.ncsu.edu/plants/malus-domestica/
@@ -661,6 +825,12 @@ Horehound,zone,3..9.5,ncsu-toolbox,"«3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a
 Horehound,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/marrubium-vulgare/
 Horehound,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/marrubium-vulgare/
 Horehound,family,Lamiaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/marrubium-vulgare/
+Wild chamomile,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/
+Wild chamomile,soil,loam;sand,ncsu-toolbox,«Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/
+Wild chamomile,moisture,moist;dry,ncsu-toolbox,«Good Drainage; Moist; Occasionally Dry»; https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/
+Wild chamomile,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/
+Wild chamomile,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/
+Wild chamomile,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/
 Lemon balm,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/melissa-officinalis/"
 Lemon balm,soil,clay;loam;sand;rocky,ncsu-toolbox,«Clay; Loam (Silt); Sand; Shallow Rocky»; https://plants.ces.ncsu.edu/plants/melissa-officinalis/
 Lemon balm,ph,..8,ncsu-toolbox,«Acid (<6.0); Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/melissa-officinalis/
@@ -707,12 +877,35 @@ Marjoram,zone,9..10.5,ncsu-toolbox,"«9a, 9b, 10a, 10b»; https://plants.ces.ncs
 Marjoram,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/origanum-majorana/
 Marjoram,life_cycle,annual;perennial,ncsu-toolbox,«Annual; Perennial»; https://plants.ces.ncsu.edu/plants/origanum-majorana/
 Marjoram,family,Lamiaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/origanum-majorana/
+Parsnip,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/pastinaca-sativa/
+Parsnip,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/pastinaca-sativa/
+Parsnip,moisture,moist;dry;wet,ncsu-toolbox,«Good Drainage; Moist; Occasionally Dry; Occasionally Wet»; https://plants.ces.ncsu.edu/plants/pastinaca-sativa/
+Parsnip,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/pastinaca-sativa/
+Parsnip,life_cycle,biennial,ncsu-toolbox,«Biennial»; https://plants.ces.ncsu.edu/plants/pastinaca-sativa/
 Parsley,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/petroselinum-crispum/
 Parsley,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/petroselinum-crispum/
 Parsley,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/petroselinum-crispum/
 Parsley,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/petroselinum-crispum/
 Parsley,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/petroselinum-crispum/
 Parsley,life_cycle,biennial,ncsu-toolbox,«Biennial»; https://plants.ces.ncsu.edu/plants/petroselinum-crispum/
+Runner bean,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/
+Runner bean,soil,clay;organic;loam,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt)»; https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/
+Runner bean,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/
+Runner bean,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/
+Runner bean,zone,7..11.5,ncsu-toolbox,"«7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/"
+Runner bean,life_cycle,annual;perennial,ncsu-toolbox,«Annual; Perennial»; https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/
+Dwarf french bean,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/
+Climbing french bean,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/
+Dwarf french bean,soil,organic,ncsu-toolbox,«High Organic Matter»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/
+Climbing french bean,soil,organic,ncsu-toolbox,«High Organic Matter»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/
+Dwarf french bean,drainage,good,ncsu-toolbox,«Good Drainage»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/
+Climbing french bean,drainage,good,ncsu-toolbox,«Good Drainage»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/
+Dwarf french bean,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/"
+Climbing french bean,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/"
+Dwarf french bean,size_cm,183..366,ncsu-toolbox,«6-feet-12 feet»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/
+Climbing french bean,size_cm,183..366,ncsu-toolbox,«6-feet-12 feet»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/
+Dwarf french bean,life_cycle,annual,ncsu-toolbox,«Annual»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/
+Climbing french bean,life_cycle,annual,ncsu-toolbox,«Annual»; ficha de la especie (judía de mata baja y de enrame); https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/
 Anise,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/pimpinella-anisum/
 Anise,soil,loam,ncsu-toolbox,«Loam (Silt)»; https://plants.ces.ncsu.edu/plants/pimpinella-anisum/
 Anise,ph,6..8,ncsu-toolbox,«Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/pimpinella-anisum/
@@ -743,6 +936,12 @@ Pear,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/p
 Pear,zone,4..8.5,ncsu-toolbox,"«4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b»; https://plants.ces.ncsu.edu/plants/pyrus-communis/"
 Pear,size_cm,366..732,ncsu-toolbox,«12-24 feet»; https://plants.ces.ncsu.edu/plants/pyrus-communis/
 Pear,life_cycle,woody,ncsu-toolbox,«Woody»; https://plants.ces.ncsu.edu/plants/pyrus-communis/
+Radish,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; la Toolbox lo llama Raphanus raphanistrum subsp. sativus; https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/"
+Radish,soil,loam;sand,ncsu-toolbox,«Loam (Silt); Sand»; la Toolbox lo llama Raphanus raphanistrum subsp. sativus; https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/
+Radish,drainage,good,ncsu-toolbox,«Good Drainage»; la Toolbox lo llama Raphanus raphanistrum subsp. sativus; https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/
+Radish,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; la Toolbox lo llama Raphanus raphanistrum subsp. sativus; https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/"
+Radish,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; la Toolbox lo llama Raphanus raphanistrum subsp. sativus; https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/
+Radish,life_cycle,annual;biennial,ncsu-toolbox,«Annual; Biennial»; la Toolbox lo llama Raphanus raphanistrum subsp. sativus; https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/
 Raspberry,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/rubus-idaeus/"
 Raspberry,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/rubus-idaeus/
 Raspberry,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/rubus-idaeus/
@@ -794,12 +993,28 @@ Charlock,zone,5..9.5,ncsu-toolbox,"«5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b»; h
 Charlock,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/sinapis-arvensis/
 Charlock,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/sinapis-arvensis/
 Charlock,family,Brassicaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/sinapis-arvensis/
+Woody nightshade,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/solanum-dulcamara/"
+Woody nightshade,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/solanum-dulcamara/
+Woody nightshade,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/solanum-dulcamara/
+Woody nightshade,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/solanum-dulcamara/
+Woody nightshade,zone,4..8.5,ncsu-toolbox,"«4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b»; https://plants.ces.ncsu.edu/plants/solanum-dulcamara/"
+Woody nightshade,size_cm,366..732,ncsu-toolbox,«12-24 feet»; https://plants.ces.ncsu.edu/plants/solanum-dulcamara/
+Woody nightshade,life_cycle,perennial;woody,ncsu-toolbox,«Perennial; Woody»; https://plants.ces.ncsu.edu/plants/solanum-dulcamara/
+Woody nightshade,family,Solanaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/solanum-dulcamara/
 Tomato,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/
 Tomato,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/
 Tomato,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/
 Tomato,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/
 Tomato,size_cm,91..183,ncsu-toolbox,«3 feet-6 feet»; https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/
 Tomato,life_cycle,annual;perennial,ncsu-toolbox,«Annual; Perennial»; https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/
+Aubergine,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/solanum-melongena/
+Aubergine,soil,loam;sand,ncsu-toolbox,«Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/solanum-melongena/
+Aubergine,ph,..6,ncsu-toolbox,«Acid (<6.0)»; https://plants.ces.ncsu.edu/plants/solanum-melongena/
+Aubergine,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/solanum-melongena/
+Aubergine,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/solanum-melongena/
+Aubergine,zone,9..12.5,ncsu-toolbox,"«9a, 9b, 10a, 10b, 11a, 11b, 12a, 12b»; https://plants.ces.ncsu.edu/plants/solanum-melongena/"
+Aubergine,size_cm,91..183,ncsu-toolbox,«3 feet-6 feet»; https://plants.ces.ncsu.edu/plants/solanum-melongena/
+Aubergine,life_cycle,annual;perennial,ncsu-toolbox,«Annual; Perennial»; https://plants.ces.ncsu.edu/plants/solanum-melongena/
 Black nightshade,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/solanum-nigrum/
 Black nightshade,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/solanum-nigrum/
 Black nightshade,ph,..8,ncsu-toolbox,«Acid (<6.0); Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/solanum-nigrum/
@@ -809,6 +1024,13 @@ Black nightshade,zone,10..11.5,ncsu-toolbox,"«10a, 10b, 11a, 11b»; https://pla
 Black nightshade,size_cm,91..183,ncsu-toolbox,«3 feet-6 feet»; https://plants.ces.ncsu.edu/plants/solanum-nigrum/
 Black nightshade,life_cycle,annual;perennial,ncsu-toolbox,«Annual; Perennial»; https://plants.ces.ncsu.edu/plants/solanum-nigrum/
 Black nightshade,family,Solanaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/solanum-nigrum/
+Potato,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/solanum-tuberosum/
+Potato,soil,organic;sand,ncsu-toolbox,«High Organic Matter; Sand»; https://plants.ces.ncsu.edu/plants/solanum-tuberosum/
+Potato,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/solanum-tuberosum/
+Potato,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/solanum-tuberosum/
+Potato,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/solanum-tuberosum/"
+Potato,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/solanum-tuberosum/
+Potato,life_cycle,annual;perennial,ncsu-toolbox,«Annual; Perennial»; https://plants.ces.ncsu.edu/plants/solanum-tuberosum/
 Comfrey,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/symphytum-officinale/"
 Comfrey,soil,clay;organic;loam,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt)»; https://plants.ces.ncsu.edu/plants/symphytum-officinale/
 Comfrey,moisture,moist;dry,ncsu-toolbox,«Good Drainage; Moist; Occasionally Dry»; https://plants.ces.ncsu.edu/plants/symphytum-officinale/
@@ -817,6 +1039,14 @@ Comfrey,zone,4..8.5,ncsu-toolbox,"«4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b»; ht
 Comfrey,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/symphytum-officinale/
 Comfrey,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/symphytum-officinale/
 Comfrey,family,Boraginaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/symphytum-officinale/
+Marigold,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; ficha de Tagetes erecta; el catálogo dice Tagetes; https://plants.ces.ncsu.edu/plants/tagetes-erecta/"
+Marigold,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; ficha de Tagetes erecta; el catálogo dice Tagetes; https://plants.ces.ncsu.edu/plants/tagetes-erecta/
+Marigold,moisture,dry,ncsu-toolbox,«Good Drainage; Occasionally Dry»; ficha de Tagetes erecta; el catálogo dice Tagetes; https://plants.ces.ncsu.edu/plants/tagetes-erecta/
+Marigold,drainage,good,ncsu-toolbox,«Good Drainage»; ficha de Tagetes erecta; el catálogo dice Tagetes; https://plants.ces.ncsu.edu/plants/tagetes-erecta/
+Marigold,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; ficha de Tagetes erecta; el catálogo dice Tagetes; https://plants.ces.ncsu.edu/plants/tagetes-erecta/"
+Marigold,size_cm,..91,ncsu-toolbox,«Less than 12 inches; 12 inches-3 feet»; ficha de Tagetes erecta; el catálogo dice Tagetes; https://plants.ces.ncsu.edu/plants/tagetes-erecta/
+Marigold,life_cycle,annual;perennial,ncsu-toolbox,«Annual; Perennial»; ficha de Tagetes erecta; el catálogo dice Tagetes; https://plants.ces.ncsu.edu/plants/tagetes-erecta/
+Marigold,family,Asteraceae,ncsu-toolbox,ficha de Tagetes erecta; el catálogo dice Tagetes; https://plants.ces.ncsu.edu/plants/tagetes-erecta/
 Tansy,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/tanacetum-vulgare/"
 Tansy,soil,organic,ncsu-toolbox,«High Organic Matter»; https://plants.ces.ncsu.edu/plants/tanacetum-vulgare/
 Tansy,moisture,moist,ncsu-toolbox,«Good Drainage; Moist»; https://plants.ces.ncsu.edu/plants/tanacetum-vulgare/
@@ -835,6 +1065,20 @@ Thyme,drainage,good,ncsu-toolbox,«Good Drainage»; ficha de Thymus vulgaris; el
 Thyme,zone,5..9.5,ncsu-toolbox,"«5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b»; ficha de Thymus vulgaris; el catálogo dice Thymus spp.; https://plants.ces.ncsu.edu/plants/thymus-vulgaris/"
 Thyme,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; ficha de Thymus vulgaris; el catálogo dice Thymus spp.; https://plants.ces.ncsu.edu/plants/thymus-vulgaris/
 Thyme,life_cycle,perennial;woody,ncsu-toolbox,«Perennial; Woody»; ficha de Thymus vulgaris; el catálogo dice Thymus spp.; https://plants.ces.ncsu.edu/plants/thymus-vulgaris/
+Salsify,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/tragopogon-porrifolius/"
+Salsify,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/tragopogon-porrifolius/
+Salsify,ph,6..,ncsu-toolbox,«Alkaline (>8.0); Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/tragopogon-porrifolius/
+Salsify,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/tragopogon-porrifolius/
+Salsify,zone,5..9.5,ncsu-toolbox,"«5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b»; https://plants.ces.ncsu.edu/plants/tragopogon-porrifolius/"
+Salsify,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/tragopogon-porrifolius/
+Salsify,life_cycle,biennial,ncsu-toolbox,«Biennial»; https://plants.ces.ncsu.edu/plants/tragopogon-porrifolius/
+Wheat,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/triticum-aestivum/
+Wheat,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/triticum-aestivum/
+Wheat,ph,6..8,ncsu-toolbox,«Neutral (6.0-8.0)»; https://plants.ces.ncsu.edu/plants/triticum-aestivum/
+Wheat,moisture,moist;dry,ncsu-toolbox,«Good Drainage; Moist; Occasionally Dry»; https://plants.ces.ncsu.edu/plants/triticum-aestivum/
+Wheat,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/triticum-aestivum/
+Wheat,size_cm,..30,ncsu-toolbox,«Less than 12 inches»; https://plants.ces.ncsu.edu/plants/triticum-aestivum/
+Wheat,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/triticum-aestivum/
 Nasturtium,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/tropaeolum-majus/"
 Nasturtium,soil,loam;sand,ncsu-toolbox,«Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/tropaeolum-majus/
 Nasturtium,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/tropaeolum-majus/
@@ -842,6 +1086,14 @@ Nasturtium,zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 
 Nasturtium,size_cm,..91,ncsu-toolbox,«Less than 12 inches; 12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/tropaeolum-majus/
 Nasturtium,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/tropaeolum-majus/
 Nasturtium,family,Tropaeolaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/tropaeolum-majus/
+Nettle,sun,partial;full,ncsu-toolbox,"«Dappled Sunlight (Shade through upper canopy all day); Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/urtica-dioica/"
+Nettle,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/urtica-dioica/
+Nettle,moisture,moist;wet,ncsu-toolbox,«Good Drainage; Moist; Occasionally Wet»; https://plants.ces.ncsu.edu/plants/urtica-dioica/
+Nettle,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/urtica-dioica/
+Nettle,zone,4..10.5,ncsu-toolbox,"«4a, 4b, 5a, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b»; https://plants.ces.ncsu.edu/plants/urtica-dioica/"
+Nettle,size_cm,30..366,ncsu-toolbox,«12 inches-3 feet; 3 feet-6 feet; 6-feet-12 feet»; https://plants.ces.ncsu.edu/plants/urtica-dioica/
+Nettle,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/urtica-dioica/
+Nettle,family,Urticaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/urtica-dioica/
 Blueberry,sun,full;partial,ncsu-toolbox,"«Full sun (6 or more hours of direct sunlight a day); Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; ficha del arándano alto (V. corymbosum); el catálogo dice Vaccinium; https://plants.ces.ncsu.edu/plants/vaccinium-corymbosum/"
 Blueberry,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; ficha del arándano alto (V. corymbosum); el catálogo dice Vaccinium; https://plants.ces.ncsu.edu/plants/vaccinium-corymbosum/
 Blueberry,moisture,moist;dry,ncsu-toolbox,«Good Drainage; Moist; Occasionally Dry»; ficha del arándano alto (V. corymbosum); el catálogo dice Vaccinium; https://plants.ces.ncsu.edu/plants/vaccinium-corymbosum/
@@ -864,6 +1116,12 @@ Valerian,zone,4..7.5,ncsu-toolbox,"«4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b»; https://p
 Valerian,size_cm,30..183,ncsu-toolbox,«12 inches-3 feet; 3 feet-6 feet»; https://plants.ces.ncsu.edu/plants/valeriana-officinalis/
 Valerian,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/valeriana-officinalis/
 Valerian,family,Caprifoliaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/valeriana-officinalis/
+Broad bean,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/vicia-faba/
+Broad bean,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/vicia-faba/
+Broad bean,moisture,dry,ncsu-toolbox,«Good Drainage; Occasionally Dry»; https://plants.ces.ncsu.edu/plants/vicia-faba/
+Broad bean,drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/vicia-faba/
+Broad bean,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/vicia-faba/
+Broad bean,life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/vicia-faba/
 Grape,sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/vitis-vinifera/
 Grape,soil,clay;loam;sand,ncsu-toolbox,«Clay; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/vitis-vinifera/
 Grape,moisture,moist;dry,ncsu-toolbox,«Good Drainage; Moist; Occasionally Dry»; https://plants.ces.ncsu.edu/plants/vitis-vinifera/
@@ -872,3 +1130,16 @@ Grape,zone,6..10.5,ncsu-toolbox,"«6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b»; h
 Grape,size_cm,183..1829,ncsu-toolbox,«6-feet-12 feet; 12-24 feet; 24-60 feet»; https://plants.ces.ncsu.edu/plants/vitis-vinifera/
 Grape,life_cycle,perennial;woody,ncsu-toolbox,«Perennial; Woody»; https://plants.ces.ncsu.edu/plants/vitis-vinifera/
 Grape,family,Vitaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/vitis-vinifera/
+"Sweetcorn,Maize",sun,full,ncsu-toolbox,«Full sun (6 or more hours of direct sunlight a day)»; https://plants.ces.ncsu.edu/plants/zea-mays/
+"Sweetcorn,Maize",soil,clay;organic;loam,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt)»; https://plants.ces.ncsu.edu/plants/zea-mays/
+"Sweetcorn,Maize",drainage,good,ncsu-toolbox,«Good Drainage»; https://plants.ces.ncsu.edu/plants/zea-mays/
+"Sweetcorn,Maize",zone,2..11.5,ncsu-toolbox,"«2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b»; https://plants.ces.ncsu.edu/plants/zea-mays/"
+"Sweetcorn,Maize",size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/zea-mays/
+"Sweetcorn,Maize",life_cycle,annual,ncsu-toolbox,«Annual»; https://plants.ces.ncsu.edu/plants/zea-mays/
+Ginger,sun,partial,ncsu-toolbox,"«Partial Shade (Direct sunlight only part of the day, 2-6 hours)»; https://plants.ces.ncsu.edu/plants/zingiber-officinale/"
+Ginger,soil,clay;organic;loam;sand,ncsu-toolbox,«Clay; High Organic Matter; Loam (Silt); Sand»; https://plants.ces.ncsu.edu/plants/zingiber-officinale/
+Ginger,moisture,moist;wet,ncsu-toolbox,«Moist; Occasionally Wet»; https://plants.ces.ncsu.edu/plants/zingiber-officinale/
+Ginger,zone,9..12.5,ncsu-toolbox,"«9a, 9b, 10a, 10b, 11a, 11b, 12a, 12b»; https://plants.ces.ncsu.edu/plants/zingiber-officinale/"
+Ginger,size_cm,30..91,ncsu-toolbox,«12 inches-3 feet»; https://plants.ces.ncsu.edu/plants/zingiber-officinale/
+Ginger,life_cycle,perennial,ncsu-toolbox,«Perennial»; https://plants.ces.ncsu.edu/plants/zingiber-officinale/
+Ginger,family,Zingiberaceae,ncsu-toolbox,https://plants.ces.ncsu.edu/plants/zingiber-officinale/
