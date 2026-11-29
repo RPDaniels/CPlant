@@ -25,3 +25,6 @@ The main file is cplants.py
 
 If you want to use it as a Windows executable file, you can download it from <a href="https://drive.google.com/drive/folders/1F1bidC26IPDtMy7XihU498Eys028yHLF?usp=sharing">here</a>
 
+## Web version
+
+A browser version (no install, works on mobile) lives in [`web/`](web/README.md): catalog, interactive ecosystem graph, recommendations and threats, saving/sharing ecosystems.

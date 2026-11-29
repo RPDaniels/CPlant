@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPlant</title>
+<meta name="description" content="Diseña ecosistemas de plantas compañeras y visualiza sus relaciones.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1 class="brand"><span class="brand-mark" aria-hidden="true">✿</span> CPlant</h1>
+  <p class="tagline" data-i18n="tagline"></p>
+  <div class="topbar-actions">
+    <button id="lang-toggle" class="btn ghost" type="button" aria-label="Language">EN</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Catálogo -->
+  <section class="panel catalog" aria-labelledby="catalog-title">
+    <div class="panel-head">
+      <h2 id="catalog-title" data-i18n="catalog"></h2>
+      <span id="catalog-count" class="muted"></span>
+    </div>
+    <input id="search" class="input" type="search" autocomplete="off" data-i18n-placeholder="search">
+    <div id="groups" class="chips" role="group"></div>
+    <div id="legend" class="legend"></div>
+    <ul id="grid" class="grid" role="list"></ul>
+  </section>
+
+  <!-- Ecosistema (grafo) -->
+  <section class="panel eco" aria-labelledby="eco-title">
+    <div class="panel-head">
+      <h2 id="eco-title" data-i18n="ecosystem"></h2>
+      <div class="eco-tools">
+        <button id="relayout" class="btn ghost small" type="button" data-i18n="relayout"></button>
+        <button id="clear" class="btn ghost small" type="button" data-i18n="clear"></button>
+      </div>
+    </div>
+    <div id="score" class="score"></div>
+    <div class="graph-wrap">
+      <svg id="graph" role="img" aria-labelledby="eco-title"></svg>
+      <div id="graph-empty" class="graph-empty" data-i18n="emptyEco"></div>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </div>
+    <div class="graph-legend">
+      <span><i class="line good"></i><span data-i18n="legendGood"></span></span>
+      <span><i class="line bad"></i><span data-i18n="legendBad"></span></span>
+      <span><i class="line mixed"></i><span data-i18n="legendMixed"></span></span>
+      <span><i class="line unknown"></i><span data-i18n="legendUnknown"></span></span>
+    </div>
+    <div class="save-row">
+      <select id="eco-select" class="input" data-i18n-aria="load"></select>
+      <input id="eco-name" class="input" type="text" maxlength="60" data-i18n-placeholder="ecoName" data-i18n-aria="ecoName">
+      <button id="save" class="btn" type="button" data-i18n="save"></button>
+      <button id="delete" class="btn ghost" type="button" data-i18n="delete"></button>
+    </div>
+    <div class="save-row">
+      <button id="share" class="btn ghost small" type="button" data-i18n="share"></button>
+      <button id="export" class="btn ghost small" type="button" data-i18n="export"></button>
+      <label class="btn ghost small file-btn"><span data-i18n="import"></span><input id="import" type="file" accept="application/json,.json"></label>
+      <span id="status" class="muted" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- Detalle / análisis -->
+  <section class="panel side" aria-label="Detalle">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-analysis" aria-controls="view-analysis" data-i18n="analysis"></button>
+      <button class="tab" role="tab" id="tab-plant" aria-controls="view-plant" data-i18n="plant"></button>
+    </div>
+    <div id="view-analysis" class="view" role="tabpanel" aria-labelledby="tab-analysis"></div>
+    <div id="view-plant" class="view" role="tabpanel" aria-labelledby="tab-plant" hidden></div>
+  </section>
+</main>
+
+<script src="data/cplant.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

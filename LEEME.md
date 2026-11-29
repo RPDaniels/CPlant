@@ -23,5 +23,6 @@ El archivo principal es cplants.py
 
 Si desea utilizarlo como archivo ejecutable de Windows, puede descargarlo desde <a href="https://drive.google.com/file/d/1jrgm7hE0JfRPK0vfg9yJXSKhhPT9JESI/view?usp=share_link">aquí</a>
 
+## Versión web
 
-
+Hay una versión para el navegador (sin instalar nada, funciona en el móvil) en [`web/`](web/README.md): catálogo, grafo interactivo del ecosistema, recomendaciones y amenazas, y guardar o compartir ecosistemas.
