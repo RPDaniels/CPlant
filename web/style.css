@@ -226,3 +226,24 @@ a.src { text-decoration: underline; text-underline-offset: 2px; }
 .conf-filter { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
 .conf-filter .input { width: auto; padding: 2px 6px; font-size: 12px; }
 .conf-filter select { flex: none; max-width: 220px; }
+
+/* ---------- inventario de plagas y enfermedades (pests.js) ---------- */
+.pest-list { display: flex; flex-direction: column; gap: 4px; }
+.pest-chip {
+  display: block; width: 100%; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--mixed);
+  border-radius: 8px; padding: 6px 10px;
+}
+.pest-chip.disease { border-left-color: var(--member); }
+.pest-chip:hover, .pest-chip:focus-visible { border-color: var(--accent); }
+.pest-name { font-weight: 600; }
+.pest-eco { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+.method-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.method { line-height: 1.45; padding-left: 8px; border-left: 3px solid var(--good); }
+.method.conv { border-left-color: var(--mixed); }
+.badge {
+  display: inline-block; font-size: 11px; border-radius: 999px; padding: 0 7px; margin-right: 4px;
+  background: var(--good-bg); color: var(--good); font-weight: 600;
+}
+.badge.conv { background: var(--mixed-bg); color: var(--mixed); }
+.badge.ghost { background: var(--surface-2); color: var(--muted); font-weight: 400; }

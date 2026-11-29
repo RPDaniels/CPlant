@@ -4,6 +4,10 @@
 
   const model = CPlantCore.createModel(window.CPLANT_DATA);
   const STORE_KEY = "cplant.v1";
+  // Inventario de plagas (web/pests.js); la app funciona igual si no está cargado
+  const pestIndex = window.CPlantPests ? CPlantPests.createPestIndex(window.CPLANT_PESTS) : null;
+  const pestUI = pestIndex ? CPlantPests.createUI(pestIndex) : null;
+  const SIDE_TABS = ["analysis", "plant", ...(pestUI ? ["pests"] : [])];
 
   // ---------------------------------------------------------------- i18n
   const T = {
@@ -16,7 +20,7 @@
       load: "Cargar ecosistema", current: "— Ecosistema sin guardar —", mine: "Mis ecosistemas", examples: "Ejemplos",
       ecoName: "Nombre del ecosistema", save: "Guardar", delete: "Borrar",
       share: "Copiar enlace", export: "Exportar", import: "Importar",
-      analysis: "Análisis", plant: "Planta",
+      analysis: "Análisis", plant: "Planta", pests: "Plagas",
       saved: n => `Guardado «${n}»`, deleted: n => `Borrado «${n}»`, needName: "Escribe un nombre para guardarlo",
       cantDeleteExample: "Los ejemplos no se pueden borrar", linkCopied: "Enlace copiado",
       imported: n => `${n} ecosistema(s) importado(s)`, importError: "El fichero no es una exportación de CPlant",
@@ -47,7 +51,7 @@
       load: "Load ecosystem", current: "— Unsaved ecosystem —", mine: "My ecosystems", examples: "Examples",
       ecoName: "Ecosystem name", save: "Save", delete: "Delete",
       share: "Copy link", export: "Export", import: "Import",
-      analysis: "Analysis", plant: "Plant",
+      analysis: "Analysis", plant: "Plant", pests: "Pests",
       saved: n => `Saved “${n}”`, deleted: n => `Deleted “${n}”`, needName: "Type a name to save it",
       cantDeleteExample: "Examples can't be deleted", linkCopied: "Link copied",
       imported: n => `${n} ecosystem(s) imported`, importError: "This file is not a CPlant export",
@@ -246,6 +250,13 @@
 
   const names = ids => ids.map(name).join(", ");
 
+  /** Contexto que necesita la interfaz de plagas: se construye en cada render. */
+  function pestCtx() {
+    return { lang: state.lang, model, el, name, select, provenance, plantChip, collapsible, state,
+             openTab: () => { state.tab = "pests"; renderSide(); },
+             rerender: () => renderSide() };
+  }
+
   function renderAnalysis(view) {
     if (!state.members.length) { view.append(el("p", { class: "muted" }, t("emptyAnalysis"))); return; }
     const s = model.summary(state.members);
@@ -274,6 +285,7 @@
     if (s.isolated.length) {
       view.append(el("p", { class: "muted" }, `${t("isolated")}: ${names(s.isolated)}`));
     }
+    if (pestUI) pestUI.renderForEcosystem(view, state.members, pestCtx());
   }
 
   function edgeItem(e) {
@@ -320,17 +332,19 @@
     section(t("hurtBy"), recv, l => l.b, -1);
     section(t("helpsTo"), emit, l => l.a, +1);
     section(t("hurtsTo"), emit, l => l.a, -1);
+    if (pestUI) pestUI.renderForPlant(view, id, pestCtx());
   }
 
   function renderSide() {
-    for (const tab of ["analysis", "plant"]) {
+    for (const tab of SIDE_TABS) {
       const on = state.tab === tab;
       $(`#tab-${tab}`).setAttribute("aria-selected", String(on));
       $(`#view-${tab}`).hidden = !on;
     }
     const view = $(`#view-${state.tab}`);
     view.replaceChildren();
-    (state.tab === "analysis" ? renderAnalysis : renderPlant)(view);
+    ({ analysis: renderAnalysis, plant: renderPlant,
+       pests: v => pestUI.renderTab(v, pestCtx()) })[state.tab](view);
   }
 
   // ---------------------------------------------------------------- resumen y guardado
@@ -710,7 +724,8 @@
   $("#share").addEventListener("click", onShare);
   $("#export").addEventListener("click", onExport);
   $("#import").addEventListener("change", onImport);
-  for (const tab of ["analysis", "plant"]) {
+  if (!pestUI) $("#tab-pests").hidden = true;
+  for (const tab of SIDE_TABS) {
     $(`#tab-${tab}`).addEventListener("click", () => { state.tab = tab; renderSide(); });
   }
   window.addEventListener("hashchange", () => { const ids = readHash(); if (ids) setMembers(ids); });
