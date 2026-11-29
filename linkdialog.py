@@ -47,20 +47,30 @@ def dialog(lang):
 
         update_popup(primary_name, companion_name)
 
+    def to_db_name(name):  # los combos muestran nombres traducidos; la BD usa ND_NAME en inglés
+        return l.rget(name) if l.lang != "en" else name
+
     def on_accept():
         primary = primary_combo.get()
         companion = companion_combo.get()
         strength = strength_entry.get()
         description = description_entry.get()
-        data = [primary, companion, strength, description]
-        if all(data):
-            sqlcplants.savelink(data)
-            messagebox.showinfo(l.get("Datos introducidos",
-                                f"{l.get('Primary')}: {primary}\n"\
-                                f"{l.get('Companion')}: {companion}\n"\
-                                f"{l.get('Strength')}: {strength}\n"\
-                                f"{l.get('Description')}: {description}"))
-            dialog.destroy()
+        placeholder = l.get("(Select)")
+        if placeholder in (primary, companion, description) or not all([primary, companion, strength, description]):
+            messagebox.showinfo(l.get("Error introducing data"), l.get("Please fill in all data"), parent=dialog)
+            return
+        try:
+            sqlcplants.savelink([to_db_name(primary), to_db_name(companion), int(strength), description])
+        except ValueError as e:  # fuerza no numérica o planta inexistente
+            messagebox.showerror(l.get("Error introducing data"), str(e), parent=dialog)
+            return
+        # Antes: l.get("Datos introducidos", ...) con dos argumentos -> TypeError tras guardar
+        messagebox.showinfo(l.get("Data introduced"),
+                            f"{l.get('Primary')}: {primary}\n"
+                            f"{l.get('Companion')}: {companion}\n"
+                            f"{l.get('Strength')}: {strength}\n"
+                            f"{l.get('Description')}: {description}", parent=dialog)
+        dialog.destroy()
 
     def on_cancel():
         dialog.destroy()
@@ -71,7 +81,7 @@ def dialog(lang):
         confirmation = messagebox.askyesno(l.get("Delete link?"), l.get("You are going to delete the link between primary:") +
                                            " " + primary + " "+l.get("and companion:")+" " + companion)
         if confirmation:
-            sqlcplants.deleteLinkByNodeNames(primary,companion)
+            sqlcplants.deleteLinkByNodeNames(to_db_name(primary), to_db_name(companion))
             messagebox.showinfo(l.get("Link deleted"), f"{l.get('Link deleted between:')}\n" \
                                                 f"{l.get('Primary')}: {primary}\n" \
                                                 f"{l.get('Companion')}: {companion}\n")
@@ -156,3 +166,5 @@ def dialog(lang):
 
     primary_combo.bind("<<ComboboxSelected>>", select_primary_combo)
     companion_combo.bind("<<ComboboxSelected>>", select_companion_combo)
+
+    return dialog

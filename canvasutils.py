@@ -1,7 +1,28 @@
 from math import sqrt
 #import tkinter as tk
 from PIL import Image, ImageTk
-from tkinter import Label, CENTER
+from tkinter import CENTER
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+IMAGE_DIR = os.path.join(BASE_DIR, "image")
+DEFAULT_IMAGE = "Frame_icon"
+
+# Image.ANTIALIAS se eliminó en Pillow 10: con Pillow actual la app no arrancaba.
+_RESAMPLE = getattr(Image, "Resampling", Image).LANCZOS
+
+_image_cache = {}
+_image_files = None
+
+
+def _image_path(name):
+    """Ruta del PNG de una planta, sin distinguir mayúsculas (p. ej. 'Mexican Marigold'
+    frente a 'Mexican marigold.png', que fallaba en Linux/macOS)."""
+    global _image_files
+    if _image_files is None:
+        _image_files = {f[:-4].lower(): f for f in os.listdir(IMAGE_DIR) if f.lower().endswith(".png")}
+    fname = _image_files.get(name.lower()) or _image_files[DEFAULT_IMAGE.lower()]
+    return os.path.join(IMAGE_DIR, fname)
 
 #https://tkinter-docs.readthedocs.io/en/latest/widgets/canvas.html
 
@@ -32,28 +53,8 @@ def moveImage(name, xAmount, yAmount, mycanvas):
     return x,y
 
 def pinImage(l, name, x, y, side, mycanvas, role="node"):
-    # print(name)
-    tagname = name.replace(' ','_')
-    '''
-    if len(mycanvas.find_withtag(tagname))!=0:
-        objectCoords = mycanvas.coords(tagname)
-        x0 = objectCoords[0]
-        y0 = objectCoords[1]
-        print("delete Image", x0, y0, tagname, name)
-        mycanvas.delete(tagname)
-    '''
-    try:
-        photo2 = Image.open("./image/" + name + ".png")
-    except:
-        photo2 = Image.open("./image/Frame_icon.png")
-    photo2 = photo2.resize((int(side / 2), int(side / 2)), Image.ANTIALIAS)
-    imgtk2 = ImageTk.PhotoImage(photo2)
-
-    # Truco sucio para mostrar las imágenes: guardar una referencia
-    label = Label(image=imgtk2, background="red")
-    label.image = imgtk2  # keep a reference!
-    label.pack_forget()
-
+    tagname = name.replace(' ', '_')
+    imgtk2 = getImage(name, int(side / 2))
     #print("pinImage",x,y,tagname,name)
     if role=="link":
         tagname = tagname + "_link"
@@ -73,13 +74,19 @@ def pinImage(l, name, x, y, side, mycanvas, role="node"):
 
     return imgX
 
-def getImage(name):
-    try:
-        photo2 = Image.open("./image/" + name + ".png")
-    except:
-        photo2 = Image.open("./image/Frame_icon.png")
-    photo2 = photo2.resize((int(50), int(50)), Image.ANTIALIAS)
-    image = ImageTk.PhotoImage(photo2)
+def getImage(name, size=50):
+    """Devuelve un PhotoImage redimensionado, cacheado por (nombre, tamaño).
+
+    Antes cada redibujado abría y redimensionaba el PNG desde disco y creaba un
+    Label oculto para mantener viva la referencia (un widget nuevo por icono y
+    por refresco que nunca se destruía). La caché resuelve ambas cosas.
+    """
+    key = (name, size)
+    image = _image_cache.get(key)
+    if image is None:
+        photo = Image.open(_image_path(name))
+        image = ImageTk.PhotoImage(photo.resize((size, size), _RESAMPLE))
+        _image_cache[key] = image
     return image
 
 def getImageLabel(mycanvas, imageId):
@@ -158,9 +165,3 @@ def getSplittedList(txt,maxwidth):
         list.append(part)
         start = lastwhite
     return list
-
-#texto = "En un lugar de la mancha de cuyo nombre no quiero acordarme vivia un hidalgo de los de rocin flaco y galgo corredor"
-#texto = "Unknown advantage"
-#lista = getSplittedList(texto,25)
-#print("--------------------------")
-#print("Lista:",lista)
