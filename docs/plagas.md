@@ -40,12 +40,13 @@ El exportador falla si:
 
 ## Qué hay
 
-47 fichas (32 plagas y 15 enfermedades) con 57 fuentes:
+52 fichas (35 plagas y 17 enfermedades) con 66 fuentes:
 
 - **RHS**: la base para las plagas y enfermedades que ya nombraban las relaciones del dataset, que es británico.
 - **Extensión universitaria de EE. UU.** (Minnesota, California UC IPM, Wisconsin, Maryland): añade los productos ecológicos y convencionales que la RHS no recoge, y las plagas norteamericanas que el dataset nombra (escarabajo japonés, barrenador y chinche de la calabaza, escarabajo mexicano de la judía, mosquito verde).
 - **Mediterráneo**: Guías de Gestión Integrada de Plagas del MAPA (cucurbitáceas: mildiu, oídio y mosca blanca; fresa), Junta de Andalucía (RAIF) y Generalitat Valenciana (tuta).
-- **Frutales** (carpocapsa, lepra del melocotonero, monilia): UC IPM, porque las guías del MAPA de frutales de pepita y hueso no se han podido descargar.
+- **Frutales** (carpocapsa, lepra del melocotonero, monilia): UC IPM.
+- **Segunda tanda mediterránea**: polilla de la patata (guía GIP de patata y Junta de Andalucía), heliotis (ficha 339 del MAPA, Boletín de Sanidad Vegetal 1994, Vida Rural 2002 y RAIF 2015), mosca de la fruta (guía GIP de frutales de hueso y Agrocabildo 2019), roya y podredumbre blanca del ajo (Boletín de Sanidad Vegetal 1987).
 
 ## Cómo se enlaza con las relaciones
 
@@ -63,11 +64,13 @@ Cada ficha lista los tipos de relación (`LINK_TYPES`) que la nombran. La web cr
 - «Very much likes - asparagus roots kill the nematode trichodorus» (28): *Trichodorus* no es el nematodo agallador ni el de quiste, y no hay ficha.
 - «Protects from curlicues» (80): no está claro qué es *curlicues*.
 - «Hides from pigeons», «Deters birds» (1, 81): no son plagas del inventario.
+- «Host trichogramma wasps which deter corn earworm & corn borer» (73): el *corn earworm* es *Helicoverpa zea*, americana, no la heliotis (*H. armigera*); no se ha enlazado.
 - Septoriosis y roya del apio (46, 48): no se ha encontrado una ficha de extensión accesible.
 
 ## Límites que conviene conocer
 
 - **Muchas enfermedades no tienen tratamiento en la ficha.** No es un hueco: la RHS dice expresamente que en Reino Unido no hay fungicidas para aficionados contra mildiu, hernia, fusariosis, verticilosis, sarnas o botritis, y desaconseja los que hay contra oídio, moteado o mancha negra. Para esas fichas la estrategia es preventiva. En España sí se usan cobre y azufre de forma habitual, pero no se han añadido sin una fuente española que lo diga para cada caso.
 - **La RHS desaconseja plaguicidas incluso ecológicos** contra pulgones, babosas y oídio, porque reducen la biodiversidad. Está en las notas de cada ficha.
-- **Las guías del MAPA** sólo se han podido leer en parte desde aquí (el servidor rechaza la descarga automática de la mayoría). Sólo se ha usado el texto leído literalmente.
+- **Las guías del MAPA** se leen desde `servicio.mapama.gob.es` (la dirección de `mapa.gob.es/dam/...` rechaza la descarga automática), pero la lectura se corta hacia los 40.000 caracteres, así que las fichas del Anexo III quedan fuera. Sólo se ha usado el texto leído literalmente.
+- **Fuentes antiguas**: la del ajo es de 1987 y la de Agrocabildo de 2019. No se recogen las materias activas de 1987, y las de 2019 se citan con su fecha. Comprobar siempre el Registro de Productos Fitosanitarios.
 - **Hospedantes**: son los que la fuente nombra, traducidos al catálogo. Cuando la fuente dice «y otras brásicas», se han incluido todas las coles del catálogo.

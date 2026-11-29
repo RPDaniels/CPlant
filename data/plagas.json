@@ -227,6 +227,42 @@
   "ucipm-brown-rot": {
    "title": "UC IPM (University of California), Brown rot blossom and twig blight",
    "url": "https://ipm.ucanr.edu/PMG/GARDEN/FRUIT/DISEASE/brownrot.html"
+  },
+  "mapa-gip-patata": {
+   "title": "MAPA, Guía de Gestión Integrada de Plagas: Patata (2015)",
+   "url": "https://servicio.mapama.gob.es/es/agricultura/temas/sanidad-vegetal/guiadepatata_tcm30-57961.pdf"
+  },
+  "mapa-gip-hueso": {
+   "title": "MAPA, Guía de Gestión Integrada de Plagas: Frutales de hueso",
+   "url": "https://servicio.mapama.gob.es/es/agricultura/temas/sanidad-vegetal/guiafrutalesdehuesoweb_tcm30-57949.pdf"
+  },
+  "jda-patata": {
+   "title": "Junta de Andalucía, Plagas y enfermedades de la patata",
+   "url": "https://www.juntadeandalucia.es/export/drupaljda/1337161077Plagas_y_enfermedades_de_la_patata.pdf"
+  },
+  "mapa-ficha-339": {
+   "title": "MAPA, Plataforma de conocimiento, Ficha 339: Helicoverpa armigera en tomate",
+   "url": "https://www.mapa.gob.es/ministerio/pags/plataforma_conocimiento/fichas/pdf/fd_339.pdf"
+  },
+  "bsvp-helicoverpa": {
+   "title": "Izquierdo, Solans y Vitalle (1994), Parasitoides y depredadores de Helicoverpa armigera en tomate. Bol. San. Veg. Plagas 20: 521-530",
+   "url": "https://mapa.gob.es/ministerio/pags/Biblioteca/Revistas/pdf_plagas/BSVP-20-02-521-530.pdf"
+  },
+  "vr-tomate-industria": {
+   "title": "Rodríguez Bernabé y Honorio Guisado (2002), Plagas del tomate de industria en Extremadura. Vida Rural 148: 38-40",
+   "url": "https://mapa.gob.es/ministerio/pags/Biblioteca/Revistas/pdf_vrural/Vrural_2002_148_38_40.pdf"
+  },
+  "raif-tomate-2015": {
+   "title": "Junta de Andalucía (RAIF), Tomate industrial: boletín fitosanitario final de la campaña 2015",
+   "url": "https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2023/11/Informe_EspecialInteres_TomateIndustria-2.pdf"
+  },
+  "bsvp-ajo": {
+   "title": "Vares et al. (1987), Algunas enfermedades y plagas del ajo en Cuenca. Bol. San. Veg. Plagas 13: 21-52",
+   "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/revistas/pdf_plagas/BSVP-13-01-021-052.pdf"
+  },
+  "agrocabildo-ceratitis": {
+   "title": "Perera y Melián (2019), La mosca de la fruta. Agrocabildo, Cabildo de Tenerife",
+   "url": "https://www.agrocabildo.org/publica/Publicaciones/frut_671_mosca.pdf"
   }
  },
  "pests": [
@@ -4895,6 +4931,400 @@
     "en": "The MAPA guide gives no biological options for this disease.",
     "src": [
      "mapa-gip-cucurbitaceas"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "potato-tuber-moth",
+   "kind": "pest",
+   "latin": "Phthorimaea operculella",
+   "name": {
+    "es": "Polilla o palomilla de la patata",
+    "en": "Potato tuber moth"
+   },
+   "hosts": [
+    "Potato"
+   ],
+   "hosts_src": [
+    "mapa-gip-patata",
+    "jda-patata"
+   ],
+   "symptoms": {
+    "es": "Las larvas abren galerías en los tubérculos, con excrementos en la piel, y bajan su calidad; el daño se da en campo y en almacén.",
+    "en": "Larvae tunnel into tubers, leaving frass on the skin and lowering quality; damage occurs in the field and in store.",
+    "src": [
+     "jda-patata"
+    ]
+   },
+   "enemies": {
+    "es": "La avispa Apanteles scutellaris parasita las larvas (MAPA), aunque en Andalucía no se han detectado parásitos ni depredadores reseñables.",
+    "en": "The wasp Apanteles scutellaris parasitises the larvae (MAPA), though no significant parasites or predators were found in Andalusia.",
+    "src": [
+     "mapa-gip-patata",
+     "jda-patata"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Plantar semilla no infestada.",
+     "en": "Plant uninfested seed potatoes.",
+     "src": [
+      "mapa-gip-patata"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Sembrar profundo, aporcar bien y mantener el suelo regado y sin hierbas; evitar grietas en el suelo (el riego por aspersión ayuda) y que los tubérculos queden al aire.",
+     "en": "Plant deep, earth up well, keep the soil watered and weed-free; avoid soil cracks (sprinklers help) and exposed tubers.",
+     "src": [
+      "mapa-gip-patata",
+      "jda-patata"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Cosechar pronto: es la medida más eficaz. Retirar del campo la patata el mismo día y dejar los menos tubérculos posible en el terreno.",
+     "en": "Harvest early: the most effective measure. Remove lifted potatoes the same day and leave as few tubers as possible in the ground.",
+     "src": [
+      "jda-patata",
+      "mapa-gip-patata"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Trampas de feromona sexual (tipo delta) para seguir el vuelo de adultos.",
+     "en": "Sex pheromone (delta) traps to monitor adult flight.",
+     "src": [
+      "jda-patata",
+      "mapa-gip-patata"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Si se almacena, desinsectar el almacén y los sacos.",
+     "en": "If storing, disinfest the store and any sacks.",
+     "src": [
+      "mapa-gip-patata"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Fitosanitarios autorizados para ese uso en el Registro del MAPA, alternando modos de acción y priorizando los compatibles con la fauna auxiliar.",
+     "en": "Plant protection products authorised for that use in the Spanish register, rotating modes of action and favouring those compatible with beneficials.",
+     "src": [
+      "mapa-gip-patata",
+      "jda-patata"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Umbral: 10 palomillas por trampa y día si coincide con patata madura en campo. Respetar el plazo de seguridad de los insecticidas.",
+    "en": "Threshold: 10 moths per trap per day when mature potatoes are in the field. Respect insecticide pre-harvest intervals.",
+    "src": [
+     "jda-patata",
+     "mapa-gip-patata"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "helicoverpa",
+   "kind": "pest",
+   "latin": "Helicoverpa armigera",
+   "name": {
+    "es": "Heliotis u oruga del tomate",
+    "en": "Cotton bollworm"
+   },
+   "hosts": [
+    "Tomato",
+    "Sweetcorn,Maize",
+    "Sweet pepper",
+    "Sunflower",
+    "Beet",
+    "Cabbage"
+   ],
+   "hosts_src": [
+    "mapa-ficha-339"
+   ],
+   "symptoms": {
+    "es": "Orificios en los frutos con la larva dentro, y hojas, flores y tallos mordidos; en siembras tardías de tomate puede dañar más del 60 % de los frutos.",
+    "en": "Holes in fruit with the larva inside, and chewed leaves, flowers and stems; late tomato plantings can lose over 60% of fruit.",
+    "src": [
+     "mapa-ficha-339",
+     "bsvp-helicoverpa",
+     "raif-tomate-2015"
+    ]
+   },
+   "enemies": {
+    "es": "Parasitoides de huevos (Trichogramma, sobre todo T. evanescens, y Telenomus), de larvas (Cotesia kazak, Hyposoter didymator) y los míridos Macrolophus y Dicyphus, que comen huevos y larvas pequeñas.",
+    "en": "Egg parasitoids (Trichogramma, mainly T. evanescens, and Telenomus), larval parasitoids (Cotesia kazak, Hyposoter didymator) and the mirids Macrolophus and Dicyphus, which eat eggs and small larvae.",
+    "src": [
+     "bsvp-helicoverpa"
+    ]
+   },
+   "prevention": [],
+   "treatment": [
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Bacillus thuringiensis.",
+     "en": "Bacillus thuringiensis.",
+     "src": [
+      "bsvp-helicoverpa",
+      "vr-tomate-industria"
+     ]
+    },
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Clorantraniliprol y, en segundo lugar, emamectina, las más usadas en el tomate de industria andaluz; tratar sólo cuando la plaga pueda causar pérdidas.",
+     "en": "Chlorantraniliprole and, second, emamectin, the most used in Andalusian processing tomato; spray only when the pest can cause real losses.",
+     "src": [
+      "raif-tomate-2015",
+      "vr-tomate-industria"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Contar frutos atacados en campo: el umbral habitual en tomate de industria es un 2 % de frutos. Los insecticidas de amplio espectro dejan residuos y son incompatibles con el control biológico.",
+    "en": "Count attacked fruit in the field: the usual threshold in processing tomato is 2% of fruit. Broad-spectrum insecticides leave residues and are incompatible with biological control.",
+    "src": [
+     "vr-tomate-industria",
+     "bsvp-helicoverpa"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "medfly",
+   "kind": "pest",
+   "latin": "Ceratitis capitata",
+   "name": {
+    "es": "Mosca mediterránea de la fruta",
+    "en": "Mediterranean fruit fly"
+   },
+   "hosts": [
+    "Citrus fruits",
+    "Peach",
+    "Nectarine",
+    "Fig"
+   ],
+   "hosts_src": [
+    "agrocabildo-ceratitis"
+   ],
+   "symptoms": {
+    "es": "Manchas claras alrededor de la picadura de puesta que se agrandan; la pulpa se ablanda, pardea y se pudre. En frutales de hueso, goma sobre las picaduras.",
+    "en": "Pale spots around the egg-laying puncture that spread; the flesh softens, browns and rots. On stone fruit, gum over the punctures.",
+    "src": [
+     "agrocabildo-ceratitis"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Recoger a menudo la fruta picada caída y la que queda en el árbol o al final de la cosecha, y destruirla.",
+     "en": "Frequently collect and destroy fallen infested fruit and any left on the tree or after harvest.",
+     "src": [
+      "agrocabildo-ceratitis",
+      "mapa-gip-hueso"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Cavar superficialmente alrededor del árbol para exponer las pupas.",
+     "en": "Lightly dig around the tree to expose the pupae.",
+     "src": [
+      "agrocabildo-ceratitis"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Embolsar los frutos (bolsas de papel parafinado), sobre todo en frutales de hueso.",
+     "en": "Bag the fruit (waxed paper bags), above all on stone fruit.",
+     "src": [
+      "agrocabildo-ceratitis",
+      "mapa-gip-hueso"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Captura masiva o «atracción y muerte» con mosqueros cebados, desde el inicio del vuelo (al menos un mes antes del envero) hasta 15 días después de la cosecha: 50-80 trampas/ha con atrayente sólido, 75-120 con líquido.",
+     "en": "Mass trapping or attract-and-kill with baited traps from the start of flight (at least a month before colour change) to 15 days after harvest: 50-80 traps/ha with solid lures, 75-120 with liquid.",
+     "src": [
+      "mapa-gip-hueso",
+      "agrocabildo-ceratitis"
+     ]
+    },
+    {
+     "method": "chemical",
+     "eco": true,
+     "es": "Caolín o azadiractina (neem).",
+     "en": "Kaolin or azadirachtin (neem).",
+     "src": [
+      "agrocabildo-ceratitis"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "El hongo Beauveria bassiana, admitido en agricultura ecológica.",
+     "en": "The fungus Beauveria bassiana, allowed in organic growing.",
+     "src": [
+      "agrocabildo-ceratitis"
+     ]
+    },
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Tratamientos cebo (insecticida con proteína hidrolizada) o a toda la copa con fitosanitarios del Registro; en 2019 figuraban piretroides como deltametrina, lambda-cihalotrina o etofenprox.",
+     "en": "Bait sprays (insecticide with hydrolysed protein) or full-canopy sprays with registered products; in 2019 these included pyrethroids such as deltamethrin, lambda-cyhalothrin or etofenprox.",
+     "src": [
+      "mapa-gip-hueso",
+      "agrocabildo-ceratitis"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Umbral orientativo en frutales de hueso: 1 adulto por mosquero alimenticio y día, o 3-5 por trampa sexual. Revisar las trampas al menos cada semana.",
+    "en": "Guide threshold in stone fruit: 1 adult per food-baited trap per day, or 3-5 per sex trap. Check traps at least weekly.",
+    "src": [
+     "mapa-gip-hueso"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "allium-rust",
+   "kind": "disease",
+   "latin": "Puccinia allii",
+   "name": {
+    "es": "Roya del ajo",
+    "en": "Garlic and leek rust"
+   },
+   "hosts": [
+    "Garlic",
+    "Onion",
+    "Leek",
+    "Shallot",
+    "Chives"
+   ],
+   "hosts_src": [
+    "bsvp-ajo"
+   ],
+   "symptoms": {
+    "es": "Pústulas pequeñas, pulverulentas, de color pardo anaranjado en las hojas; más tarde, placas violeta-negruzcas.",
+    "en": "Small powdery orange-brown pustules on the leaves; later, purplish-black patches.",
+    "src": [
+     "bsvp-ajo"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Evitar plantaciones densas, el exceso de nitrógeno y los suelos pobres en potasio, que la favorecen.",
+     "en": "Avoid dense plantings, excess nitrogen and potassium-poor soils, which favour it.",
+     "src": [
+      "bsvp-ajo"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Fungicidas preventivos del Registro, empezando cuando aparecen las primeras infecciones en Allium cultivados o espontáneos.",
+     "en": "Preventive registered fungicides, starting when the first infections appear on cultivated or wild Allium.",
+     "src": [
+      "bsvp-ajo"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "La fuente es de 1987: las materias activas que cita no se recogen aquí porque pueden no estar ya autorizadas. Consultar el Registro del MAPA.",
+    "en": "The source dates from 1987: the active substances it names are not listed here as they may no longer be authorised. Check the MAPA register.",
+    "src": [
+     "bsvp-ajo"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "white-rot",
+   "kind": "disease",
+   "latin": "Sclerotium cepivorum",
+   "name": {
+    "es": "Podredumbre blanca del ajo y la cebolla",
+    "en": "Allium white rot"
+   },
+   "hosts": [
+    "Garlic",
+    "Onion",
+    "Leek",
+    "Shallot"
+   ],
+   "hosts_src": [
+    "bsvp-ajo"
+   ],
+   "symptoms": {
+    "es": "Las hojas amarillean y mueren desde la punta hacia abajo; en la base y el bulbo, un micelio blanco, abundante y esponjoso.",
+    "en": "Leaves yellow and die back from the tip; a white, fluffy, abundant mycelium on the base and bulb.",
+    "src": [
+     "bsvp-ajo"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "No repetir Allium en la misma parcela; ni siquiera 6-7 años sin ellos asegura la protección.",
+     "en": "Do not repeat Allium on the same plot; even 6-7 years without them does not guarantee protection.",
+     "src": [
+      "bsvp-ajo"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Buen drenaje, simiente sana, no usar agua ni tierra infestadas y eliminar los Allium espontáneos cercanos.",
+     "en": "Good drainage, healthy seed cloves, no infested water or soil, and removal of nearby wild Allium.",
+     "src": [
+      "bsvp-ajo"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Tratar la simiente (espolvoreo o pulverización) con un fungicida autorizado; aplicado al pie de la planta resultó ineficaz y desinfectar el suelo rara vez compensa.",
+     "en": "Treat seed cloves (dust or spray) with an authorised fungicide; application at the plant base proved ineffective and soil fumigation rarely pays.",
+     "src": [
+      "bsvp-ajo"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "La fuente es de 1987: las materias activas que cita no se recogen aquí porque pueden no estar ya autorizadas. Consultar el Registro del MAPA.",
+    "en": "The source dates from 1987: the active substances it names are not listed here as they may no longer be authorised. Check the MAPA register.",
+    "src": [
+     "bsvp-ajo"
     ]
    },
    "links": []
