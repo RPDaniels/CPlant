@@ -78,7 +78,12 @@
       calNeedSite: "El calendario se calcula a partir de las fechas medias de helada de tu sitio. Indícalas arriba (o en la pestaña Sitio).",
       calNeedOther: "Necesitan la otra fecha de helada",
       goSite: "Ir a Sitio", calEmpty: "Añade plantas al ecosistema para ver su calendario.",
-      calKinds: { indoor: "semillero", out: "siembra/plantación", fall: "siembra de otoño", harvest: "primera cosecha" },
+      calKinds: { indoor: "semillero", out: "siembra/plantación", transplant: "trasplante", fall: "siembra de otoño", harvest: "primera cosecha", crop: "cosecha", flower: "floración", frostSrc: "CSU GardenNotes #720, respecto a las heladas del sitio" },
+      calMode: "Calendario", calModes: { months: "por meses (España)", frost: "por heladas del sitio" },
+      calNoteM: {
+        andalucia: "«Andalucía»: calendario para huertos escolares de la Junta de Andalucía (2021). Las fechas son orientativas y, según la fuente, varían con las temperaturas de la zona: en la costa se puede adelantar y en el interior frío hay que retrasar.",
+        es: "«España»: calendario de aromáticas de Plantea, incluido en una guía del CENEAM (MITECO). No indica zona climática.",
+      },
       calOpen: "la fuente sólo da el inicio", calNoData: "Sin datos de calendario en las fuentes", today: "hoy",
       calNote: "Las ventanas salen de las semanas respecto a la helada que da la fuente de cada planta. La primera cosecha suma los días a cosecha (desde el trasplante en las que van en plantón).",
       months: ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
@@ -176,7 +181,12 @@
       calNeedSite: "The calendar is computed from your site's average frost dates. Enter them above (or in the Site tab).",
       calNeedOther: "Need the other frost date",
       goSite: "Go to Site", calEmpty: "Add plants to the ecosystem to see their calendar.",
-      calKinds: { indoor: "start indoors", out: "sow/plant out", fall: "fall sowing", harvest: "first harvest" },
+      calKinds: { indoor: "seedbed", out: "sow/plant out", transplant: "transplant", fall: "fall sowing", harvest: "first harvest", crop: "harvest", flower: "flowering", frostSrc: "CSU GardenNotes #720, relative to the site's frosts" },
+      calMode: "Calendar", calModes: { months: "by month (Spain)", frost: "by the site's frosts" },
+      calNoteM: {
+        andalucia: "“Andalucía”: school garden calendar by the Junta de Andalucía (2021). Dates are indicative and, per the source, vary with local temperatures: earlier on the coast, later in the cold interior.",
+        es: "“España”: herb calendar by Plantea, included in a CENEAM (MITECO) guide. It gives no climate zone.",
+      },
       calOpen: "the source only gives the start", calNoData: "No calendar data in the sources", today: "today",
       calNote: "Windows come from the weeks relative to frost given by each plant's source. First harvest adds days to harvest (from transplant for transplanted crops).",
       months: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
@@ -619,43 +629,56 @@
         app.persist(); app.renderCatalog(); app.renderAll();
       };
       const dateIn = k => el("input", { class: "input small", type: "date", value: toDate(s[k]), onchange: ev => updSite(k, fromDate(ev.target.value)) });
+      // modo: por meses (fuentes españolas) o por las heladas del sitio (CSU, Colorado)
+      const mode = s.calMode || (s.lastFrost || s.firstFrost ? "frost" : "months");
       box.append(el("div", { class: "plan-bar" },
-        el("label", {}, t("lastFrost"), dateIn("lastFrost")),
-        el("label", {}, t("firstFrost"), dateIn("firstFrost"))));
-      if (!s.lastFrost && !s.firstFrost) box.append(el("p", { class: "cal-need" }, t("calNeedSite")));
-      const rows = [], nodata = [], needSite = [];
+        el("label", {}, t("calMode"), el("select", { class: "input small", onchange: ev => updSite("calMode", ev.target.value) },
+          ["months", "frost"].map(m => el("option", { value: m, selected: m === mode }, t("calModes")[m])))),
+        mode === "frost" ? el("label", {}, t("lastFrost"), dateIn("lastFrost")) : null,
+        mode === "frost" ? el("label", {}, t("firstFrost"), dateIn("firstFrost")) : null));
+      if (mode === "frost" && !s.lastFrost && !s.firstFrost) box.append(el("p", { class: "cal-need" }, t("calNeedSite")));
+      const rows = [], nodata = [], needSite = [], used = new Set(), kinds = new Set();
       for (const id of [...state.members].sort(app.byName)) {
-        const c = D.calendar(design().traits, id, s);
-        if (c.windows.length) rows.push([id, c.windows]);
-        else if (c.missing.includes("timing")) nodata.push(id);
+        const c = D.plantCalendar(design(), id, s, mode);
+        if (c.windows.length) {
+          rows.push([id, c]); used.add(c.basis);
+          for (const w of c.windows) kinds.add(w.kind + (w.open ? " open" : ""));
+        } else if (c.missing.includes("timing")) nodata.push(id);
         else needSite.push(id);
       }
-      const legend = el("div", { class: "cal-legend" }, ["indoor", "out", "fall", "harvest"].map(k =>
-        el("span", {}, el("i", { class: `cal-sw ${k}` }), t("calKinds")[k])),
-        el("span", {}, el("i", { class: "cal-sw out open" }), t("calOpen")));
+      const KIND_ORDER = ["indoor", "out", "transplant", "fall", "harvest", "crop", "flower"];
+      const legend = el("div", { class: "cal-legend" },
+        KIND_ORDER.filter(k => [...kinds].some(x => x.split(" ")[0] === k)).map(k =>
+          el("span", {}, el("i", { class: `cal-sw ${k}` }), t("calKinds")[k])),
+        [...kinds].some(k => k.endsWith(" open")) ? el("span", {}, el("i", { class: "cal-sw out open" }), t("calOpen")) : null);
       const months = el("div", { class: "cal-row cal-head" }, el("span", { class: "cal-name" }),
         el("div", { class: "cal-bar" }, t("months").map((m, i) => el("span", { class: "cal-month", style: `left:${(i / 12) * 100}%` }, m))));
       const now = new Date();
       const todayDoy = Math.round((Date.UTC(2025, now.getMonth(), now.getDate()) - Date.UTC(2025, 0, 1)) / 864e5);
       const table = el("div", { class: "cal" }, months);
-      for (const [id, ws] of rows) {
-        const bar = el("div", { class: "cal-bar" });
+      const BASIS = { frost: "CSU", andalucia: "Andalucía", es: "España" };
+      for (const [id, c] of rows) {
+        const ws = c.windows, monthly = c.basis !== "frost";
+        const bar = el("div", { class: "cal-bar" + (monthly ? " lanes" : "") });
         for (let i = 1; i < 12; i++) bar.append(el("i", { class: "cal-grid", style: `left:${(i / 12) * 100}%` }));
         for (const w of ws) {
           for (const [a, b] of wrap(w.from, w.to)) {
-            bar.append(el("span", { class: `cal-win ${w.kind}${w.open ? " open" : ""}`,
+            bar.append(el("span", { class: `cal-win ${w.kind}${w.open ? " open" : ""}${monthly ? " lane-" + KIND_ORDER.indexOf(w.kind) : ""}`,
               style: `left:${(a / 365) * 100}%;width:${Math.max(0.6, ((b - a) / 365) * 100)}%`,
               title: `${t("calKinds")[w.kind]}: ${dayLabel(w.from)} – ${dayLabel(w.to)}${w.open ? ` (${t("calOpen")})` : ""}` }));
           }
         }
         bar.append(el("i", { class: "cal-today", style: `left:${(todayDoy / 365) * 100}%`, title: t("today") }));
+        const srcTitle = c.src ? (model().sources[c.src] || [c.src])[0] : t("calKinds").frostSrc;
         table.append(el("div", { class: "cal-row" },
-          el("button", { type: "button", class: "cal-name link-btn", onclick: () => app.select(id) }, pname(id)), bar));
+          el("button", { type: "button", class: "cal-name link-btn", title: `${pname(id)} · ${srcTitle}${c.note ? ". " + c.note : ""}`, onclick: () => app.select(id) },
+            pname(id), " ", el("span", { class: "cal-basis" + (c.basis === mode || (mode === "months" && c.basis !== "frost") ? "" : " other") }, BASIS[c.basis] || c.basis)), bar));
       }
       if (rows.length) box.append(legend, table);
       if (needSite.length && (s.lastFrost || s.firstFrost)) box.append(el("p", { class: "muted small pad" }, `${t("calNeedOther")}: ${needSite.map(pname).join(", ")}`));
       if (nodata.length) box.append(el("p", { class: "muted small pad" }, `${t("calNoData")}: ${nodata.map(pname).join(", ")}`));
-      box.append(el("p", { class: "muted small pad" }, t("calNote")));
+      if (used.has("frost")) box.append(el("p", { class: "muted small pad" }, t("calNote")));
+      for (const b of ["andalucia", "es"]) if (used.has(b)) box.append(el("p", { class: "muted small pad" }, t("calNoteM")[b]));
     }
     function wrap(a, b) {
       const out = [];

@@ -69,6 +69,7 @@
         context: (dsg && dsg.context) || [],
         pairContext,
         rules: (dsg && dsg.rules) || { minYears: null, notAfter: [], sequence: null },
+        calendars: (dsg && dsg.calendars) || {},
       },
     };
   }
@@ -297,6 +298,63 @@
     if (L != null && pow) plant(L, pow);
     if (F != null && fall) plant(F, fall);
     return { windows: out, missing };
+  }
+
+  // ---------------------------------------------------------------- calendario por meses
+  /** Tipos de ventana del calendario por meses -> tipos que dibuja la interfaz. */
+  const MONTH_KIND = { seedbed: "indoor", direct: "out", transplant: "transplant", harvest: "crop", flower: "flower" };
+  const halfDay = h => Math.round(h * 365 / 24);
+
+  /**
+   * Calendario por meses (quincenas fijas) de una región, sin depender de las heladas.
+   * Devuelve {windows: [{kind, from, to}], src, region, note} en días del año (to puede pasar de 365).
+   */
+  function monthCalendar(dsg, id, region) {
+    const rows = ((dsg.calendars && dsg.calendars[id]) || []).filter(w => w.region === region);
+    const windows = [];
+    for (const w of rows) {
+      const hs = [...w.halves].sort((a, b) => a - b);
+      const runs = [];
+      for (const h of hs) {
+        const last = runs[runs.length - 1];
+        if (last && h === last[1] + 1) last[1] = h; else runs.push([h, h]);
+      }
+      // una ventana que cruza el fin de año (nov-feb) es una sola
+      if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1][1] === 23) {
+        const first = runs.shift();
+        runs[runs.length - 1][1] = first[1] + 24;
+      }
+      for (const [a, b] of runs) windows.push({ kind: MONTH_KIND[w.kind] || w.kind, from: halfDay(a), to: halfDay(b + 1) });
+    }
+    return { windows, src: rows.length ? rows[0].src : null, note: rows.length ? rows[0].note : "", region };
+  }
+
+  /** Regiones con calendario por meses, por orden de preferencia (la primera es el clima mediterráneo andaluz). */
+  const MONTH_REGIONS = ["andalucia", "es"];
+
+  /**
+   * Calendario de una planta según el modo elegido:
+   *  "frost"   semanas respecto a las heladas del sitio (CSU); si la planta no las tiene, por meses
+   *  "months"  por meses (Andalucía y, si no hay, el genérico de España); si no hay, por heladas
+   * Devuelve {windows, basis: "frost" | región, src, missing}.
+   */
+  function plantCalendar(dsg, id, site, mode) {
+    const byFrost = () => {
+      const c = calendar(dsg.traits, id, site);
+      return { windows: c.windows, basis: "frost", src: null, missing: c.missing };
+    };
+    const byMonths = () => {
+      for (const r of MONTH_REGIONS) {
+        const c = monthCalendar(dsg, id, r);
+        if (c.windows.length) return { windows: c.windows, basis: r, src: c.src, note: c.note, missing: [] };
+      }
+      return null;
+    };
+    if (mode === "months") return byMonths() || byFrost();
+    const f = byFrost();
+    if (f.windows.length) return f;
+    // sin ventanas por heladas: si es por falta de datos de la planta, se usa el calendario por meses
+    return (f.missing.includes("timing") && byMonths()) || f;
   }
 
   // ---------------------------------------------------------------- contexto de relaciones
@@ -574,7 +632,7 @@
   const exported = {
     NEW_ID_BASE, TRAIT_FIELDS, emptyEdits, applyEdits, countEdits, nextPlantId, nextTypeId, linkKey,
     exportEdits, importEdits, mergeEdits, parseTrait, formatTrait, val,
-    siteFit, frostFreeDays, zoneNum, calendar, relationContext, analysePlan, rotationCheck, inBed, nextInSequence, layoutFromGraph,
+    siteFit, frostFreeDays, zoneNum, calendar, monthCalendar, plantCalendar, MONTH_REGIONS, relationContext, analysePlan, rotationCheck, inBed, nextInSequence, layoutFromGraph,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = exported;
   else root.CPlantDesign = exported;
