@@ -175,3 +175,50 @@ test("rotación: misma familia, sucesiones prohibidas y efecto sobre el cultivo 
   const far = [{ name: "2022", year: 2022, placements: at(pot) }, { name: "2026", year: 2026, placements: at(tom) }];
   assert.ok(D.rotationCheck(beds, far, 1, { model, design, minYears: 5 }).some(x => x.code === "family"));
 });
+
+test("volcar desde el grafo: respeta marcos y separa a los que se perjudican", () => {
+  const { model, design } = build();
+  const fennel = id("Fennel"), bean = id("Dwarf french bean"), tom = id("Tomato"), basil = id("Basil"), carrot = id("Carrot");
+  // en el grafo, todos muy juntos
+  const nodes = [fennel, bean, tom, basil, carrot].map((plant, i) => ({ plant, x: 100 + i * 3, y: 100 + (i % 2) * 3 }));
+  const opts = { model, design, width: 6, height: 4, beds: [], defaultRange: 1 };
+  const out = D.layoutFromGraph(nodes, opts);
+  assert.strictEqual(out.length, 5);
+  assert.ok(out.every(p => p.x >= 0 && p.x <= 6 && p.y >= 0 && p.y <= 4));
+  const placed = out.map((p, i) => ({ ...p, uid: i + 1 }));
+  const r = D.analysePlan(placed, { model, design, defaultRange: 1 });
+  assert.deepStrictEqual(r.crowded, [], "nadie queda dentro del marco de otro");
+  assert.ok(!r.conflicts.length, "el hinojo queda a más de la vecindad de la judía");
+  // es reproducible
+  assert.deepStrictEqual(D.layoutFromGraph(nodes, opts), out);
+  // con bancales, todas las plantas caen dentro de alguno
+  const beds = [{ id: "a", x: 0.5, y: 0.5, w: 1.2, h: 3 }, { id: "b", x: 3, y: 0.5, w: 1.2, h: 3 }];
+  const inBeds = D.layoutFromGraph(nodes, { ...opts, beds });
+  assert.ok(inBeds.every(p => beds.some(b => D.inBed(b, p))));
+  // la forma del grafo se conserva: lo que estaba a la izquierda sigue a la izquierda
+  const wide = D.layoutFromGraph([{ plant: tom, x: 0, y: 0 }, { plant: carrot, x: 500, y: 0 }], opts);
+  assert.ok(wide[0].x < wide[1].x);
+});
+
+test("calendario por meses: Andalucía primero, genérico después y heladas si no hay meses", () => {
+  const { design } = build();
+  const garlic = id("Garlic"), basil = id("Basil"), tom = id("Tomato"), kale = id("Kale");
+  // ajo (Junta): siembra directa de la 2ª quincena de noviembre a la 1ª de enero, cruzando el año
+  const g = D.monthCalendar(design, garlic, "andalucia");
+  const sow = g.windows.find(w => w.kind === "out");
+  assert.deepStrictEqual([sow.from, sow.to], [Math.round(21 * 365 / 24), Math.round(25 * 365 / 24)]);
+  assert.strictEqual(g.src, "junta-huerto-2021");
+  // la albahaca no está en la Junta: se usa el genérico
+  assert.strictEqual(D.plantCalendar(design, basil, {}, "months").basis, "es");
+  // por heladas, el tomate usa CSU si el sitio tiene fechas…
+  assert.strictEqual(D.plantCalendar(design, tom, { lastFrost: "03-01" }, "frost").basis, "frost");
+  // …y por meses usa la Junta
+  assert.strictEqual(D.plantCalendar(design, tom, {}, "months").basis, "andalucia");
+  // el ajo no tiene datos de CSU: en modo heladas cae al calendario por meses
+  assert.strictEqual(D.plantCalendar(design, garlic, { lastFrost: "03-01" }, "frost").basis, "andalucia");
+  // sin datos en ninguna fuente
+  const k = D.plantCalendar(design, kale, {}, "months");
+  assert.ok(!k.windows.length && k.missing.includes("timing"));
+  // todas las ventanas de calendario llevan una fuente definida
+  for (const ws of Object.values(design.calendars)) for (const w of ws) assert.ok(dsg.sources[w.src], w.src);
+});

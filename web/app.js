@@ -24,6 +24,8 @@
   const T = {
     es: {
       tagline: "Diseña ecosistemas de plantas compañeras",
+      disclaimer: "Aviso: CPlant es una herramienta orientativa y se usa por cuenta y riesgo del usuario. Sus datos salen de fuentes publicadas que pueden tener errores o no valer para tu clima y tu suelo, y muchas relaciones entre plantas son tradicionales y no están comprobadas. Contrasta la información antes de plantar. No la uses para decidir si una planta es comestible, medicinal o tóxica.",
+      disclaimerOk: "Entendido",
       catalog: "Catálogo", search: "Buscar planta…", all: "Todas",
       ecosystem: "Ecosistema", relayout: "Reordenar", clear: "Vaciar",
       emptyEco: "Añade plantas con el botón + del catálogo para ver sus relaciones.",
@@ -56,6 +58,8 @@
     },
     en: {
       tagline: "Design companion-plant ecosystems",
+      disclaimer: "Notice: CPlant is a guidance tool and you use it at your own risk. Its data comes from published sources that may contain errors or not suit your climate and soil, and many plant relations are traditional and unproven. Check the information before planting. Do not use it to decide whether a plant is edible, medicinal or toxic.",
+      disclaimerOk: "Got it",
       catalog: "Catalog", search: "Search plant…", all: "All",
       ecosystem: "Ecosystem", relayout: "Re-layout", clear: "Clear",
       emptyEco: "Add plants with the + button in the catalog to see how they relate.",
@@ -750,7 +754,12 @@
       }
     }
 
-    return { update, relayout, highlight };
+    /** Posiciones actuales del grafo, para volcarlas al plano. */
+    function positions() {
+      return state.members.filter(id => pos.has(id)).map(id => ({ plant: id, x: pos.get(id).x, y: pos.get(id).y }));
+    }
+
+    return { update, relayout, highlight, positions };
   })();
 
   // ---------------------------------------------------------------- render general
@@ -793,6 +802,7 @@
     get model() { return model; }, get design() { return design; }, get edits() { return edits; },
     T, state, t, name, el, img, imgSrc, flash, select, toggleMember, isMember, byName, groupLabel, GROUPS, desc, provenance,
     persist, renderAll, renderSide, renderCatalog, normPlan, PLACEHOLDER,
+    graphPositions: () => graph.positions(),
     /** Aplica un cambio a las ediciones, rehace el modelo y repinta. */
     commitEdits(fn) {
       fn(edits);
@@ -844,6 +854,16 @@
 
   model.setMinConfidence(state.minConf);
   applyI18n();
+  (function disclaimer() {
+    const KEY = "cplant.disclaimer.v1", box = $("#disclaimer");
+    let seen = false;
+    try { seen = localStorage.getItem(KEY) === "1"; } catch (e) { /* sin almacenamiento */ }
+    box.hidden = seen;
+    $("#disclaimer-ok").addEventListener("click", () => {
+      box.hidden = true;
+      try { localStorage.setItem(KEY, "1"); } catch (e) { /* sin almacenamiento */ }
+    });
+  })();
   renderGroups();
   renderConfFilter();
   renderAll();

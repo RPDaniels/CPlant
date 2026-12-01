@@ -228,11 +228,11 @@ a.src { text-decoration: underline; text-underline-offset: 2px; }
 .conf-filter select { flex: none; max-width: 220px; }
 
 /* ---------- herramienta de diseño ---------- */
-:root { --indoor: #7b5ea7; --fall: #1f8a8a; --harvest: #c27c0e; --ground: #efe9da; --bed: #d9c9a6; --bed-line: #a8916a; }
+:root { --indoor: #7b5ea7; --fall: #1f8a8a; --harvest: #c27c0e; --flower: #c2457a; --ground: #efe9da; --bed: #d9c9a6; --bed-line: #a8916a; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --indoor: #b59ae0; --fall: #5cc4c4; --harvest: #e9a948; --ground: #262b22; --bed: #4a4232; --bed-line: #7d6c4c; }
+  :root:not([data-theme="light"]) { --indoor: #b59ae0; --fall: #5cc4c4; --harvest: #e9a948; --flower: #e889b0; --ground: #262b22; --bed: #4a4232; --bed-line: #7d6c4c; }
 }
-:root[data-theme="dark"] { --indoor: #b59ae0; --fall: #5cc4c4; --harvest: #e9a948; --ground: #262b22; --bed: #4a4232; --bed-line: #7d6c4c; }
+:root[data-theme="dark"] { --indoor: #b59ae0; --fall: #5cc4c4; --harvest: #e9a948; --flower: #e889b0; --ground: #262b22; --bed: #4a4232; --bed-line: #7d6c4c; }
 .small { font-size: 12px; }
 .pad { padding: 8px 4px; margin: 0; }
 .spacer { flex: 1; }
@@ -252,9 +252,10 @@ a.src { text-decoration: underline; text-underline-offset: 2px; }
 /* ficha y editor */
 .traits { margin-top: 6px; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
-.trait-list { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0; font-size: 13px; }
-.trait-list dt { color: var(--muted); }
-.trait-list dd { margin: 0; }
+.trait-list { display: grid; grid-template-columns: minmax(5em, 9.5em) minmax(0, 1fr); gap: 2px 10px; margin: 0; font-size: 13px; }
+.trait-list dt { color: var(--muted); line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; }
+.trait-list dd { margin: 0; min-width: 0; }
+.trait-list dd .src { white-space: nowrap; }
 .fit-line { margin: 6px 0; padding: 4px 8px; border-radius: 6px; background: var(--surface-2); font-size: 13px; }
 .fit-line.fit-ok { background: var(--good-bg); } .fit-line.fit-bad { background: var(--bad-bg); } .fit-line.fit-warn { background: var(--mixed-bg); }
 .editor { display: flex; flex-direction: column; gap: 6px; }
@@ -279,7 +280,7 @@ a.src { text-decoration: underline; text-underline-offset: 2px; }
 
 /* calendario */
 .cal { display: flex; flex-direction: column; gap: 3px; }
-.cal-row { display: grid; grid-template-columns: 120px 1fr; gap: 8px; align-items: center; }
+.cal-row { display: grid; grid-template-columns: 140px 1fr; gap: 8px; align-items: center; }
 .cal-name { font-size: 12.5px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-bar { position: relative; height: 18px; background: var(--surface-2); border-radius: 4px; }
 .cal-head .cal-bar { background: none; height: 16px; }
@@ -356,3 +357,25 @@ svg.plan { width: 100%; height: auto; max-height: 62vh; display: block; touch-ac
 }
 .badge.conv { background: var(--mixed-bg); color: var(--mixed); }
 .badge.ghost { background: var(--surface-2); color: var(--muted); font-weight: 400; }
+
+/* aviso de uso */
+.disclaimer {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 10px 16px 0; padding: 10px 14px; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 8px; background: var(--surface);
+}
+.disclaimer[hidden] { display: none; }
+.disclaimer p { margin: 0; flex: 1 1 260px; font-size: 14px; }
+.site-foot { padding: 8px 16px 20px; color: var(--muted); font-size: 12px; }
+.site-foot p { margin: 0; max-width: 90ch; }
+.cal-need { margin: 6px 0 10px; padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 6px; }
+.cal-win.transplant, .cal-sw.transplant { background: var(--fall); }
+.cal-win.crop, .cal-sw.crop { background: var(--harvest); }
+.cal-win.flower, .cal-sw.flower { background: var(--flower); }
+/* por meses: cada tipo en su carril, porque se solapan (semillero, trasplante y cosecha a la vez) */
+.cal-bar.lanes { height: 26px; }
+.cal-bar.lanes .cal-win { height: 4px; top: auto; border-radius: 2px; }
+.cal-bar.lanes .lane-0 { top: 2px; } .cal-bar.lanes .lane-1 { top: 7px; } .cal-bar.lanes .lane-2 { top: 12px; }
+.cal-bar.lanes .lane-5 { top: 17px; } .cal-bar.lanes .lane-6 { top: 22px; }
+.cal-basis { display: block; font-size: 10.5px; line-height: 1.1; color: var(--muted); }
+.cal-basis.other { font-style: italic; }

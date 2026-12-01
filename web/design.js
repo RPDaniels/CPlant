@@ -69,6 +69,7 @@
         context: (dsg && dsg.context) || [],
         pairContext,
         rules: (dsg && dsg.rules) || { minYears: null, notAfter: [], sequence: null },
+        calendars: (dsg && dsg.calendars) || {},
       },
     };
   }
@@ -299,6 +300,63 @@
     return { windows: out, missing };
   }
 
+  // ---------------------------------------------------------------- calendario por meses
+  /** Tipos de ventana del calendario por meses -> tipos que dibuja la interfaz. */
+  const MONTH_KIND = { seedbed: "indoor", direct: "out", transplant: "transplant", harvest: "crop", flower: "flower" };
+  const halfDay = h => Math.round(h * 365 / 24);
+
+  /**
+   * Calendario por meses (quincenas fijas) de una región, sin depender de las heladas.
+   * Devuelve {windows: [{kind, from, to}], src, region, note} en días del año (to puede pasar de 365).
+   */
+  function monthCalendar(dsg, id, region) {
+    const rows = ((dsg.calendars && dsg.calendars[id]) || []).filter(w => w.region === region);
+    const windows = [];
+    for (const w of rows) {
+      const hs = [...w.halves].sort((a, b) => a - b);
+      const runs = [];
+      for (const h of hs) {
+        const last = runs[runs.length - 1];
+        if (last && h === last[1] + 1) last[1] = h; else runs.push([h, h]);
+      }
+      // una ventana que cruza el fin de año (nov-feb) es una sola
+      if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1][1] === 23) {
+        const first = runs.shift();
+        runs[runs.length - 1][1] = first[1] + 24;
+      }
+      for (const [a, b] of runs) windows.push({ kind: MONTH_KIND[w.kind] || w.kind, from: halfDay(a), to: halfDay(b + 1) });
+    }
+    return { windows, src: rows.length ? rows[0].src : null, note: rows.length ? rows[0].note : "", region };
+  }
+
+  /** Regiones con calendario por meses, por orden de preferencia (la primera es el clima mediterráneo andaluz). */
+  const MONTH_REGIONS = ["andalucia", "es"];
+
+  /**
+   * Calendario de una planta según el modo elegido:
+   *  "frost"   semanas respecto a las heladas del sitio (CSU); si la planta no las tiene, por meses
+   *  "months"  por meses (Andalucía y, si no hay, el genérico de España); si no hay, por heladas
+   * Devuelve {windows, basis: "frost" | región, src, missing}.
+   */
+  function plantCalendar(dsg, id, site, mode) {
+    const byFrost = () => {
+      const c = calendar(dsg.traits, id, site);
+      return { windows: c.windows, basis: "frost", src: null, missing: c.missing };
+    };
+    const byMonths = () => {
+      for (const r of MONTH_REGIONS) {
+        const c = monthCalendar(dsg, id, r);
+        if (c.windows.length) return { windows: c.windows, basis: r, src: c.src, note: c.note, missing: [] };
+      }
+      return null;
+    };
+    if (mode === "months") return byMonths() || byFrost();
+    const f = byFrost();
+    if (f.windows.length) return f;
+    // sin ventanas por heladas: si es por falta de datos de la planta, se usa el calendario por meses
+    return (f.missing.includes("timing") && byMonths()) || f;
+  }
+
   // ---------------------------------------------------------------- contexto de relaciones
   /**
    * Distancia y momento de una relación (no binaria):
@@ -368,6 +426,141 @@
     }
     return { conflicts, benefits, crowded, nearRisk };
   }
+
+  /**
+   * Vuelca la disposición del grafo al plano.
+   *  nodes: [{plant, x, y}] posiciones del grafo (en píxeles; sólo importa la forma)
+   *  opts:  {model, design, width, height, beds, defaultRange, iterations}
+   * Escala la forma del grafo al terreno (o a los bancales, si los hay), sin esparcirla más de lo
+ * necesario, y la relaja:
+   *  - dos plantas no quedan más cerca que la media de sus marcos;
+   *  - las que se perjudican se separan hasta la distancia a la que actúa la relación
+   *    (la documentada o, si no la hay, la de vecindad), si cabe en el terreno;
+   *  - las que se benefician se acercan hasta su marco, sin pasar de él;
+   *  - un muelle suave mantiene cada planta cerca de donde la dejó el grafo;
+ *  - un árbol cuyo marco no cabe en ningún bancal se queda fuera de ellos.
+   * Devuelve [{plant, x, y}] en metros (redondeado a cm). No garantiza que no quede
+   * ningún aviso: si no cabe, analysePlan lo dirá.
+   */
+  function layoutFromGraph(nodes, opts) {
+    const { model, design, width: W, height: H, defaultRange = 1 } = opts;
+    const beds = (opts.beds || []).filter(b => b.w > 0 && b.h > 0);
+    const n = nodes.length;
+    if (!n) return [];
+    const traits = design.traits;
+    const DEF = 0.3;   // marco supuesto cuando la planta no lo tiene (el mismo círculo que dibuja el plano)
+    const spacing = id => { const s = val(traits, id, "spacing_cm") || val(traits, id, "size_cm"); return s && s[0] != null ? s[0] / 100 : DEF; };
+    const sp = nodes.map(p => spacing(p.plant));
+    const diag = Math.hypot(W, H);
+
+    // distancia mínima y preferida por par
+    const minD = [], pref = [], marco = [];
+    for (let i = 0; i < n; i++) {
+      minD.push(new Array(n).fill(0)); pref.push(new Array(n).fill(null)); marco.push(new Array(n).fill(0));
+    }
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const a = nodes[i].plant, b = nodes[j].plant;
+        let m = (sp[i] + sp[j]) / 2, harm = 0, good = false;
+        if (a !== b) {
+          for (const [x, y] of [[a, b], [b, a]]) {
+            for (const l of model.affectedBy.get(x) || []) {
+              if (l.b !== y) continue;
+              const ctx = relationContext(design, model.types, l);
+              if (ctx.timing === "next") continue;
+              const range = ctx.range != null ? ctx.range : defaultRange;
+              if (l.s < 0) harm = Math.max(harm, range);
+              else {
+                good = true;
+                if (ctx.nearSign != null && Math.sign(ctx.nearSign) < 0 && ctx.near != null) m = Math.max(m, ctx.near);
+              }
+            }
+          }
+        }
+        // una distancia de efecto mayor que el terreno no se puede cumplir: se separan todo lo posible
+        if (harm) m = Math.max(m, Math.min(harm + 0.05, diag * 0.9));
+        minD[i][j] = minD[j][i] = m + 0.01;   // 1 cm de holgura para que el redondeo no deje un aviso
+        // un marco que no cabe holgado en el terreno (un árbol en un huerto pequeño) también empuja suave
+        const mk = (sp[i] + sp[j]) / 2;
+        marco[i][j] = marco[j][i] = mk <= Math.min(W, H) / 2 ? mk : 0;
+        if (good && !harm) pref[i][j] = pref[j][i] = m;
+      }
+    }
+
+    // zona de destino: los bancales o el terreno entero
+    const margin = Math.min(Math.max(...sp) / 2, W / 4, H / 4);
+    const area = beds.length
+      ? { x0: Math.min(...beds.map(b => b.x)), y0: Math.min(...beds.map(b => b.y)), x1: Math.max(...beds.map(b => b.x + b.w)), y1: Math.max(...beds.map(b => b.y + b.h)) }
+      : { x0: margin, y0: margin, x1: W - margin, y1: H - margin };
+    const gx = nodes.map(p => p.x), gy = nodes.map(p => p.y);
+    const minX = Math.min(...gx), minY = Math.min(...gy);
+    const spanX = Math.max(...gx) - minX || 1, spanY = Math.max(...gy) - minY || 1;
+    // la escala del grafo no es métrica: se encoge hasta que la distancia típica entre vecinas del grafo
+    // sea la de vecindad (o el marco, si es mayor), sin pasar del tamaño de la zona
+    const nn = nodes.map((p, i) => Math.min(...nodes.map((q, j) => (i === j ? Infinity : Math.hypot(p.x - q.x, p.y - q.y))))).sort((a, b) => a - b);
+    const medNN = n > 1 ? nn[Math.floor((n - 1) / 2)] : 0;
+    const target = Math.max(defaultRange, [...sp].sort((a, b) => a - b)[Math.floor((n - 1) / 2)]);
+    const kFit = Math.min((area.x1 - area.x0) / spanX, (area.y1 - area.y0) / spanY);
+    const k = medNN > 0 ? Math.min(kFit, target / medNN) : kFit;
+    const offX = area.x0 + ((area.x1 - area.x0) - spanX * k) / 2, offY = area.y0 + ((area.y1 - area.y0) - spanY * k) / 2;
+    const home = nodes.map((p, i) => n === 1
+      ? { x: (area.x0 + area.x1) / 2, y: (area.y0 + area.y1) / 2 }
+      : { x: offX + (p.x - minX) * k, y: offY + (p.y - minY) * k });
+    const P = home.map(h => ({ ...h }));
+
+    // cada planta, dentro del bancal más cercano o del terreno
+    // un árbol cuyo marco no cabe en ningún bancal no se mete en ellos: queda en el terreno
+    const bigBed = Math.max(0, ...beds.map(b => Math.max(b.w, b.h)));
+    const constrain = (p, r, i) => {
+      if (beds.length && sp[i] <= bigBed) {
+        let best = null, bd = Infinity;
+        for (const b of beds) {
+          const rx = Math.min(r, b.w / 2), ry = Math.min(r, b.h / 2);
+          const x = clampN(p.x, b.x + rx, b.x + b.w - rx), y = clampN(p.y, b.y + ry, b.y + b.h - ry);
+          const d = Math.hypot(x - p.x, y - p.y);
+          if (d < bd) { bd = d; best = { x, y }; }
+        }
+        p.x = best.x; p.y = best.y;
+      } else {
+        const rx = Math.min(r, W / 2), ry = Math.min(r, H / 2);
+        p.x = clampN(p.x, rx, W - rx); p.y = clampN(p.y, ry, H - ry);
+      }
+    };
+    const rad = sp.map(v => Math.min(v / 2, 0.5));   // un árbol puede quedar junto al borde
+    P.forEach((p, i) => constrain(p, rad[i], i));
+
+    const iters = opts.iterations || 400;
+    for (let it = 0; it < iters; it++) {
+      const cool = 1 - it / iters;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          const a = P[i], b = P[j];
+          let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+          if (d < 1e-6) {   // coincidentes: se separan en una dirección fija (resultado reproducible)
+            const ang = (i * 7 + j * 13) % 360 * Math.PI / 180;
+            dx = Math.cos(ang) * 1e-3; dy = Math.sin(ang) * 1e-3; d = 1e-3;
+          }
+          let move = 0;
+          // el marco manda; la distancia de efecto empuja más suave, para que una relación que no cabe
+          // en el terreno (el nogal) no amontone al resto en una esquina
+          if (d < marco[i][j]) move = (d - minD[i][j]) / 2;
+          else if (d < minD[i][j]) move = (d - minD[i][j]) * 0.1;
+          else if (pref[i][j] != null && d > pref[i][j]) move = (d - pref[i][j]) * 0.05 * cool;   // se atraen
+          if (!move) continue;
+          const ux = dx / d, uy = dy / d;
+          a.x += ux * move; a.y += uy * move; b.x -= ux * move; b.y -= uy * move;
+        }
+      }
+      for (let i = 0; i < n; i++) {
+        P[i].x += (home[i].x - P[i].x) * 0.02 * cool;
+        P[i].y += (home[i].y - P[i].y) * 0.02 * cool;
+        constrain(P[i], rad[i], i);
+      }
+    }
+    const r2 = v => Math.round(v * 100) / 100;
+    return nodes.map((p, i) => ({ plant: p.plant, x: r2(P[i].x), y: r2(P[i].y) }));
+  }
+  const clampN = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v)));
 
   /** ¿Está el punto dentro del bancal? */
   const inBed = (b, p) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h;
@@ -439,7 +632,7 @@
   const exported = {
     NEW_ID_BASE, TRAIT_FIELDS, emptyEdits, applyEdits, countEdits, nextPlantId, nextTypeId, linkKey,
     exportEdits, importEdits, mergeEdits, parseTrait, formatTrait, val,
-    siteFit, frostFreeDays, zoneNum, calendar, relationContext, analysePlan, rotationCheck, inBed, nextInSequence,
+    siteFit, frostFreeDays, zoneNum, calendar, monthCalendar, plantCalendar, MONTH_REGIONS, relationContext, analysePlan, rotationCheck, inBed, nextInSequence, layoutFromGraph,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = exported;
   else root.CPlantDesign = exported;

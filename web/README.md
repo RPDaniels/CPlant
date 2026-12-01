@@ -15,8 +15,13 @@ Versión web de CPlant: funciona en cualquier navegador (también en el móvil),
 - **Editar el catálogo**: crear, modificar y borrar plantas y relaciones desde la ficha (*Editar planta*, *Nueva planta*). Los cambios se guardan en el navegador encima del catálogo original y no tocan `data/cplant.js`. La pestaña *Cambios* los resume, los exporta e importa en JSON y los descarta. `tools/apply_web_edits.py` los pasa a la BD de SQLite y a los CSV de `data/`, para que la versión de escritorio también los vea.
 - **Ficha de nicho** de cada planta: insolación, textura del suelo, humedad y riego, drenaje, pH y zonas USDA en rangos, más familia, ciclo, exigencia, tolerancia a la helada, marco y calendario. Cada dato lleva su fuente, y un dato que falta se deja vacío.
 - **Sitio**: fechas medias de helada, zona USDA, sol, suelo, humedad, drenaje y pH del terreno. Con *Sólo plantas aptas para el sitio* el catálogo y las recomendaciones ocultan lo que no encaja. Una planta sin datos nunca se excluye.
-- **Calendario**: semillero, siembra o plantación, siembra de otoño y primera cosecha de cada planta del ecosistema, calculados a partir de las fechas de helada del sitio.
+- **Calendario**, en dos modos que se eligen en la propia vista:
+  - *por meses (España)*: semillero, siembra, trasplante, cosecha y floración en quincenas fijas. Usa el calendario de huertos escolares de la Junta de Andalucía (2021) para 28 hortalizas y, para las aromáticas que no están en él, el de Plantea (sin zona climática).
+  - *por heladas del sitio*: semanas respecto a las fechas de helada (CSU, Colorado). Las plantas sin esos datos pasan al calendario por meses.
+  Cada fila indica de qué fuente sale.
 - **Plano** en metros con bancales y temporadas. Avisa de los vecinos que se perjudican según la distancia a la que actúa cada relación (o una *distancia de vecindad* que fijas tú si la relación no la tiene), de las plantas más juntas que su marco y de los problemas de rotación entre temporadas: misma familia antes de tiempo, sucesiones desaconsejadas y efectos sobre el cultivo siguiente.
+  - **Volcar desde el grafo** coloca una planta de cada especie del ecosistema siguiendo la forma del grafo, dentro de los bancales si los hay. Respeta los marcos y separa las que se perjudican hasta la distancia a la que actúa la relación, si cabe. Sustituye lo que haya en la temporada y se puede deshacer. Después se ajusta a mano.
+- **Aviso de uso**: la app muestra al entrar, y siempre en el pie, que se usa por cuenta y riesgo del usuario.
 - **Relaciones no binarias**: cada relación puede llevar la distancia a la que actúa, una distancia por debajo de la cual cambia de signo y el momento en que actúa (mientras conviven, sobre el cultivo siguiente o las dos cosas).
 
 ## Uso
@@ -47,6 +52,7 @@ Están en CSV en `data/` (raíz del repositorio), un dato por fila y cada uno co
 | Fichero | Contenido |
 |---|---|
 | `plant_traits.csv` | rasgos de cada planta (`plant,field,value,source,note`) |
+| `plant_calendar.csv` | calendario por meses y región (`plant,region,kind,months,source,note`; quincenas como `sep1-oct2`). Se genera con `tools/calendarios/a_csv.py` desde `data/fuentes/junta_huerto_2021.json` y `plantea_aromaticas.json`, leídos de los PDF con los scripts de `tools/calendarios/` |
 | `relation_context.csv` | distancia y momento de las relaciones, por planta, por par o por motivo |
 | `rotation_rules.csv` | años entre cultivos de la misma familia, sucesiones desaconsejadas, secuencia por exigencia |
 | `design_sources.csv` | fuentes citadas |
