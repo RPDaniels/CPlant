@@ -8,6 +8,7 @@ la fuente de cada dato:
   data/plant_traits.csv      plant,field,value,source,note   (un dato por fila)
   data/relation_context.csv  distancia y momento en que actúa una relación
   data/rotation_rules.csv    reglas de rotación
+  data/plant_calendar.csv    calendario por meses (quincenas) por región: plant,region,kind,months,source,note
   data/design_sources.csv    fuentes citadas por los tres anteriores
 
 Las plantas se identifican por su nombre inglés (ND_NAME), que se traduce al id
@@ -92,6 +93,26 @@ def read_csv(name):
         return list(csv.DictReader(f))
 
 
+MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+CAL_KINDS = {"direct", "seedbed", "transplant", "harvest", "flower"}
+
+
+def parse_months(raw):
+    """«sep1-oct2;ago1» -> quincenas 0..23 (0 = primera de enero)."""
+    def half(t):
+        t = t.strip()
+        if len(t) != 4 or t[:3] not in MESES or t[3] not in "12":
+            raise ValueError(f"quincena no válida {t!r} (se escribe como «sep1»)")
+        return MESES.index(t[:3]) * 2 + int(t[3]) - 1
+    out = set()
+    for seg in raw.split(";"):
+        a, _, b = seg.partition("-")
+        a = half(a); b = half(b) if b else a
+        n = (b - a) % 24
+        out |= {(a + i) % 24 for i in range(n + 1)}
+    return sorted(out)
+
+
 def num_or_none(s):
     s = (s or "").strip()
     return float(s) if s else None
@@ -120,6 +141,22 @@ def main():
         if not src:
             errors.append(f"plant_traits.csv:{i}: falta la fuente"); continue
         traits.setdefault(ids[plant], {})[field] = [value, src, r.get("note", "")]
+
+    calendars = {}
+    for i, r in enumerate(read_csv("plant_calendar.csv"), 2):
+        plant = r["plant"]
+        if plant not in ids:
+            errors.append(f"plant_calendar.csv:{i}: planta desconocida {plant!r}"); continue
+        if r["kind"] not in CAL_KINDS:
+            errors.append(f"plant_calendar.csv:{i}: tipo desconocido {r['kind']!r}"); continue
+        if not r["source"]:
+            errors.append(f"plant_calendar.csv:{i}: falta la fuente"); continue
+        try:
+            halves = parse_months(r["months"])
+        except ValueError as e:
+            errors.append(f"plant_calendar.csv:{i}: {e}"); continue
+        calendars.setdefault(ids[plant], []).append(
+            {"region": r["region"], "kind": r["kind"], "halves": halves, "src": r["source"], "note": r["note"]})
 
     context = []
     for i, r in enumerate(read_csv("relation_context.csv"), 2):
@@ -150,6 +187,7 @@ def main():
             rules["sequence"] = {"value": r["value"].split(">"), **entry}
 
     used = {t[1] for p in traits.values() for t in p.values()} | {c["src"] for c in context}
+    used |= {w["src"] for ws in calendars.values() for w in ws}
     used |= {r["src"] for r in rules["notAfter"]} | {x["src"] for x in (rules["minYears"], rules["sequence"]) if x}
     # las fuentes de las relaciones (umn, wikipedia…) están en la BD y llegan por cplant.js
     db_sources = {k for (k,) in sqlite3.connect(args.db).execute("SELECT SR_KEY FROM SOURCE")} \
@@ -165,11 +203,12 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         f.write("// Generado por web/tools/export_design_data.py desde data/*.csv. No editar a mano.\n")
         f.write("window.CPLANT_DESIGN = ")
-        json.dump({"traits": traits, "context": context, "rules": rules, "sources": sources},
+        json.dump({"traits": traits, "context": context, "rules": rules, "sources": sources, "calendars": calendars},
                   f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
     n = sum(len(v) for v in traits.values())
-    print(f"{n} datos de {len(traits)} plantas, {len(context)} reglas de contexto -> {out}")
+    print(f"{n} datos de {len(traits)} plantas, {len(context)} reglas de contexto, "
+          f"calendario por meses de {len(calendars)} plantas -> {out}")
 
 
 if __name__ == "__main__":

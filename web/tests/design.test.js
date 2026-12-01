@@ -199,3 +199,26 @@ test("volcar desde el grafo: respeta marcos y separa a los que se perjudican", (
   const wide = D.layoutFromGraph([{ plant: tom, x: 0, y: 0 }, { plant: carrot, x: 500, y: 0 }], opts);
   assert.ok(wide[0].x < wide[1].x);
 });
+
+test("calendario por meses: Andalucía primero, genérico después y heladas si no hay meses", () => {
+  const { design } = build();
+  const garlic = id("Garlic"), basil = id("Basil"), tom = id("Tomato"), kale = id("Kale");
+  // ajo (Junta): siembra directa de la 2ª quincena de noviembre a la 1ª de enero, cruzando el año
+  const g = D.monthCalendar(design, garlic, "andalucia");
+  const sow = g.windows.find(w => w.kind === "out");
+  assert.deepStrictEqual([sow.from, sow.to], [Math.round(21 * 365 / 24), Math.round(25 * 365 / 24)]);
+  assert.strictEqual(g.src, "junta-huerto-2021");
+  // la albahaca no está en la Junta: se usa el genérico
+  assert.strictEqual(D.plantCalendar(design, basil, {}, "months").basis, "es");
+  // por heladas, el tomate usa CSU si el sitio tiene fechas…
+  assert.strictEqual(D.plantCalendar(design, tom, { lastFrost: "03-01" }, "frost").basis, "frost");
+  // …y por meses usa la Junta
+  assert.strictEqual(D.plantCalendar(design, tom, {}, "months").basis, "andalucia");
+  // el ajo no tiene datos de CSU: en modo heladas cae al calendario por meses
+  assert.strictEqual(D.plantCalendar(design, garlic, { lastFrost: "03-01" }, "frost").basis, "andalucia");
+  // sin datos en ninguna fuente
+  const k = D.plantCalendar(design, kale, {}, "months");
+  assert.ok(!k.windows.length && k.missing.includes("timing"));
+  // todas las ventanas de calendario llevan una fuente definida
+  for (const ws of Object.values(design.calendars)) for (const w of ws) assert.ok(dsg.sources[w.src], w.src);
+});
