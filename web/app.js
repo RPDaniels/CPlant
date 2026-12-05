@@ -202,7 +202,9 @@
   /** Miniatura; las plantas creadas en la web no tienen imagen y muestran su inicial. */
   const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#9bb58a"/><path d="M32 50V26M32 34c-8 0-12-6-12-12 8 0 12 5 12 12zm0-4c0-8 5-13 13-13 0 8-5 13-13 13z" stroke="#fff" stroke-width="3" fill="none"/></svg>');
-  const imgSrc = id => (id >= D.NEW_ID_BASE ? PLACEHOLDER : `img/${id}.webp`);
+  // En el HTML único (tools/build_single_html.py) las miniaturas van incrustadas en window.CPLANT_IMG.
+  const imgSrc = id => (id >= D.NEW_ID_BASE ? PLACEHOLDER
+    : (window.CPLANT_IMG && window.CPLANT_IMG[id]) || `img/${id}.webp`);
   const img = (id, cls) => el("img", { src: imgSrc(id), alt: "", class: cls, loading: "lazy", decoding: "async",
     onerror: ev => { ev.target.src = PLACEHOLDER; } });
 
