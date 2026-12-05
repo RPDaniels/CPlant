@@ -1334,3 +1334,23 @@ Common vetch,soil,clay;loam,fao-ecocrop,«Soil texture optimal»; ficha de Vicia
 Common vetch,drainage,good,fao-ecocrop,«Soil drainage optimal: well»; ficha de Vicia sativa ssp. sativa; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238003
 Common vetch,life_cycle,annual,fao-ecocrop,«Life span/life form»; ficha de Vicia sativa ssp. sativa; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238003
 Common vetch,harvest_days,80..170,fao-ecocrop,«Crop cycle (días)»; ficha de Vicia sativa ssp. sativa; https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238003
+Mediterranean buckthorn,sun,full;partial,dipucadiz-aladierno,«Luz: mucha»; «requiere sol aunque tolera la sombra»
+Mediterranean buckthorn,soil,sand;loam;rocky,dipucadiz-aladierno,"«Franco arenosos, con drenajes medios»; «Aguanta bien los suelos pedregosos»"
+Mediterranean buckthorn,ph,6.5..8,dipucadiz-aladierno,"«pH: 6,5 - 8»; «calizos o silíceos»"
+Mediterranean buckthorn,moisture,dry,dipucadiz-aladierno,"«Necesidades hídricas: pocas, resistente a la sequia»"
+Mediterranean buckthorn,drainage,good,dipucadiz-aladierno,«Encharcamiento: poco»
+Mediterranean buckthorn,size_cm,200..800,dipucadiz-aladierno,«Altura: 2 - 8 m»; copa de 1 a 6 m
+Mediterranean buckthorn,life_cycle,woody,dipucadiz-aladierno,«Arbusto de hoja perenne»; la ficha añade «no resiste heladas superiores -3ºC»
+White broom,sun,full,dipucadiz-retama,«Luz: mucha»; «Sol: mucho»
+White broom,soil,sand;loam;clay;rocky,dipucadiz-retama,«Resiste bien todo los tipos de suelos y granulometrías»
+White broom,moisture,dry,dipucadiz-retama,«Necesidades hídricas: pocas»; la Junta añade «clima seco o semiárido»
+White broom,drainage,good,dipucadiz-retama,«Encharcamiento: nada»
+White broom,frost,hardy,dipucadiz-retama,«resiste bien las heladas» (sin temperatura mínima)
+White broom,size_cm,150..400,dipucadiz-retama,"«Altura: 1,5 - 4 m»; copa de 2 a 3 m"
+White broom,life_cycle,woody,dipucadiz-retama,"«Arbusto caduco»; pH: «se adapta bien a cualquiera», y la Junta la llama «indiferente edáfica»"
+Alfalfa,ph,6.5..,mapa-agricultura-alfalfa,"«con un pH superior a 6,5»; Olmo y Ruiz (2006): por debajo de 5 «fallará la asimilación del nitrógeno»"
+Alfalfa,soil,loam;clay,mapa-agricultura-alfalfa,"«arcillo-limosos, no compactos ni pegajosos»; «arcillo-limoso o limoso»"
+Alfalfa,drainage,good,mapa-agricultura-alfalfa,"«no tolera el encharcamiento, secándose por asfixia»"
+Alfalfa,moisture,dry;moist,mapa-agricultura-alfalfa,"«profundo sistema radicular, que le permite resistir la sequedad»; pide «pluviosidad no inferior a 400 mm»"
+Alfalfa,frost,hardy,mapa-agricultura-alfalfa,"«sobreviven a temperaturas de -24 °C» (dicho de las mielgas perennes, entre ellas M. sativa)"
+Alfalfa,life_cycle,perennial,mapa-agricultura-alfalfa,«perenne»; «cuya vida es de ocho o diez años»

@@ -7,10 +7,13 @@ python tools/add_plants.py CPlants.db
 python tools/add_plants.py CPlants.db_es.zip --lang es
 python tools/import_ncsu_toolbox.py data/fuentes/ncsu_toolbox.json
 python tools/add_pests_mediterranean.py
+python tools/add_pests_subtropical.py
+python tools/add_relations_subtropical.py CPlants.db
+python tools/add_relations_subtropical.py CPlants.db_es.zip --lang es
 python web/tools/export_data.py && python web/tools/export_design_data.py && python web/tools/export_pests.py
 ```
 
-Los tres scripts son idempotentes. `add_plants.py` se aplica después de `tools/review_relations.py` y usa ids fijos (plantas 153–183, tipos de relación 186–196), iguales en las dos bases de datos. También retira la planta genérica "Cítricos" (id 107), como se explica abajo.
+Los scripts son idempotentes. `add_plants.py` se aplica después de `tools/review_relations.py` y usa ids fijos (plantas 153–183, tipos de relación 186–196), iguales en las dos bases de datos. También retira la planta genérica "Cítricos" (id 107), como se explica abajo.
 
 | Grupo | Plantas |
 |---|---|
@@ -51,13 +54,14 @@ Criterio: una guía técnica de un organismo público que nombra el par y el mec
 - Las cubiertas compiten por el agua con el olivo si no se siegan a tiempo, y en clima semiárido su viabilidad baja (Junta de Andalucía; Gómez et al., 2024).
 - BIOFRUITNET avisa de que la primera fila de cítricos junto al seto puede producir menos.
 
-**Plantas sin relaciones.** Ninguna fuente consultada cita pares concretos para almendro, granado, algarrobo, níspero, garbanzo, cardo, chufa, santolina, mirto, retama, aguacate ni mango. No se han inventado. Cajamar cita la retama como planta "facilitadora" que mejora el suelo, pero sin nombrar un cultivo.
+**Plantas sin relaciones.** Ninguna fuente consultada cita pares concretos para almendro, granado, algarrobo, níspero, garbanzo, cardo, chufa, santolina, mirto, retama, ni mango. No se han inventado. El aguacate tiene una (ver «Segunda pasada: aguacate y mango»). Cajamar cita la retama como planta "facilitadora" que mejora el suelo, pero sin nombrar un cultivo.
 
 ## Ficha de nicho
 
 - **NC State Plant Toolbox** cubre 17 especies: luz, suelo, pH, humedad, drenaje, zona USDA, espacio, ciclo y familia. Están en `data/fuentes/ncsu_toolbox.json` y se importan con `tools/import_ncsu_toolbox.py`.
 - **FAO Ecocrop** cubre otras 11: garbanzo, alcaparra, pistachero, lenteja, altramuz, lentisco, chumbera, chirimoyo, mango, almendro (ficha de *Prunus amygdalus*) y veza (ficha de *V. sativa* ssp. *sativa*). Aporta luz, pH óptimo, textura, drenaje, ciclo y, en las leguminosas anuales, la duración del cultivo.
-- **Sin ficha todavía:** alfalfa (la ficha de Ecocrop da un error del servidor), retama y aladierno (Ecocrop no los tiene).
+- **Fichas españolas** para las tres que faltaban: aladierno y retama, de la *Guía virtual de especies vegetales* de la Diputación de Cádiz (luz, suelo, pH del aladierno, agua, encharcamiento, porte); alfalfa, del artículo de C. Fuentes en la revista *Agricultura* del MAPA (1993): pH > 6,5, suelos franco-arcillosos, no tolera el encharcamiento, resiste la sequía y el frío, vive 8-10 años.
+- La retama no tiene pH numérico: la ficha dice «se adapta bien a cualquiera». El aladierno no lleva dato de heladas porque la ficha dice «no resiste heladas superiores -3ºC» y no se ha querido traducir a una categoría.
 
 Se ha corregido un fallo del importador. Si una ficha marca "ácido" y "alcalino" pero no "neutro", ya no escribe un pH vacío.
 
@@ -81,7 +85,18 @@ Se ha corregido un fallo del importador. Si una ficha marca "ácido" y "alcalino
 - olivo: polilla del olivo (*Prays oleae*), repilo, abichado y cochinilla violeta; parasitoides concretos de la mosca y su umbral de receptividad; la verticilosis pasa a incluir el olivo;
 - almendro: tigre (*Monosteira*), anarsia, gusano cabezudo (*Capnodis*), orugueta, barrenillo, mancha ocre y cribado; también se añade el almendro como hospedante de pulgones (con su umbral), araña roja y monilia.
 
-**Pendiente:** mango y aguacate. Sus guías del IHSM dan error desde aquí. Del repilo sólo se pudo leer en qué condiciones aparece, no las medidas de control. La cochinilla de la tizne (*Saissetia oleae*) sólo apareció en el resumen automático y no se ha incluido.
+**Pendiente:** las guías del IHSM de mango y aguacate siguen dando error desde aquí (ver la segunda pasada abajo, hecha con otras fuentes). Del repilo sólo se pudo leer en qué condiciones aparece, no las medidas de control. La cochinilla de la tizne (*Saissetia oleae*) sólo apareció en el resumen automático y no se ha incluido.
+
+## Segunda pasada: aguacate y mango
+
+Fuentes andaluzas: recomendaciones y boletines de la RAIF (ácaro cristalino 2025; aguacate en Cádiz; tropicales en Málaga y Granada), la jornada técnica del IFAPA sobre aguacate y mango (2015), un ensayo del IFAPA sobre embolsado de mango (*Insects*, 2021) y el artículo de Vela et al. sobre neurópteros en aguacate (*Boletín de Sanidad Vegetal*, 2012).
+
+- **Fichas nuevas:** ácaro cristalino, ácaro marrón, seca de ramas, roña, podredumbre blanca (*Rosellinia*), cochinilla blanca del mango, cochinilla de las Seychelles y cochinilla de escudo verde.
+- **Fichas ampliadas:** *Phytophthora* (aguacate: patrones tolerantes, barreras secas, solarización), mosca de la fruta (mango) y cotonets (aguacate).
+- **Relación nueva:** maíz → aguacate (+1, `extension`, RAIF): sembrado en calles o bordes, su polen alimenta a los fitoseidos que controlan el ácaro cristalino. Tipo 197.
+- Sólo medidas no químicas. No se ha usado una revisión colombiana sobre mango porque sólo se pudo leer la mitad y no es de clima mediterráneo.
+- **Dudas:** el umbral de Producción Integrada del ácaro cristalino (más del 91 % de hojas con formas móviles) viene del boletín de Cádiz; parece alto y conviene comprobarlo en el reglamento. Los boletines de la RAIF tienen fechas que no cuadran con su URL (el de Málaga dice noviembre de 2026 en una ruta de 2024).
+- El oídio y la antracnosis del mango no tienen ficha: las fuentes españolas leídas sólo piden vigilarlos.
 
 ## Notas críticas
 
