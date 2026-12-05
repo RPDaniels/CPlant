@@ -303,6 +303,34 @@
   "raif-almendro-boletin": {
    "title": "Junta de Andalucía, RAIF: Boletín fitosanitario final de campaña 2025. Almendro, provincia de Jaén",
    "url": "https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2026/01/Informe_EspecialInteres_Almendro-2025.pdf"
+  },
+  "raif-acaro-cristalino": {
+   "title": "Junta de Andalucía, RAIF: Recomendaciones para el ácaro cristalino en el cultivo de aguacate (2025)",
+   "url": "https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2023/09/Recomendaciones-para-el-acaro-cristalino-en-el-cultivo-de-aguacate-18-07-2025.pdf"
+  },
+  "raif-aguacate-cadiz": {
+   "title": "Junta de Andalucía, RAIF: Boletín fitosanitario de aguacate, provincia de Cádiz (abril de 2025)",
+   "url": "https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2025/02/Informe_EspecialInteres_Aguacate_0217_0223.pdf"
+  },
+  "raif-tropicales-malaga": {
+   "title": "Junta de Andalucía, RAIF: Boletín fitosanitario de tropicales (aguacate), provincia de Málaga",
+   "url": "https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2024/03/Informe_EspecialInteres_Tropicales_0603_0609.pdf"
+  },
+  "raif-tropicales-granada": {
+   "title": "Junta de Andalucía, RAIF: Boletín fitosanitario de tropicales, provincia de Granada (21-25 de abril de 2025)",
+   "url": "https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2023/04/Informe_EspecialInteres_Tropicales_0424_0430.pdf"
+  },
+  "ifapa-subtropicales-2015": {
+   "title": "Bohórquez, J. M., Gavilán, P., Boyero, J. R., Vela, J. M. y Campos, M. B. Jornada técnica sobre cultivos subtropicales: aguacate y mango. IFAPA, Málaga (2015)",
+   "url": "https://core.ac.uk/download/48516056.pdf"
+  },
+  "ifapa-embolsado-mango": {
+   "title": "del Pino, M. et al. Influence of Pre-Harvest Bagging on the Incidence of Aulacaspis tubercularis and Fruit Quality in Mango. Insects 12(6): 500 (2021), IFAPA Málaga",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8228295/"
+  },
+  "bsvp-neuropteros-aguacate": {
+   "title": "Vela, J. M., Boyero, J. R., Wong, M. E. y Monserrat, V. J. Neuropteroides en plantaciones de aguacate en el sur de España. Boletín de Sanidad Vegetal. Plagas 38: 213-221 (2012)",
+   "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/revistas/pdf_Plagas/BSVP_38_02_213_221.pdf"
   }
  },
  "pests": [
@@ -5215,12 +5243,14 @@
     "Lemon",
     "Cherimoya",
     "Prickly pear",
-    "Grape"
+    "Grape",
+    "Mango"
    ],
    "hosts_src": [
     "agrocabildo-ceratitis",
     "mapa-gip-citricos",
-    "mapa-gip-chirimoyo"
+    "mapa-gip-chirimoyo",
+    "ifapa-subtropicales-2015"
    ],
    "symptoms": {
     "es": "Manchas claras alrededor de la picadura de puesta que se agrandan; la pulpa se ablanda, pardea y se pudre. En frutales de hueso, goma sobre las picaduras.",
@@ -5275,6 +5305,24 @@
      "en": "Keep ground cover and vegetated margins to favour beneficial fauna.",
      "src": [
       "mapa-gip-chirimoyo"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "En mango, retirar los frutos afectados y los que queden en el árbol, y adelantar la cosecha si se puede.",
+     "en": "In mango, remove affected and leftover fruit and harvest early where possible.",
+     "src": [
+      "ifapa-subtropicales-2015"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Las cubiertas vegetales en las calles aumentan los depredadores de las pupas (arañas, carábidos, estafilínidos).",
+     "en": "Ground covers in the alleys increase predators of the pupae (spiders, ground and rove beetles).",
+     "src": [
+      "ifapa-subtropicales-2015"
      ]
     }
    ],
@@ -5783,10 +5831,12 @@
     "en": "Phytophthora root and collar rot"
    },
    "hosts": [
-    "Cherimoya"
+    "Cherimoya",
+    "Avocado"
    ],
    "hosts_src": [
-    "mapa-gip-chirimoyo"
+    "mapa-gip-chirimoyo",
+    "raif-aguacate-cadiz"
    ],
    "prevention": [
     {
@@ -5815,6 +5865,42 @@
      "src": [
       "mapa-gip-chirimoyo"
      ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Plantar material sano de vivero y patrones tolerantes (Duke 7, Dusa).",
+     "en": "Plant healthy nursery stock on tolerant rootstocks (Duke 7, Dusa).",
+     "src": [
+      "raif-aguacate-cadiz"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Aislar los focos con barreras secas y no regar con agua que venga de zonas infestadas.",
+     "en": "Isolate outbreaks with dry barriers and do not irrigate with water from infested areas.",
+     "src": [
+      "raif-aguacate-cadiz"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Solarizar el suelo con plástico transparente al menos seis semanas en verano.",
+     "en": "Solarise the soil under clear plastic for at least six weeks in summer.",
+     "src": [
+      "raif-aguacate-cadiz"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Arrancar de raíz los árboles muertos y quemarlos allí mismo.",
+     "en": "Uproot dead trees and burn them on the spot.",
+     "src": [
+      "raif-aguacate-cadiz"
+     ]
     }
    ],
    "notes": {
@@ -5835,10 +5921,12 @@
     "en": "Mealybugs"
    },
    "hosts": [
-    "Cherimoya"
+    "Cherimoya",
+    "Avocado"
    ],
    "hosts_src": [
-    "mapa-gip-chirimoyo"
+    "mapa-gip-chirimoyo",
+    "raif-aguacate-cadiz"
    ],
    "enemies": {
     "es": "Parasitoides Leptomastix dactylopii y Leptomastidea abnormis; depredadores Cryptolaemus montrouzieri, Scymnus y Leucopis.",
@@ -5864,6 +5952,24 @@
      "en": "Keep ground cover and margins to favour beneficial fauna.",
      "src": [
       "mapa-gip-chirimoyo"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "En aguacate, la mariquita Cryptolaemus montrouzieri y parasitoides específicos contra Pseudococcus longispinus.",
+     "en": "In avocado, the ladybird Cryptolaemus montrouzieri and specific parasitoids against Pseudococcus longispinus.",
+     "src": [
+      "raif-aguacate-cadiz"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Podar las ramas afectadas, retirar restos y reducir las hormigas, que protegen a las cochinillas.",
+     "en": "Prune affected branches, clear debris and reduce ants, which protect the mealybugs.",
+     "src": [
+      "raif-aguacate-cadiz"
      ]
     }
    ],
@@ -6264,6 +6370,446 @@
     "en": "Guide threshold: 5% of leaves with symptoms.",
     "src": [
      "raif-almendro-protocolo"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "persea-mite",
+   "kind": "pest",
+   "latin": "Oligonychus perseae",
+   "name": {
+    "es": "Ácaro cristalino del aguacate",
+    "en": "Persea mite"
+   },
+   "hosts": [
+    "Avocado"
+   ],
+   "hosts_src": [
+    "raif-acaro-cristalino",
+    "raif-aguacate-cadiz"
+   ],
+   "enemies": {
+    "es": "Ácaros fitoseidos: Neoseiulus californicus, Euseius stipulatus y, en zonas más cálidas y secas, Euseius scutalis. También neurópteros, mariquitas y antocóridos. En Málaga, el neuróptero Conwentzia psociformis parece regularlo más que la crisopa Chrysoperla carnea, aunque ninguno basta en los picos de población.",
+    "en": "Phytoseiid mites: Neoseiulus californicus, Euseius stipulatus and, in hotter and drier areas, Euseius scutalis; also lacewings, ladybirds and anthocorid bugs. In Málaga the dustywing Conwentzia psociformis seems to regulate it more than Chrysoperla carnea, though neither is enough during outbreaks.",
+    "src": [
+     "raif-acaro-cristalino",
+     "bsvp-neuropteros-aguacate"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Mantener una cubierta vegetal con Oxalis corniculata (vinagreta), Galium aparine (amor de hortelano) y gramíneas, que favorece a los fitoseidos.",
+     "en": "Keep a ground cover with Oxalis corniculata, Galium aparine and grasses, which favours phytoseiid mites.",
+     "src": [
+      "raif-acaro-cristalino",
+      "raif-aguacate-cadiz"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Sembrar maíz en las calles o en los bordes de la parcela: su polen alimenta a los fitoseidos cuando escasea la presa.",
+     "en": "Sow maize in the alleys or along the plot edges: its pollen feeds the phytoseiids when prey is scarce.",
+     "src": [
+      "raif-acaro-cristalino",
+      "raif-aguacate-cadiz"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Podar y quemar las ramas y hojas dañadas; si se dejan en el suelo, los ácaros pasan a otros árboles.",
+     "en": "Prune and burn damaged branches and leaves; left on the ground, the mites move to other trees.",
+     "src": [
+      "raif-acaro-cristalino"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Limpiar herramientas y maquinaria para no llevar el ácaro de una parcela a otra.",
+     "en": "Clean tools and machinery so the mite is not carried between plots.",
+     "src": [
+      "raif-acaro-cristalino"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Evitar el estrés hídrico y nutricional del árbol.",
+     "en": "Avoid water and nutritional stress.",
+     "src": [
+      "raif-tropicales-malaga"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Lavados con agua a presión; de dudoso interés en plantaciones adultas.",
+     "en": "Washing with pressurised water; of doubtful value in mature orchards.",
+     "src": [
+      "raif-acaro-cristalino"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Los acaricidas sólo se recomiendan si la defoliación llega a quemar los frutos. El Reglamento de Producción Integrada fija el umbral en más del 91 % de hojas con formas móviles.",
+    "en": "Acaricides are only advised when defoliation leads to sunburnt fruit. The Integrated Production rules set the threshold at over 91% of leaves with mobile stages.",
+    "src": [
+     "raif-acaro-cristalino",
+     "raif-aguacate-cadiz"
+    ]
+   },
+   "links": [
+    {
+     "type": 197,
+     "role": "enemies",
+     "match": "phytoseiid"
+    }
+   ]
+  },
+  {
+   "id": "avocado-brown-mite",
+   "kind": "pest",
+   "latin": "Oligonychus punicae",
+   "name": {
+    "es": "Ácaro marrón o araña parda del aguacate",
+    "en": "Avocado brown mite"
+   },
+   "hosts": [
+    "Avocado",
+    "Mango",
+    "Grape",
+    "Pomegranate"
+   ],
+   "hosts_src": [
+    "ifapa-subtropicales-2015"
+   ],
+   "enemies": {
+    "es": "Fitoseidos (Euseius stipulatus, E. scutalis, Neoseiulus californicus), el neuróptero Conwentzia psociformis y la mariquita Stethorus.",
+    "en": "Phytoseiids (Euseius stipulatus, E. scutalis, Neoseiulus californicus), the dustywing Conwentzia psociformis and the ladybird Stethorus.",
+    "src": [
+     "ifapa-subtropicales-2015"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Poda que favorezca la circulación de aire.",
+     "en": "Prune to improve air circulation.",
+     "src": [
+      "raif-aguacate-cadiz"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Se considera plaga secundaria del aguacate en Andalucía.",
+    "en": "Considered a secondary avocado pest in Andalusia.",
+    "src": [
+     "raif-aguacate-cadiz"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "avocado-branch-dieback",
+   "kind": "disease",
+   "latin": "Botryosphaeriaceae (Neofusicoccum, Lasiodiplodia, etc.)",
+   "name": {
+    "es": "Seca de ramas del aguacate",
+    "en": "Avocado branch dieback"
+   },
+   "hosts": [
+    "Avocado"
+   ],
+   "hosts_src": [
+    "raif-aguacate-cadiz",
+    "raif-tropicales-malaga"
+   ],
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Cortar las ramas afectadas sobre madera sana y destruirlas; no triturarlas ni incorporarlas al suelo.",
+     "en": "Cut affected branches back to healthy wood and destroy them; do not chip them or work them into the soil.",
+     "src": [
+      "raif-aguacate-cadiz",
+      "raif-tropicales-malaga",
+      "raif-tropicales-granada"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Desinfectar las herramientas de poda.",
+     "en": "Disinfect pruning tools.",
+     "src": [
+      "raif-tropicales-malaga"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Es más fácil prevenirla que curarla. Los mismos hongos afectan a otras especies leñosas.",
+    "en": "It is easier to prevent than to cure; the same fungi attack other woody species.",
+    "src": [
+     "raif-aguacate-cadiz"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "avocado-scab",
+   "kind": "disease",
+   "latin": "Sphaceloma perseae",
+   "name": {
+    "es": "Roña del aguacate",
+    "en": "Avocado scab"
+   },
+   "hosts": [
+    "Avocado"
+   ],
+   "hosts_src": [
+    "raif-aguacate-cadiz",
+    "raif-tropicales-malaga"
+   ],
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Quitar los frutos afectados antes de que caigan y retirar los restos.",
+     "en": "Remove affected fruit before it drops and clear the debris.",
+     "src": [
+      "raif-aguacate-cadiz",
+      "raif-tropicales-malaga"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Podar para airear la copa y no regar en exceso.",
+     "en": "Prune to open the canopy and avoid overwatering.",
+     "src": [
+      "raif-aguacate-cadiz",
+      "raif-tropicales-malaga"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Controlar los trips: sus heridas facilitan la entrada del hongo.",
+     "en": "Control thrips: their wounds let the fungus in.",
+     "src": [
+      "raif-aguacate-cadiz"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "white-root-rot",
+   "kind": "disease",
+   "latin": "Rosellinia necatrix",
+   "name": {
+    "es": "Podredumbre blanca radicular",
+    "en": "White root rot"
+   },
+   "hosts": [
+    "Avocado",
+    "Mango",
+    "Almond",
+    "Apple",
+    "Fig",
+    "Grape",
+    "Olive",
+    "Pear",
+    "Cherry",
+    "Strawberry",
+    "Potato",
+    "Alfalfa",
+    "Rose"
+   ],
+   "hosts_src": [
+    "raif-aguacate-cadiz"
+   ],
+   "prevention": [
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Barreras secas alrededor de los árboles sospechosos.",
+     "en": "Dry barriers around suspect trees.",
+     "src": [
+      "raif-aguacate-cadiz"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Solarizar cada dos años las parcelas con historial de ataque.",
+     "en": "Solarise plots with a history of attack every two years.",
+     "src": [
+      "raif-aguacate-cadiz"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "mango-white-scale",
+   "kind": "pest",
+   "latin": "Aulacaspis tubercularis",
+   "name": {
+    "es": "Cochinilla blanca del mango",
+    "en": "White mango scale"
+   },
+   "hosts": [
+    "Mango",
+    "Avocado"
+   ],
+   "hosts_src": [
+    "ifapa-subtropicales-2015"
+   ],
+   "symptoms": {
+    "es": "Manchas rosadas en el fruto: cuatro o cinco cochinillas bastan para que no sea comercial.",
+    "en": "Pink spots on the fruit: four or five scales are enough to make it unmarketable.",
+    "src": [
+     "raif-tropicales-granada",
+     "ifapa-embolsado-mango"
+    ]
+   },
+   "enemies": {
+    "es": "En Vélez-Málaga, las mariquitas Scymnus y Stethorus y el escarabajo Cybocephalus ejercen un control natural importante.",
+    "en": "In Vélez-Málaga the ladybirds Scymnus and Stethorus and the beetle Cybocephalus give substantial natural control.",
+    "src": [
+     "ifapa-subtropicales-2015"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Embolsar el fruto unos 45 días tras el cuajado: en un ensayo del IFAPA en Málaga, la bolsa de muselina bajó la fruta dañada del 65 % al 21 %.",
+     "en": "Bag the fruit about 45 days after fruit set: in an IFAPA trial in Málaga, muslin bags cut damaged fruit from 65% to 21%.",
+     "src": [
+      "ifapa-embolsado-mango"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Podar y aclarar la copa para airearla: reduce las poblaciones.",
+     "en": "Prune and thin the canopy for air: it lowers populations.",
+     "src": [
+      "ifapa-subtropicales-2015",
+      "raif-tropicales-granada"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "seychelles-scale",
+   "kind": "pest",
+   "latin": "Icerya seychellarum",
+   "name": {
+    "es": "Cochinilla de las Seychelles",
+    "en": "Seychelles fluted scale"
+   },
+   "hosts": [
+    "Mango",
+    "Avocado"
+   ],
+   "hosts_src": [
+    "raif-aguacate-cadiz",
+    "raif-tropicales-granada"
+   ],
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Podar para airear el árbol y destruir el material afectado.",
+     "en": "Prune to open the tree and destroy infested material.",
+     "src": [
+      "raif-aguacate-cadiz",
+      "raif-tropicales-granada"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Barreras-cebo en los troncos para que no suban las hormigas.",
+     "en": "Bait barriers on trunks to keep ants out.",
+     "src": [
+      "raif-aguacate-cadiz",
+      "raif-tropicales-granada"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "No abusar del abonado nitrogenado, que da un vigor excesivo.",
+     "en": "Avoid excess nitrogen, which causes too much vigour.",
+     "src": [
+      "raif-aguacate-cadiz",
+      "raif-tropicales-granada"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Favorecer la fauna auxiliar con cubiertas vegetales.",
+     "en": "Encourage natural enemies with ground covers.",
+     "src": [
+      "raif-aguacate-cadiz",
+      "raif-tropicales-granada"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Se detectó en la península en 2015, en plantaciones de mango.",
+    "en": "First found in mainland Spain in 2015, in mango orchards.",
+    "src": [
+     "raif-aguacate-cadiz"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "green-shield-scale",
+   "kind": "pest",
+   "latin": "Pulvinaria psidii",
+   "name": {
+    "es": "Cochinilla de escudo verde",
+    "en": "Green shield scale"
+   },
+   "hosts": [
+    "Mango",
+    "Avocado"
+   ],
+   "hosts_src": [
+    "raif-aguacate-cadiz",
+    "raif-tropicales-granada"
+   ],
+   "prevention": [
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Impedir que las hormigas suban a los árboles afectados, porque estorban el control biológico.",
+     "en": "Keep ants off affected trees, as they hinder biological control.",
+     "src": [
+      "raif-aguacate-cadiz",
+      "raif-tropicales-granada"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Suele tener poca incidencia y no se recomienda tratarla; si hace falta, sólo por focos. Se detectó en la península en 2017, en mango.",
+    "en": "Usually of little importance and not worth treating; if needed, only spot-treat. First found in mainland Spain in 2017, on mango.",
+    "src": [
+     "raif-aguacate-cadiz"
     ]
    },
    "links": []
