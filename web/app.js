@@ -738,7 +738,14 @@
       if (tip.hidden || tip.contains(ev.target) || ev.target.closest?.(".edge-hit")) return;
       hideTip();
     });
-    document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !tip.hidden) hideTip(); });
+    document.addEventListener("keydown", ev => {
+      if (ev.key !== "Escape") return;
+      if (!tip.hidden) hideTip();
+      else if (highlighted != null) highlight(null);
+    });
+    // Tocar en vacío dentro del grafo quita también el resaltado de la planta seleccionada
+    // (el panel lateral sigue mostrando su ficha).
+    svg.addEventListener("pointerdown", ev => { if (ev.target === svg && highlighted != null) highlight(null); });
 
     function attachDrag(g, id) {
       let start = null, moved = false;
