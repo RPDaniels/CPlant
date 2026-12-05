@@ -32,6 +32,14 @@ Abre `web/index.html` directamente (doble clic) o sírvelo como web estática:
 python -m http.server -d web 8000   # http://localhost:8000
 ```
 
+Para **enviar la app a otra persona** (correo, WhatsApp, USB) en un solo archivo:
+
+```bash
+python web/tools/build_single_html.py   # crea dist/CPlant.html (~1,7 MB)
+```
+
+Lleva dentro los estilos, el código, los datos y las miniaturas, así que se abre con doble clic sin servidor ni internet. Hay que regenerarlo después de cada cambio de datos. Los ecosistemas y cambios que guarde quien lo reciba se quedan en su navegador; para pasarlos de vuelta, *Exportar* / *Importar* en JSON. *Copiar enlace* en esa copia da una ruta de su disco, que no sirve a otros.
+
 Para publicarlo en GitHub Pages: *Settings → Pages → Source: GitHub Actions*. El flujo `.github/workflows/pages.yml` publica la carpeta `web/` en cada push a `main`.
 
 ## Datos
