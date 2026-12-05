@@ -35,11 +35,13 @@ test("recomendaciones: resultado conocido para «Tomato friends»", () => {
   // Cada diferencia con la BD original está explicada en docs/relaciones_cambios.csv: por ejemplo,
   // Cucumber, Squash y Marrow dejan de ser amenaza porque su perjuicio al tomate no se sostenía
   // (mildiu) o las fuentes dicen lo contrario, y Apricot porque sólo era la copia inversa de otra.
-  assert.deepStrictEqual(bad.map(r => en(r.id)).sort(), ["Angelica", "Anise", "Aubergine", "Beet", "Broad bean",
+  // Con las plantas mediterráneas (tools/add_plants.py): alfalfa y altramuz pasan a amenaza y
+  // cantueso y orégano a recomendados (Wikipedia).
+  assert.deepStrictEqual(bad.map(r => en(r.id)).sort(), ["Alfalfa", "Angelica", "Anise", "Aubergine", "Beet", "Broad bean",
     "Broccoli", "Brussels sprouts", "Cabbage", "Caraway", "Cauliflower", "Clover", "Dill", "Dwarf french bean",
     "Fennel", "Florence fennel", "Globe artichoke", "Kale", "Kohlrabi", "Lettuce", "Lovage", "Marjoram", "Pea",
-    "Potato", "Rue", "Runner bean", "Soya bean", "Sweetcorn,Maize", "Tansy", "Walnut", "Wormwood"]);
-  assert.strictEqual(good.length, 41);
+    "Potato", "Rue", "Runner bean", "Soya bean", "Sweetcorn,Maize", "Tansy", "Walnut", "White lupin", "Wormwood"]);
+  assert.strictEqual(good.length, 43);
 });
 
 test("recomendaciones: criterio sobre datos sintéticos", () => {
@@ -108,4 +110,20 @@ test("catálogo: estado de cada planta", () => {
   const st = m.catalogStatus(eco);
   assert.strictEqual(st.get(id("Tomato")), "member");
   assert.strictEqual(m.catalogStatus([]).size, 0);
+});
+
+test("plantas mediterráneas: presentes y con relaciones documentadas", () => {
+  assert.ok(![...m.plants.values()].some(p => p.en === "Citrus fruits"));
+  for (const n of ["Olive", "Almond", "Orange", "Lemon", "Avocado", "Cherimoya", "Mango", "Prickly pear"]) id(n);
+  const vetch = window.CPLANT_DATA.links.find(l => l[0] === id("Olive") && l[1] === id("Common vetch"));
+  assert.deepStrictEqual(vetch.slice(2), [2, vetch[3], "extension", "junta-olivar-leguminosas"]);
+  // todas con fuente; sólo pueden ser «unverified» las heredadas de «Citrus fruits» (dataset original)
+  const nuevas = new Set(["Olive", "Almond", "Pomegranate", "Carob", "Loquat", "Pistachio", "Orange", "Lemon", "Chickpea",
+    "Lentil", "Sweet potato", "Cardoon", "Caper", "Tiger nut", "Common vetch", "White lupin", "Alfalfa", "Pot marigold",
+    "Sweet alyssum", "Oregano", "Cotton lavender", "French lavender", "Mastic", "White broom", "Myrtle",
+    "Strawberry tree", "Mediterranean buckthorn", "Prickly pear", "Avocado", "Cherimoya", "Mango"].map(id));
+  for (const l of window.CPLANT_DATA.links.filter(l => nuevas.has(l[0]) || nuevas.has(l[1]))) {
+    assert.ok(l[5]);
+    if (l[4] === "unverified") assert.strictEqual(l[5], "cplant");
+  }
 });

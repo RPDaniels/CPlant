@@ -39,6 +39,7 @@ PLANTEA = {
     "Mejorana": [("Marjoram", "")], "Menta": [("Peppermint", "La fuente dice «menta», sin precisar especie")],
     "Perejil": [("Parsley", "")], "Romero": [("Rosemary", "")], "Salvia": [("Sage", "")],
     "Tomillo": [("Thyme", "")], "Valeriana": [("Valerian", "")],
+    "Orégano": [("Oregano", "")], "Caléndula": [("Pot marigold", "")],
 }
 KIND = {"direct": "direct", "seedbed": "seedbed", "transplant": "transplant", "harvest": "harvest",
         "sow": "direct", "flower": "flower"}

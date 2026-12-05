@@ -47,7 +47,6 @@ MAP = {
     "brassica-rapa-rapifera-group": [("Turnip", "")],
     "carum-carvi": [("Caraway", "")],
     "chamaemelum-nobile": [("Chamomile", "")],
-    "citrus": [("Citrus fruits", "ficha del género")],
     "coriandrum-sativum": [("Coriander", "")],
     "cucurbita-pepo": [("Marrow, courgette", "ficha de la especie (calabacín, calabazas de verano y de invierno)"), ("Squash", "ficha de la especie Cucurbita pepo")],
     "ficus-carica": [("Fig", "")],
@@ -131,6 +130,23 @@ MAP = {
     "linum-usitatissimum": [("Flax", "")],
     "digitalis-purpurea": [("Foxglove", "ficha de Digitalis purpurea; el catálogo dice Digitalis")],
     "tagetes-erecta": [("Marigold", "ficha de Tagetes erecta; el catálogo dice Tagetes")],
+    "olea-europaea": [("Olive", "")],
+    "eriobotrya-japonica": [("Loquat", "")],
+    "ceratonia-siliqua": [("Carob", "")],
+    "punica-granatum": [("Pomegranate", "")],
+    "santolina-chamaecyparissus": [("Cotton lavender", "")],
+    "lavandula-stoechas": [("French lavender", "")],
+    "calendula-officinalis": [("Pot marigold", "")],
+    "origanum-vulgare": [("Oregano", "")],
+    "myrtus-communis": [("Myrtle", "")],
+    "arbutus-unedo": [("Strawberry tree", "")],
+    "citrus-x-sinensis": [("Orange", "")],
+    "citrus-x-limon": [("Lemon", "")],
+    "persea-americana": [("Avocado", "")],
+    "ipomoea-batatas": [("Sweet potato", "")],
+    "cynara-cardunculus": [("Cardoon", "ficha de la especie, que también incluye la alcachofa")],
+    "cyperus-esculentus": [("Tiger nut", "la Toolbox la trata sobre todo como mala hierba (juncia avellanada)")],
+    "lobularia-maritima": [("Sweet alyssum", "")],
 }
 
 LIGHT = {"Full sun": "full", "Partial Shade": "partial", "Dappled Sunlight": "partial", "Deep shade": "shade"}
@@ -174,7 +190,8 @@ def convert(page):
     if ph and len(ph) < 3:
         lo = None if any(x.startswith("Acid") for x in ph) else (6.0 if any(x.startswith("Neutral") for x in ph) else 8.0)
         hi = None if any(x.startswith("Alkaline") for x in ph) else (8.0 if any(x.startswith("Neutral") for x in ph) else 6.0)
-        out["ph"] = (rng(lo, hi), "; ".join(ph))
+        if lo is not None or hi is not None:    # "Acid; Alkaline" sin "Neutral" no es un rango
+            out["ph"] = (rng(lo, hi), "; ".join(ph))
     dr = page.get("Soil Drainage", [])
     moist = uniq(MOIST[x] for x in dr if x in MOIST)
     if moist:

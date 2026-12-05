@@ -263,6 +263,46 @@
   "agrocabildo-ceratitis": {
    "title": "Perera y Melián (2019), La mosca de la fruta. Agrocabildo, Cabildo de Tenerife",
    "url": "https://www.agrocabildo.org/publica/Publicaciones/frut_671_mosca.pdf"
+  },
+  "mapa-gip-citricos": {
+   "title": "MAPA, Guía de Gestión Integrada de Plagas: Cítricos (2022)",
+   "url": "https://servicio.mapama.gob.es/es/agricultura/temas/sanidad-vegetal/guiagipcitricos_vers2_tcm30-57942.pdf"
+  },
+  "mapa-gip-chirimoyo": {
+   "title": "MAPA, Guía de Gestión Integrada de Plagas: Chirimoyo (2019), con el IHSM La Mayora",
+   "url": "https://ihsmsubtropicals.uma.es/downloads/Annona%20cherimola/PDFs/guia%20chirimoyo%20plagas.pdf"
+  },
+  "mapa-gip-pistacho": {
+   "title": "MAPA, Guía de Gestión Integrada de Plagas: Pistacho (2024)",
+   "url": "https://servicio.mapa.gob.es/es/agricultura/temas/sanidad-vegetal/pistachoactualizacion_metadatos_protegida_tcm30-444529.pdf"
+  },
+  "junta-mosca-olivo": {
+   "title": "Junta de Andalucía, RAIF: Recomendaciones para el control de la mosca del olivo (2025)",
+   "url": "https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2023/09/Recomendaciones-para-la-mosca-del-olivo-24-10-2025.pdf"
+  },
+  "ugr-dactylopius": {
+   "title": "Serrano-Montes, J. L. et al. Dactylopius opuntiae vs. Opuntia ficus-indica en España. Anales de Geografía de la UCM 38(1), 2018",
+   "url": "https://revistas.ucm.es/index.php/AGUC/article/download/60474/4564456547375"
+  },
+  "miteco-opuntia": {
+   "title": "Sanz Elorza, M. Opuntia ficus-indica, en Atlas de las Plantas Alóctonas Invasoras en España (MITECO)",
+   "url": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/opuntia_ficus-indica_tcm30-70135.pdf"
+  },
+  "raif-olivar-protocolo": {
+   "title": "Junta de Andalucía, RAIF: Protocolo de campo para el seguimiento del cultivo. Olivar (2021)",
+   "url": "https://juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2023/07/ProtocolosCampos_Olivar.pdf"
+  },
+  "raif-olivar-boletin": {
+   "title": "Junta de Andalucía, RAIF: Boletín fitosanitario de olivar, provincia de Granada (9-13 de noviembre de 2026)",
+   "url": "https://juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2024/09/Informe_EspecialInteres_Olivar.pdf"
+  },
+  "raif-almendro-protocolo": {
+   "title": "Junta de Andalucía, RAIF: Protocolo de campo para el seguimiento del cultivo. Almendro (2020)",
+   "url": "https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2023/07/ProtocolosCampos_Almendro.pdf"
+  },
+  "raif-almendro-boletin": {
+   "title": "Junta de Andalucía, RAIF: Boletín fitosanitario final de campaña 2025. Almendro, provincia de Jaén",
+   "url": "https://www.juntadeandalucia.es/agriculturapescaaguaydesarrollorural/raif/wp-content/uploads/2026/01/Informe_EspecialInteres_Almendro-2025.pdf"
   }
  },
  "pests": [
@@ -1361,12 +1401,14 @@
     "Ridge cucumber",
     "Marrow, courgette",
     "Pumpkin",
-    "Squash"
+    "Squash",
+    "Almond"
    ],
    "hosts_src": [
     "umn-aphids",
     "mapa-gip-fresa",
-    "mapa-gip-cucurbitaceas"
+    "mapa-gip-cucurbitaceas",
+    "raif-almendro-protocolo"
    ],
    "symptoms": {
     "es": "Colonias en brotes, botones y hojas jóvenes: crecimiento deformado, melaza y negrilla; algunas especies transmiten virus.",
@@ -1439,6 +1481,15 @@
      "src": [
       "mapa-gip-cucurbitaceas"
      ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "En almendro, mantener e incrementar la fauna auxiliar (mariquitas, crisopas, sírfidos y parasitoides) con cubiertas y márgenes vegetales.",
+     "en": "In almond, keep and increase beneficials (ladybirds, lacewings, hoverflies and parasitoids) with ground cover and vegetated margins.",
+     "src": [
+      "raif-almendro-protocolo"
+     ]
     }
    ],
    "treatment": [
@@ -1499,10 +1550,11 @@
     }
    ],
    "notes": {
-    "es": "La RHS desaconseja cualquier plaguicida contra pulgones, también los ecológicos, porque reducen la biodiversidad. Las hormigas los protegen de sus depredadores.",
-    "en": "The RHS advises against any pesticide for aphids, organic ones included, because they reduce biodiversity. Ants protect aphids from predators.",
+    "es": "La RHS desaconseja cualquier plaguicida contra pulgones, también los ecológicos, porque reducen la biodiversidad. Las hormigas los protegen de sus depredadores. En almendro (Myzus persicae, Hyalopterus amygdali, Brachycaudus, Pterochloroides persicae), el umbral de tratamiento es más del 5 % de brotes ocupados.",
+    "en": "The RHS advises against any pesticide for aphids, organic ones included, because they reduce biodiversity. Ants protect aphids from predators. In almond (Myzus persicae, Hyalopterus amygdali, Brachycaudus, Pterochloroides persicae), the treatment threshold is over 5% of shoots occupied.",
     "src": [
-     "rhs-aphids"
+     "rhs-aphids",
+     "raif-almendro-protocolo"
     ]
    },
    "links": [
@@ -2407,10 +2459,14 @@
     "Pumpkin",
     "Marrow, courgette",
     "Squash",
-    "Watermelon"
+    "Watermelon",
+    "Cherimoya",
+    "Olive"
    ],
    "hosts_src": [
-    "rhs-verticillium"
+    "rhs-verticillium",
+    "mapa-gip-chirimoyo",
+    "raif-olivar-protocolo"
    ],
    "symptoms": {
     "es": "Las hojas bajas amarillean y se secan, la planta o sus ramas se marchitan, con vetas oscuras bajo la corteza.",
@@ -2454,6 +2510,15 @@
      "en": "Remove and destroy the plant with as much root as possible.",
      "src": [
       "rhs-verticillium"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Plantar en suelos que no hayan tenido plantas sensibles, con patrones sanos y sin injertar varetas de árboles enfermos; riego y abonado equilibrados.",
+     "en": "Plant in soil that has not grown susceptible plants, on healthy rootstocks and without scions from diseased trees; balanced watering and feeding.",
+     "src": [
+      "mapa-gip-chirimoyo"
      ]
     }
    ],
@@ -3307,11 +3372,16 @@
     "Runner bean",
     "Pea",
     "Rose",
-    "Strawberry"
+    "Strawberry",
+    "Orange",
+    "Lemon",
+    "Almond"
    ],
    "hosts_src": [
     "rhs-red-spider-mite",
-    "ucipm-spider-mites"
+    "ucipm-spider-mites",
+    "mapa-gip-citricos",
+    "raif-almendro-boletin"
    ],
    "symptoms": {
     "es": "Punteado pálido en el haz, ácaros, mudas y huevos en el envés y, en ataques fuertes, telarañas y caída de hojas.",
@@ -3383,6 +3453,15 @@
      "src": [
       "mapa-gip-cucurbitaceas"
      ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "En cítricos, sembrar Festuca entre las filas: aumenta los ácaros fitoseidos y disminuye la araña roja; si se deja granar, los fitoseidos aprovechan su polen.",
+     "en": "In citrus, sow Festuca between the rows: it increases phytoseiid mites and reduces spider mite; if left to seed, phytoseiids feed on its pollen.",
+     "src": [
+      "mapa-gip-citricos"
+     ]
     }
    ],
    "treatment": [
@@ -3435,11 +3514,12 @@
     }
    ],
    "notes": {
-    "es": "El azufre quema las cucurbitáceas. Los fitoseidos del invernadero no controlan la araña roja de los frutales.",
-    "en": "Sulfur burns cucurbits. Glasshouse phytoseiids do not control fruit tree red spider mite.",
+    "es": "El azufre quema las cucurbitáceas. Los fitoseidos del invernadero no controlan la araña roja de los frutales. En cítricos, la guía del MAPA sólo recomienda tratar de julio a septiembre si más del 54 % de los anillos de muestreo y el 22 % de las hojas sin síntomas están ocupados.",
+    "en": "Sulfur burns cucurbits. Glasshouse phytoseiids do not control fruit tree red spider mite. In citrus, the Spanish IPM guide only advises treating from July to September if more than 54% of sampling rings and 22% of symptomless leaves are occupied.",
     "src": [
      "ucipm-spider-mites",
-     "rhs-red-spider-mite"
+     "rhs-red-spider-mite",
+     "mapa-gip-citricos"
     ]
    },
    "links": [
@@ -3452,6 +3532,11 @@
      "type": 138,
      "role": "repels",
      "match": "red spider mite"
+    },
+    {
+     "type": 188,
+     "role": "enemies",
+     "match": "phytoseiid"
     }
    ]
   },
@@ -4812,10 +4897,12 @@
    "hosts": [
     "Apricot",
     "Nectarine",
-    "Peach"
+    "Peach",
+    "Almond"
    ],
    "hosts_src": [
-    "ucipm-brown-rot"
+    "ucipm-brown-rot",
+    "raif-almendro-boletin"
    ],
    "symptoms": {
     "es": "Flores que se secan, ramillas con chancros que gotean goma y frutos con manchas pardas que se cubren de esporas grises.",
@@ -4864,7 +4951,14 @@
      ]
     }
    ],
-   "links": []
+   "links": [],
+   "notes": {
+    "es": "En almendro (Monilia laxa) la favorecen la lluvia y la humedad alta.",
+    "en": "In almond (Monilia laxa) it is favoured by rain and high humidity.",
+    "src": [
+     "raif-almendro-boletin"
+    ]
+   }
   },
   {
    "id": "cucurbit-downy-mildew",
@@ -5114,13 +5208,19 @@
     "en": "Mediterranean fruit fly"
    },
    "hosts": [
-    "Citrus fruits",
     "Peach",
     "Nectarine",
-    "Fig"
+    "Fig",
+    "Orange",
+    "Lemon",
+    "Cherimoya",
+    "Prickly pear",
+    "Grape"
    ],
    "hosts_src": [
-    "agrocabildo-ceratitis"
+    "agrocabildo-ceratitis",
+    "mapa-gip-citricos",
+    "mapa-gip-chirimoyo"
    ],
    "symptoms": {
     "es": "Manchas claras alrededor de la picadura de puesta que se agrandan; la pulpa se ablanda, pardea y se pudre. En frutales de hueso, goma sobre las picaduras.",
@@ -5157,6 +5257,24 @@
      "src": [
       "agrocabildo-ceratitis",
       "mapa-gip-hueso"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Controlar la mosca también en los hospedantes cercanos: higueras, guayabos, chumberas, caquis y parras.",
+     "en": "Also control the fly on nearby hosts: figs, guavas, prickly pears, persimmons and grapevines.",
+     "src": [
+      "mapa-gip-chirimoyo"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Mantener cubierta vegetal y márgenes con vegetación para favorecer la fauna auxiliar.",
+     "en": "Keep ground cover and vegetated margins to favour beneficial fauna.",
+     "src": [
+      "mapa-gip-chirimoyo"
      ]
     }
    ],
@@ -5198,6 +5316,15 @@
       "mapa-gip-hueso",
       "agrocabildo-ceratitis"
      ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "En chirimoyo, captura masiva con 80-100 mosqueros/ha con atrayente alimenticio, a 1,5-2 m de altura en la cara sur o sureste del árbol; 5-10 trampas/ha bastan para el seguimiento.",
+     "en": "In cherimoya, mass trapping with 80-100 food-baited traps/ha, 1.5-2 m high on the south or south-east side of the tree; 5-10 traps/ha suffice for monitoring.",
+     "src": [
+      "mapa-gip-chirimoyo"
+     ]
     }
    ],
    "notes": {
@@ -5207,7 +5334,20 @@
      "mapa-gip-hueso"
     ]
    },
-   "links": []
+   "links": [
+    {
+     "type": 191,
+     "role": "favours",
+     "match": "Mediterranean fruit fly"
+    }
+   ],
+   "enemies": {
+    "es": "Escarabajos estafilínidos e histéridos, que depredan larvas y pupas en el suelo.",
+    "en": "Rove and histerid beetles, which prey on larvae and pupae in the soil.",
+    "src": [
+     "mapa-gip-chirimoyo"
+    ]
+   }
   },
   {
    "id": "allium-rust",
@@ -5325,6 +5465,805 @@
     "en": "The source dates from 1987: the active substances it names are not listed here as they may no longer be authorised. Check the MAPA register.",
     "src": [
      "bsvp-ajo"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "wild-cochineal",
+   "kind": "pest",
+   "latin": "Dactylopius opuntiae",
+   "name": {
+    "es": "Cochinilla silvestre (cochinilla del carmín)",
+    "en": "Wild cochineal"
+   },
+   "hosts": [
+    "Prickly pear"
+   ],
+   "hosts_src": [
+    "ugr-dactylopius"
+   ],
+   "symptoms": {
+    "es": "Colonias cubiertas de cera blanca sobre las palas; la chumbera se deteriora y retrocede, y en el sur de España ha transformado el paisaje.",
+    "en": "Colonies covered in white wax on the pads; the prickly pear declines, and in southern Spain it has changed the landscape.",
+    "src": [
+     "ugr-dactylopius"
+    ]
+   },
+   "notes": {
+    "es": "Llegó a España hacia 2007. La misma cochinilla se ha usado con éxito en otros países para el control biológico de la chumbera, que el MITECO considera invasora en la cuenca mediterránea. La fuente no recoge medidas de control para el huerto.",
+    "en": "It reached Spain around 2007. The same insect has been used successfully elsewhere as a biological control of prickly pear, which MITECO considers invasive in the Mediterranean basin. The source gives no control measures for gardens.",
+    "src": [
+     "ugr-dactylopius",
+     "miteco-opuntia"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "olive-fly",
+   "kind": "pest",
+   "latin": "Bactrocera oleae",
+   "name": {
+    "es": "Mosca del olivo",
+    "en": "Olive fly"
+   },
+   "hosts": [
+    "Olive"
+   ],
+   "hosts_src": [
+    "junta-mosca-olivo"
+   ],
+   "enemies": {
+    "es": "Parasitoides como Pnigalio mediterraneus, Psyttalia concolor, Eurytoma martellii, Cyrtoptyx latipes y Eupelmus urozonus, y otros enemigos naturales autóctonos.",
+    "en": "Parasitoids such as Pnigalio mediterraneus, Psyttalia concolor, Eurytoma martellii, Cyrtoptyx latipes and Eupelmus urozonus, and other native natural enemies.",
+    "src": [
+     "raif-olivar-boletin",
+     "junta-mosca-olivo"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Mantener olivarda (Dittrichia viscosa), alcaparras u otras plantas que favorezcan a los parasitoides, y setos en las lindes.",
+     "en": "Keep false yellowhead (Dittrichia viscosa), capers or other plants that favour parasitoids, and hedges along the field edges.",
+     "src": [
+      "junta-mosca-olivo"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Recolección temprana, para reducir la generación de otoño.",
+     "en": "Harvest early to cut down the autumn generation.",
+     "src": [
+      "junta-mosca-olivo"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Labrar el suelo bajo el olivo después de la recolección, para reducir la población que inverna.",
+     "en": "Till the soil under the tree after harvest to reduce the overwintering population.",
+     "src": [
+      "junta-mosca-olivo"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Evitar el exceso de abonado nitrogenado y de vegetación; puede convenir regular el riego en verano.",
+     "en": "Avoid excess nitrogen and excess growth; regulating summer irrigation may help.",
+     "src": [
+      "junta-mosca-olivo"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Trampeo masivo y de atracción y muerte; donde la plaga es muy abundante no suele bastar por sí solo.",
+     "en": "Mass trapping and attract-and-kill; where the pest is very abundant it is usually not enough on its own.",
+     "src": [
+      "junta-mosca-olivo"
+     ]
+    },
+    {
+     "method": "chemical",
+     "eco": false,
+     "es": "Si hace falta, tratamientos cebo antes que tratamientos a todo el árbol, con productos del Registro del MAPA.",
+     "en": "If needed, bait sprays rather than full-canopy sprays, with products from the Spanish register.",
+     "src": [
+      "junta-mosca-olivo"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Vigilar desde el envero. Los veranos frescos (máximas por debajo de 32 °C) favorecen la plaga. Las variedades gordal, manzanilla y hojiblanca son más sensibles. El fruto es receptivo a la picadura a partir de 10 mm y con el hueso endurecido. El seguimiento se hace con trampas cromotrópicas y contando frutos picados.",
+    "en": "Monitor from colour change. Cool summers (maxima below 32 °C) favour the pest. Gordal, Manzanilla and Hojiblanca are more susceptible. Fruit becomes susceptible at 10 mm with a hardened stone. Monitoring uses yellow sticky traps and counts of punctured fruit.",
+    "src": [
+     "junta-mosca-olivo",
+     "raif-olivar-protocolo"
+    ]
+   },
+   "links": [
+    {
+     "type": 187,
+     "role": "enemies",
+     "match": "olive fly"
+    }
+   ]
+  },
+  {
+   "id": "pistachio-stink-bugs",
+   "kind": "pest",
+   "latin": "Spilostethus pandurus, Acrosternum, Carpocoris, Eurydema ornata, Gonocerus, Camptopus lateralis",
+   "name": {
+    "es": "Chinches del pistachero",
+    "en": "Pistachio stink bugs"
+   },
+   "hosts": [
+    "Pistachio"
+   ],
+   "hosts_src": [
+    "mapa-gip-pistacho"
+   ],
+   "symptoms": {
+    "es": "Picaduras en el fruto que pueden infectarse (estigmatomicosis). Hay que comprobar que el daño es de chinches vareando ramas sobre un papel o tela blanca.",
+    "en": "Feeding punctures on the nut that can become infected (stigmatomycosis). Check that the damage is due to bugs by beating branches over white paper or cloth.",
+    "src": [
+     "mapa-gip-pistacho"
+    ]
+   },
+   "enemies": {
+    "es": "Moscas taquínidas (Trichopoda), avispillas esceliónidas como Trissolcus basalis, chinches redúvidos y arañas.",
+    "en": "Tachinid flies (Trichopoda), scelionid wasps such as Trissolcus basalis, assassin bugs and spiders.",
+    "src": [
+     "mapa-gip-pistacho"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Alforfón (Fagopyrum) y girasol como cultivos trampa de pentatómidos y coreidos.",
+     "en": "Buckwheat (Fagopyrum) and sunflower as trap crops for pentatomid and coreid bugs.",
+     "src": [
+      "mapa-gip-pistacho"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Tolerar otras hierbas en el cultivo, que mantienen las poblaciones de enemigos naturales.",
+     "en": "Tolerate other plants in the orchard, which sustain natural enemies.",
+     "src": [
+      "mapa-gip-pistacho"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "En la práctica no suele requerir tratamiento químico específico.",
+    "en": "In practice it rarely needs a specific chemical treatment.",
+    "src": [
+     "mapa-gip-pistacho"
+    ]
+   },
+   "links": [
+    {
+     "type": 192,
+     "role": "trap",
+     "match": "stink bugs"
+    }
+   ]
+  },
+  {
+   "id": "pistachio-psyllid",
+   "kind": "pest",
+   "latin": "Agonoscena pistaciae",
+   "name": {
+    "es": "Psila del pistacho",
+    "en": "Pistachio psyllid"
+   },
+   "hosts": [
+    "Pistachio"
+   ],
+   "hosts_src": [
+    "mapa-gip-pistacho"
+   ],
+   "enemies": {
+    "es": "Ácaros, avispillas parasitoides, crisopas y mariquitas espontáneos.",
+    "en": "Wild predatory mites, parasitoid wasps, lacewings and ladybirds.",
+    "src": [
+     "mapa-gip-pistacho"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Setos refugio en las lindes o cubierta vegetal en las calles, si el agua lo permite.",
+     "en": "Refuge hedges along the edges, or ground cover between rows if water allows.",
+     "src": [
+      "mapa-gip-pistacho"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Vigilar con lupa las hojas bajas de las cornicabras desde la brotación (marzo-abril).",
+     "en": "Check the lower leaves of terebinth rootstocks with a hand lens from bud burst (March-April).",
+     "src": [
+      "mapa-gip-pistacho"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Trampas cromotrópicas adhesivas para reducir los adultos.",
+     "en": "Coloured sticky traps to reduce adults.",
+     "src": [
+      "mapa-gip-pistacho"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "No hay umbral definido; por analogía con la psila del peral, 10-15 % de órganos afectados. Si se detecta a finales de verano, el control es más eficaz la primavera siguiente.",
+    "en": "No defined threshold; by analogy with pear psylla, 10-15% of organs affected. If found in late summer, control works better the following spring.",
+    "src": [
+     "mapa-gip-pistacho"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "clytra",
+   "kind": "pest",
+   "latin": "Labidostomis lusitanica",
+   "name": {
+    "es": "Clitra",
+    "en": "Clytrine leaf beetle"
+   },
+   "hosts": [
+    "Pistachio"
+   ],
+   "hosts_src": [
+    "mapa-gip-pistacho"
+   ],
+   "symptoms": {
+    "es": "Ataques repentinos, en focos aislados, de grupos de adultos que devoran los brotes tiernos.",
+    "en": "Sudden attacks, in isolated patches, by groups of adults eating tender shoots.",
+    "src": [
+     "mapa-gip-pistacho"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Fomentar hierbas de la familia de las poligonáceas, que atraen al insecto y reducen el daño al pistachero.",
+     "en": "Encourage plants of the dock family (Polygonaceae), which draw the beetle away from pistachio.",
+     "src": [
+      "mapa-gip-pistacho"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "En injertos del año, no cortar el patrón por encima del injerto, para que sirva de cebo.",
+     "en": "On this year's grafts, do not cut back the rootstock above the graft, so it acts as a decoy.",
+     "src": [
+      "mapa-gip-pistacho"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "En ataques localizados, sacudir la planta sobre una bolsa a primera hora de la mañana o al atardecer.",
+     "en": "In localised attacks, shake the plant over a bag early in the morning or at dusk.",
+     "src": [
+      "mapa-gip-pistacho"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "phytophthora-root-rot",
+   "kind": "disease",
+   "latin": "Phytophthora cinnamomi",
+   "name": {
+    "es": "Podredumbre de cuello y raíz (tristeza)",
+    "en": "Phytophthora root and collar rot"
+   },
+   "hosts": [
+    "Cherimoya"
+   ],
+   "hosts_src": [
+    "mapa-gip-chirimoyo"
+   ],
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Plantar en suelos ligeros, profundos y bien drenados, con materia orgánica; riego equilibrado.",
+     "en": "Plant in light, deep, well-drained soils with organic matter; balanced irrigation.",
+     "src": [
+      "mapa-gip-chirimoyo"
+     ]
+    },
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Evitar que se propague con el agua de riego o con tierra en herramientas y calzado.",
+     "en": "Avoid spreading it with irrigation water or soil on tools and boots.",
+     "src": [
+      "mapa-gip-chirimoyo"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "En vivero, inocular los plantones con el hongo Ceratobasidium.",
+     "en": "In the nursery, inoculate seedlings with the fungus Ceratobasidium.",
+     "src": [
+      "mapa-gip-chirimoyo"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "El control químico es lento, caro e incluso inviable cuando la enfermedad está avanzada.",
+    "en": "Chemical control is slow, costly and may be unworkable once the disease is advanced.",
+    "src": [
+     "mapa-gip-chirimoyo"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "mealybugs",
+   "kind": "pest",
+   "latin": "Planococcus citri, Pseudococcus longispinus",
+   "name": {
+    "es": "Cotonets (cochinillas algodonosas)",
+    "en": "Mealybugs"
+   },
+   "hosts": [
+    "Cherimoya"
+   ],
+   "hosts_src": [
+    "mapa-gip-chirimoyo"
+   ],
+   "enemies": {
+    "es": "Parasitoides Leptomastix dactylopii y Leptomastidea abnormis; depredadores Cryptolaemus montrouzieri, Scymnus y Leucopis.",
+    "en": "Parasitoids Leptomastix dactylopii and Leptomastidea abnormis; predators Cryptolaemus montrouzieri, Scymnus and Leucopis.",
+    "src": [
+     "mapa-gip-chirimoyo"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Podar y eliminar las partes más afectadas, e impedir que las hormigas suban al árbol.",
+     "en": "Prune out the worst-affected parts and stop ants climbing the tree.",
+     "src": [
+      "mapa-gip-chirimoyo"
+     ]
+    },
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Mantener cubierta vegetal y márgenes para favorecer la fauna auxiliar.",
+     "en": "Keep ground cover and margins to favour beneficial fauna.",
+     "src": [
+      "mapa-gip-chirimoyo"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "olive-moth",
+   "kind": "pest",
+   "latin": "Prays oleae",
+   "name": {
+    "es": "Polilla del olivo (prays)",
+    "en": "Olive moth"
+   },
+   "hosts": [
+    "Olive"
+   ],
+   "hosts_src": [
+    "raif-olivar-protocolo"
+   ],
+   "enemies": {
+    "es": "Las larvas de crisopa (Chrysoperla carnea) depredan los huevos y las larvas pequeñas de la polilla.",
+    "en": "Lacewing larvae (Chrysoperla carnea) prey on the moth's eggs and young larvae.",
+    "src": [
+     "raif-olivar-boletin"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Seguimiento con trampas de embudo con feromona (dos por parcela de control).",
+     "en": "Monitor with pheromone funnel traps (two per monitoring plot).",
+     "src": [
+      "raif-olivar-protocolo"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "olive-leaf-spot",
+   "kind": "disease",
+   "latin": "Fusicladium oleagineum (Spilocaea oleagina)",
+   "name": {
+    "es": "Repilo",
+    "en": "Olive leaf spot"
+   },
+   "hosts": [
+    "Olive"
+   ],
+   "hosts_src": [
+    "raif-olivar-protocolo",
+    "raif-olivar-boletin"
+   ],
+   "notes": {
+    "es": "Aparece sobre todo junto a arroyos, en barrancos y en zonas de sombra, con condensación sobre la hoja y temperaturas cercanas a 14 °C. Para germinar necesita agua libre y entre 8 y 24 °C (óptimo 20 °C). Se dispersa con la lluvia y el viento.",
+    "en": "It appears mainly along streams, in gullies and shaded spots, with condensation on leaves and temperatures around 14 °C. It needs free water and 8-24 °C (optimum 20 °C) to germinate, and spreads with rain and wind.",
+    "src": [
+     "raif-olivar-boletin"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "olive-bark-moth",
+   "kind": "pest",
+   "latin": "Euzophera pinguis",
+   "name": {
+    "es": "Abichado",
+    "en": "Olive bark moth"
+   },
+   "hosts": [
+    "Olive"
+   ],
+   "hosts_src": [
+    "raif-olivar-boletin"
+   ],
+   "symptoms": {
+    "es": "Las larvas entran en el tronco por heridas, cortes de poda, tubérculos y grietas. Los daños más graves se dan en olivar joven.",
+    "en": "Larvae bore into the trunk through wounds, pruning cuts, knots and cracks; the worst damage is in young groves.",
+    "src": [
+     "raif-olivar-boletin"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Hacer las mínimas heridas al olivo y no podar ni desvaretar en los periodos de máximo vuelo de los adultos.",
+     "en": "Wound the tree as little as possible and avoid pruning and sucker removal during peak adult flight.",
+     "src": [
+      "raif-olivar-boletin"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "olive-violet-scale",
+   "kind": "pest",
+   "latin": "Parlatoria oleae",
+   "name": {
+    "es": "Cochinilla violeta",
+    "en": "Olive scale"
+   },
+   "hosts": [
+    "Olive"
+   ],
+   "hosts_src": [
+    "raif-olivar-boletin"
+   ],
+   "symptoms": {
+    "es": "Manchas en la aceituna por la succión, sin melaza. En aceituna de molino puede bajar el rendimiento graso. Abunda en la cara norte y en copas densas.",
+    "en": "Spots on the olives from feeding, without honeydew; in oil olives it can lower oil yield. Commoner on the north side and in dense canopies.",
+    "src": [
+     "raif-olivar-boletin"
+    ]
+   },
+   "enemies": {
+    "es": "Registra altas tasas de parasitismo.",
+    "en": "It shows high parasitism rates.",
+    "src": [
+     "raif-olivar-boletin"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "almond-lace-bug",
+   "kind": "pest",
+   "latin": "Monosteira unicostata",
+   "name": {
+    "es": "Tigre del almendro",
+    "en": "Almond lace bug"
+   },
+   "hosts": [
+    "Almond",
+    "Peach",
+    "Plum"
+   ],
+   "hosts_src": [
+    "raif-almendro-protocolo"
+   ],
+   "symptoms": {
+    "es": "Punteado en el haz y puntos negros de excrementos en el envés. En ataques fuertes las hojas caen y el árbol detiene su crecimiento.",
+    "en": "Speckling on the upper leaf and black droppings underneath; in heavy attacks leaves fall and growth stops.",
+    "src": [
+     "raif-almendro-protocolo",
+     "raif-almendro-boletin"
+    ]
+   },
+   "enemies": {
+    "es": "Chinches antocóridos, cecidómidos y mariquitas.",
+    "en": "Anthocorid bugs, gall midges and ladybirds.",
+    "src": [
+     "raif-almendro-protocolo"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Recoger en invierno la hoja seca del suelo y encalar los troncos al final de la última generación.",
+     "en": "Collect fallen dry leaves in winter and whitewash trunks after the last generation.",
+     "src": [
+      "raif-almendro-protocolo"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Umbral: 5 % de brotes con formas vivas, de junio a final del verano; tratar cuando haya eclosionado el 50 % de los huevos.",
+    "en": "Threshold: 5% of shoots with live stages, June to late summer; treat when 50% of eggs have hatched.",
+    "src": [
+     "raif-almendro-protocolo"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "peach-twig-borer",
+   "kind": "pest",
+   "latin": "Anarsia lineatella",
+   "name": {
+    "es": "Anarsia",
+    "en": "Peach twig borer"
+   },
+   "hosts": [
+    "Almond",
+    "Peach",
+    "Nectarine",
+    "Apricot",
+    "Plum"
+   ],
+   "hosts_src": [
+    "raif-almendro-protocolo"
+   ],
+   "symptoms": {
+    "es": "Seca los brotes y provoca la caída temprana del fruto. La primera generación es la más dañina.",
+    "en": "Shoots dry out and fruit drops early; the first generation does most damage.",
+    "src": [
+     "raif-almendro-protocolo"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Seguimiento con trampas («polilleros»), dos por parcela de control.",
+     "en": "Monitor with moth traps, two per monitoring plot.",
+     "src": [
+      "raif-almendro-protocolo"
+     ]
+    }
+   ],
+   "notes": {
+    "es": "Tres generaciones; inverna como larva. Umbral: más de 5 adultos por trampa y día, 3 % de brotes atacados o 1 % de frutos dañados.",
+    "en": "Three generations; overwinters as a larva. Threshold: over 5 adults per trap per day, 3% of shoots attacked or 1% of fruit damaged.",
+    "src": [
+     "raif-almendro-protocolo"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "capnodis",
+   "kind": "pest",
+   "latin": "Capnodis tenebrionis",
+   "name": {
+    "es": "Gusano cabezudo",
+    "en": "Peach flat-headed borer"
+   },
+   "hosts": [
+    "Almond",
+    "Peach",
+    "Apricot",
+    "Plum",
+    "Cherry"
+   ],
+   "hosts_src": [
+    "raif-almendro-protocolo"
+   ],
+   "symptoms": {
+    "es": "Las larvas comen las raíces, que es el daño más grave, y el árbol se debilita y se seca. Su ciclo dura dos años.",
+    "en": "Larvae feed on the roots, the worst damage, and the tree weakens and dries out; the cycle lasts two years.",
+    "src": [
+     "raif-almendro-protocolo"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Prefiere los almendros injertados sobre melocotonero, en secano y en suelos arenosos.",
+     "en": "It prefers almonds on peach rootstock, rainfed and on sandy soils.",
+     "src": [
+      "raif-almendro-protocolo"
+     ]
+    },
+    {
+     "method": "physical",
+     "eco": true,
+     "es": "Láminas de polietileno enterradas al pie del árbol.",
+     "en": "Polyethylene sheets buried at the foot of the tree.",
+     "src": [
+      "raif-almendro-protocolo"
+     ]
+    }
+   ],
+   "treatment": [
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Formulados de nematodos entomopatógenos.",
+     "en": "Entomopathogenic nematode products.",
+     "src": [
+      "raif-almendro-protocolo"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "almond-leaf-moth",
+   "kind": "pest",
+   "latin": "Aglaope infausta",
+   "name": {
+    "es": "Orugueta del almendro",
+    "en": "Almond leaf skeletoniser"
+   },
+   "hosts": [
+    "Almond"
+   ],
+   "hosts_src": [
+    "raif-almendro-protocolo"
+   ],
+   "symptoms": {
+    "es": "Las larvas pueden devorar todas las hojas y, en ataques fuertes, también el fruto.",
+    "en": "Larvae can strip all the leaves and, in severe attacks, also eat the fruit.",
+    "src": [
+     "raif-almendro-protocolo"
+    ]
+   },
+   "links": []
+  },
+  {
+   "id": "almond-bark-beetle",
+   "kind": "pest",
+   "latin": "Scolytus amygdali",
+   "name": {
+    "es": "Barrenillo del almendro",
+    "en": "Almond bark beetle"
+   },
+   "hosts": [
+    "Almond"
+   ],
+   "hosts_src": [
+    "raif-almendro-protocolo"
+   ],
+   "symptoms": {
+    "es": "Plaga secundaria que ataca a los árboles debilitados por cualquier causa, con galerías en brotes, ramas y tronco.",
+    "en": "A secondary pest attacking trees weakened for any reason, with galleries in shoots, branches and trunk.",
+    "src": [
+     "raif-almendro-protocolo"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "biological",
+     "eco": true,
+     "es": "Mantener cubiertas y márgenes vegetales para favorecer a los enemigos naturales.",
+     "en": "Keep ground cover and vegetated margins to favour natural enemies.",
+     "src": [
+      "raif-almendro-protocolo"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "almond-red-leaf-blotch",
+   "kind": "disease",
+   "latin": "Polystigma ochraceum (P. fulvum)",
+   "name": {
+    "es": "Mancha ocre",
+    "en": "Almond red leaf blotch"
+   },
+   "hosts": [
+    "Almond"
+   ],
+   "hosts_src": [
+    "raif-almendro-protocolo",
+    "raif-almendro-boletin"
+   ],
+   "symptoms": {
+    "es": "Manchas verdes que pasan a amarillo pardo; defoliación intensa, peor con el calor y la sequía del verano.",
+    "en": "Green spots turning yellow-brown; heavy leaf drop, worse in summer heat and drought.",
+    "src": [
+     "raif-almendro-boletin"
+    ]
+   },
+   "prevention": [
+    {
+     "method": "cultural",
+     "eco": true,
+     "es": "Retirar del suelo las hojas afectadas para reducir el inóculo.",
+     "en": "Remove infected leaves from the ground to reduce inoculum.",
+     "src": [
+      "raif-almendro-boletin"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "almond-shot-hole",
+   "kind": "disease",
+   "latin": "Stigmina carpophila (Coryneum beyerinckii)",
+   "name": {
+    "es": "Cribado",
+    "en": "Shot hole"
+   },
+   "hosts": [
+    "Almond"
+   ],
+   "hosts_src": [
+    "raif-almendro-protocolo",
+    "raif-almendro-boletin"
+   ],
+   "symptoms": {
+    "es": "Manchas pardas circulares cuyo centro se necrosa y cae, dejando agujeros con un halo amarillo oscuro.",
+    "en": "Round brown spots whose centre dies and drops out, leaving holes with a dark yellow halo.",
+    "src": [
+     "raif-almendro-boletin"
+    ]
+   },
+   "notes": {
+    "es": "Umbral orientativo: 5 % de hojas con síntomas.",
+    "en": "Guide threshold: 5% of leaves with symptoms.",
+    "src": [
+     "raif-almendro-protocolo"
     ]
    },
    "links": []

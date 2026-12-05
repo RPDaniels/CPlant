@@ -110,6 +110,8 @@ def main():
     for p in data["pests"]:
         out = {k: v for k, v in p.items() if k not in ("hosts", "links")}
         out["hosts"] = sorted(plant_ids[h] for h in p.get("hosts", []))
+        out.setdefault("prevention", [])
+        out.setdefault("treatment", [])
         # [LT_ID, papel]; el texto «match» sólo sirve para la validación
         out["links"] = [[ln["type"], ln["role"]] for ln in p.get("links", [])]
         pests.append(out)
