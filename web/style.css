@@ -229,6 +229,15 @@ li.edge.unknown { border-left-style: dashed; }
 .conf.unverified { border-style: dashed; }
 .src { font-size: 10.5px; color: var(--muted); }
 a.src { text-decoration: underline; text-underline-offset: 2px; }
+/* Origen de los datos (origin.js): un punto de color por tipo de fuente y la marca de traducción */
+.src[class*="tipo-"]::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  margin-right: 3px; vertical-align: 1px; border: 1px solid var(--muted); }
+.src.tipo-oficial::before { background: var(--good); border-color: var(--good); }
+.src.tipo-academica::before { background: var(--member); border-color: var(--member); }
+.src.tipo-divulgacion::before { background: var(--mixed); border-color: var(--mixed); }
+.src.tipo-sin-fuente::before { background: transparent; border-style: dashed; }
+.orig-tr { font-size: 10.5px; padding: 0 6px; border-radius: 999px; border: 1px dashed var(--mixed); color: var(--muted); white-space: nowrap; }
+.orig-legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .conf-filter { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
 .conf-filter .input { width: auto; padding: 2px 6px; font-size: 12px; }
 .conf-filter select { flex: none; max-width: 220px; }

@@ -331,6 +331,10 @@
   "bsvp-neuropteros-aguacate": {
    "title": "Vela, J. M., Boyero, J. R., Wong, M. E. y Monserrat, V. J. Neuropteroides en plantaciones de aguacate en el sur de España. Boletín de Sanidad Vegetal. Plagas 38: 213-221 (2012)",
    "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/revistas/pdf_Plagas/BSVP_38_02_213_221.pdf"
+  },
+  "boja-rep-aguacate-2023": {
+   "title": "Junta de Andalucía. Orden de 29 de marzo de 2023 por la que se aprueba el Reglamento Específico de Producción Integrada de Aguacate (BOJA n.º 74, 20 de abril de 2023), cuadro 5",
+   "url": "https://juntadeandalucia.es/boja/2023/74/BOJA23-074-00024-6993-01_00282030.pdf"
   }
  },
  "pests": [
@@ -6456,11 +6460,11 @@
     }
    ],
    "notes": {
-    "es": "Los acaricidas sólo se recomiendan si la defoliación llega a quemar los frutos. El Reglamento de Producción Integrada fija el umbral en más del 91 % de hojas con formas móviles.",
-    "en": "Acaricides are only advised when defoliation leads to sunburnt fruit. The Integrated Production rules set the threshold at over 91% of leaves with mobile stages.",
+    "es": "Los acaricidas sólo se recomiendan si la defoliación llega a quemar los frutos. El Reglamento Específico de Producción Integrada de Aguacate de Andalucía (2023) fija el umbral de intervención en más del 91 % de hojas de primavera con formas móviles (larvas, ninfas o adultos) y con defoliación, de final de primavera a noviembre.",
+    "en": "Acaricides are only advised when defoliation leads to sunburnt fruit. Andalusia's Integrated Production rules for avocado (2023) set the action threshold at over 91% of spring leaves with mobile stages (larvae, nymphs or adults) and defoliation, from late spring to November.",
     "src": [
      "raif-acaro-cristalino",
-     "raif-aguacate-cadiz"
+     "boja-rep-aguacate-2023"
     ]
    },
    "links": [
