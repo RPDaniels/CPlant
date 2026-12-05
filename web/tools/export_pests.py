@@ -12,6 +12,10 @@ Comprueba, y falla si algo no cuadra:
     plaga (por si la revisión de relaciones renumera o reescribe tipos)
 
 Con --check sólo valida, sin escribir.
+
+El francés se añade al exportar desde data/fr/plagas.json, una memoria de traducción
+(texto español -> francés). Si se cambia o se añade un texto español sin traducirlo,
+la exportación lo avisa y la app muestra el español en su lugar.
 """
 import argparse
 import json
@@ -89,10 +93,33 @@ def validate(data, plant_ids, link_types):
     return errors
 
 
+def add_french(pests, memory):
+    """Pone «fr» en cada texto {es, en} cuya versión española esté en la memoria."""
+    missing = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get("es"), str):
+                if o["es"] in memory:
+                    o["fr"] = memory[o["es"]]
+                else:
+                    missing.append(o["es"])
+            for k, v in o.items():
+                if k not in ("es", "en", "fr"):
+                    walk(v)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x)
+
+    walk(pests)
+    return missing
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=os.path.join(ROOT, "CPlants.db"))
     ap.add_argument("--src", default=os.path.join(ROOT, "data", "plagas.json"))
+    ap.add_argument("--fr", default=os.path.join(ROOT, "data", "fr", "plagas.json"))
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
 
@@ -116,6 +143,7 @@ def main():
         out["links"] = [[ln["type"], ln["role"]] for ln in p.get("links", [])]
         pests.append(out)
 
+    missing_fr = add_french(pests, load(args.fr)) if os.path.exists(args.fr) else ["*"]
     if args.check:
         print(f"OK: {len(pests)} fichas válidas")
         return
@@ -128,6 +156,8 @@ def main():
     n_links = sum(len(p["links"]) for p in pests)
     print(f"{len(pests)} plagas y enfermedades, {sum(len(p['hosts']) for p in pests)} hospedantes, "
           f"{n_links} tipos de relación enlazados -> {out_path}")
+    if missing_fr:
+        print(f"AVISO: {len(missing_fr)} textos sin traducir al francés en data/fr/plagas.json", file=sys.stderr)
 
 
 if __name__ == "__main__":

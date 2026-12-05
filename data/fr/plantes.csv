@@ -1,0 +1,181 @@
+id,latin,es,en,fr,fuente
+1,A. schoenoprasum,Cebolletas,Chives,Ciboulette,dlr-rlp-145
+2,A. sativum,Ajo,Garlic,Ail,dlr-rlp-145
+3,A. porrum syn A. ampeloprasum,Puerro,Leek,Poireau,dlr-rlp-145
+4,A. cepa,Cebolla,Onion,Oignon,dlr-rlp-145
+5,A. cepa aggregatum,Chalota,Shallot,Échalote,dlr-rlp-145
+6,B. oleracea botrytis,Brócoli,Broccoli,Brocoli,dlr-rlp-145
+7,B. oleracea gemmifera,Coles de Bruselas,Brussels sprouts,Chou de Bruxelles,dlr-rlp-145
+8,B. oleracea capitata,Repollo,Cabbage,Chou pommé,uso-comun
+9,B. oleracea botrytis,Coliflor,Cauliflower,Chou-fleur,dlr-rlp-145
+10,B. rapa pekinensis,Col china,Chinese cabbage,Chou chinois,dlr-rlp-145
+11,B. oleracea capitata,Col temprana,Early cabbage,Chou pommé hâtif,uso-comun
+12,B. oleracea acephela,Kale,Kale,Chou frisé,dlr-rlp-145
+13,B. napus,Rutabaga,Swede,Rutabaga,dlr-rlp-145
+14,B. oleracea gongylodes,Colinabo,Kohlrabi,Chou-rave,dlr-rlp-145
+15,B. campestris syn. B. rapa rapifera,Nabo,Turnip,Navet,dlr-rlp-145
+16,Cucumis sativus,Pepino,Cucumber,Concombre,dlr-rlp-145
+17,Cucurbita pepo,Calabacín,"Marrow, courgette",Courgette,dlr-rlp-145
+18,Cucumis melo,Melón,Melon,Melon,dlr-rlp-145
+19,Cucurbita maxima,Calabaza,Pumpkin,Potiron,dlr-rlp-145
+20,Cucumis sativus,Pepino rugoso,Ridge cucumber,Concombre épineux,dlr-rlp-145
+21,Cucurbita pepo,Calabaza larga,Squash,Courge,uso-comun
+22,Citrullus lanatus,Sandía,Watermelon,Pastèque,dlr-rlp-145
+23,Vicia faba,Haba,Broad bean,Fève,uso-comun
+24,Phaseolus vulgaris,Judía de enrame,Climbing french bean,Haricot à rames,dlr-rlp-145
+25,Phaseolus vulgaris,Judía de mata baja,Dwarf french bean,Haricot nain,dlr-rlp-145
+26,Phaseolus coccineus,Habichuelas,Runner bean,Haricot d'Espagne,dlr-rlp-145
+27,Pisum sativum,Guisante,Pea,Pois,dlr-rlp-145
+28,Glycine max,Haba de soja,Soya bean,Soja,dlr-rlp-145
+29,Solanum melongena,Berenjena,Aubergine,Aubergine,dlr-rlp-145
+30,Capsicum frutescens,Pimiento chile,Chilli pepper,Piment,dlr-rlp-145
+31,Capsicum annuum,Pimiento dulce,Sweet pepper,Poivron,dlr-rlp-145
+32,Solanum tuberosum,Patata,Potato,Pomme de terre,dlr-rlp-145
+33,Solanum lycopersicum,Tomate,Tomato,Tomate,dlr-rlp-145
+34,Asparagus officinalis,Espárragos,Asparagus,Asperge,dlr-rlp-145
+35,Beta vulgaris,Remolacha,Beet,Betterave,dlr-rlp-145
+36,Beta vulgaris cicula,Acelga,Swiss chard,"Blette, poirée",dlr-rlp-145
+37,Daucus carota,Zanahoria,Carrot,Carotte,dlr-rlp-145
+38,Apium graveolens rapaceum,Apio nabo,Celeriac,Céleri-rave,dlr-rlp-145
+39,Apium graveolens,Apio,Celery,Céleri,dlr-rlp-145
+40,Cynara scolymus,Alcachofa,Globe artichoke,Artichaut,dlr-rlp-145
+41,Helianthus tuberosus,"Tupinambo, Pataca",Jerusalem artichoke,Topinambour,dlr-rlp-145
+42,Lactuca sativa,Lechuga,Lettuce,Laitue,dlr-rlp-145
+43,Oxalis tuberosa,Oca,Oca,Oca,eppo-gd
+44,Hibiscus esculentus syn. Abelmoschus esculentus,Okra,Okra,Gombo,dlr-rlp-145
+45,Pastinaca sativa,Chirivía,Parsnip,Panais,dlr-rlp-145
+46,Raphanus sativus,Rábano,Radish,Radis,dlr-rlp-145
+47,Tragopogon porrifolius,Salsifí,Salsify,Salsifis,uso-comun
+48,Scorzonera hispanica,Escorzonera,Scorzonera,"Scorsonère, salsifis noir",dlr-rlp-145
+49,Spinacia oleracea,Espinaca,Spinach,Épinard,dlr-rlp-145
+50,Dioscorea alata,Ñame,Yam,Igname ailée,uso-comun
+51,Angelica archangelica syn. A. officinalis,Angélica,Angelica,Angélique,uso-comun
+52,Pimpinella anisum,Anís,Anise,Anis vert,uso-comun
+53,Ocimum basilicum,Albahaca,Basil,Basilic,dlr-rlp-145
+54,Monarda didyma,Bergamota,Bergamot,Monarde,uso-comun
+55,Borago officinalis,Borraja,Borage,Bourrache,dlr-rlp-145
+56,Cannabis sativa,Cáñamo,Cannabis,Chanvre,uso-comun
+57,Carum carvi,Alcaravea,Caraway,Carvi,uso-comun
+58,Nepeta cataria,Hierba gatera,Catmint,Herbe aux chats,eppo-gd
+59,Chamaemelum nobile syn. Anthemis nobilis,Manzanilla,Chamomile,Camomille romaine,uso-comun
+60,Anthriscus cerefolium,Perifollo,Chervil,Cerfeuil,dlr-rlp-145
+61,Coriandrum sativum,Cilantro,Coriander,Coriandre,uso-comun
+62,Anethum graveolens,Eneldo,Dill,Aneth,dlr-rlp-145
+63,Foeniculum vulgare,Hinojo,Fennel,Fenouil,uso-comun
+64,Marrubium vulgare,Marrubio,Horehound,Marrube blanc,uso-comun
+65,Armoracia rusticana,Rábano picante,Horseradish,Raifort,dlr-rlp-145
+66,Hyssopus officinalis,Hisopo,Hyssop,Hysope,dlr-rlp-145
+67,Lavandula angustifolia,Lavanda,Lavender,Lavande vraie,uso-comun
+68,Melissa officinalis,Melisa,Lemon balm,Mélisse,dlr-rlp-145
+69,Levisticum officinale,Apio de monte,Lovage,Livèche,dlr-rlp-145
+70,Origanum majorana,Mejorana,Marjoram,Marjolaine,dlr-rlp-145
+71,Mentha spp.,Hierbabuena,Mint,Menthe,uso-comun
+72,Petroselinum crispum,Perejil,Parsley,Persil,dlr-rlp-145
+73,Mentha pulegium,Poleo,Pennyroyal,Menthe pouliot,uso-comun
+74,Mentha × piperita,Menta,Peppermint,Menthe poivrée,uso-comun
+75,Ruta graveolens,Ruda,Rue,Rue,dlr-rlp-145
+77,Rosmarinus officinalis,Romero,Rosemary,Romarin,dlr-rlp-145
+78,Salvia officinalis,Salvia,Sage,Sauge,dlr-rlp-145
+79,Artemisia abrotanum,Abrótano,Southernwood,Aurone,uso-comun
+80,Satureja hortensis,Ajedrea,Summer savory,Sarriette des jardins,dlr-rlp-145
+81,Tanacetum vulgare,Tanaceto,Tansy,Tanaisie,uso-comun
+82,Artemisia dracunculus,Estragón,Tarragon,Estragon,dlr-rlp-145
+83,Thymus spp.,Tomillo,Thyme,Thym,dlr-rlp-145
+84,Valeriana officinalis,Valeriana,Valerian,Valériane,uso-comun
+85,Satureja montana,Hisopillo,Winter savory,Sarriette des montagnes,uso-comun
+86,Artemisia absinthium,Ajenjo,Wormwood,Absinthe,uso-comun
+87,Avena sativa,Avena,Oats,Avoine,uso-comun
+88,Zea mays,Maíz dulce,"Sweetcorn,Maize",Maïs doux,dlr-rlp-145
+89,Triticum aestivum,Trigo,Wheat,Blé,uso-comun
+90,Chrysanthemum,Crisantemo,Chrysanthemum,Chrysanthème,uso-comun
+91,Aquilegia,Aquilegia,Columbine,Ancolie,uso-comun
+92,Agrostemma githago,Githago,Corncockle,Nielle des blés,uso-comun
+93,Linum usitatissimum,Lino,Flax,Lin,uso-comun
+94,Digitalis,Dedalera,Foxglove,Digitale,uso-comun
+95,Gladiolus,Gladiolo,Gladiolus,Glaïeul,uso-comun
+96,Tagetes,Tagete,Marigold,"Tagète, œillet d'Inde",uso-comun
+97,Ipomoea,Gloria de la mañana,Morning glory,Ipomée,uso-comun
+98,Tropaeolum majus,Capuchina,Nasturtium,Capucine,dlr-rlp-145
+99,Rosa,Rosa,Rose,Rosier,uso-comun
+100,Helianthus annuus,Girasol,Sunflower,Tournesol,uso-comun
+101,Achillea,Milenrama,Yarrow,Achillée,uso-comun
+102,Malus sylvestris,Manzana,Apple,Pomme,uso-comun
+103,Prunus armeniaca,Albaricoque,Apricot,Abricot,uso-comun
+104,Rubus ulmifolius,Zarzamora,Blackberry,Ronce,uso-comun
+105,Vaccinium,Arándano,Blueberry,Myrtille,uso-comun
+106,Prunus avium,Cereza,Cherry,Cerise,uso-comun
+108,Vaccinium oxycoccus,Arándano rojo,Cranberry,Canneberge,uso-comun
+109,Ribes,Grosella,Currant,Groseille,uso-comun
+110,Ficus,Higo,Fig,Figue,uso-comun
+111,Ribes uva-crispa,Grosella espinosa,Gooseberry,Groseille à maquereau,uso-comun
+112,Vitis vinifera,Uva,Grape,Raisin,uso-comun
+113,Morus nigra,Morera,Mulberry,Mûrier noir,uso-comun
+114,Prunus persica var. nectarina,Nectarina,Nectarine,Nectarine,uso-comun
+115,Prunus persica syn. Persica vulgaris,Melocotón,Peach,Pêche,uso-comun
+116,Pyrus communis,Pera,Pear,Poire,uso-comun
+117,Prunus domestica,Ciruela,Plum,Prune,uso-comun
+118,Cydonia vulgaris,Membrillo,Quince,Coing,uso-comun
+119,Rubus idaeus,Frambuesa,Raspberry,Framboise,uso-comun
+120,Rheum rhaponticum,Ruibarbo,Rhubarb,Rhubarbe,dlr-rlp-145
+121,Fragaria,Fresa,Strawberry,Fraise,dlr-rlp-145
+122,Convolvulus,Enredadera,Bindweed,Liseron,uso-comun
+123,Trifolium spp.,Trébol,Clover,Trèfle,uso-comun
+124,Elymus repens,Gramilla,Couch grass,Chiendent,uso-comun
+125,Aegopodium podagraria,Aegopodium,Ground elder,Égopode,uso-comun
+126,Equisetum,Cola de caballo,Marestail,Prêle,uso-comun
+127,Amaranthus retroflexus,Amaranto,Amaranth,Amarante,uso-comun
+128,Hordeum vulgare,Cebada,Barley,Orge,uso-comun
+129,Laurus nobilis,Laurel,Bay,Laurier-sauce,uso-comun
+130,Solanum nigrum,Hierba mora,Black nightshade,Morelle noire,uso-comun
+131,Sinapis arvensis,Mostaza de campo,Charlock,Moutarde des champs,uso-comun
+132,Symphytum officinale,Consuelda,Comfrey,Consoude,uso-comun
+133,Taraxacum officinale,Diente de león,Dandelion,Pissenlit,dlr-rlp-145
+134,Lamium,Ortiga blanca,Deadnettle,Lamier,uso-comun
+135,Foeniculum vulgare azoricum,Hinojo de Florencia,Florence fennel,Fenouil de Florence,uso-comun
+136,A. dranunculus sativa,Estragón francés,French tarragon,Estragon français,uso-comun
+137,Zingiber officinale,Jengibre,Ginger,Gingembre,uso-comun
+138,Vicia hirsuta,Achicoria,Hairy tare,Vesce hérissée,eppo-gd
+139,Sisymbrium officinale,Erísimo,Hedge mustard,Sisymbre officinal,eppo-gd
+140,Polygonum,Sanguinaria,Knotweed,Renouée,uso-comun
+141,Tagetes minuta,Tagete mexicano,Mexican Marigold,Tagète des décombres,eppo-gd
+142,B. nigra,Mostaza,Mustard,Moutarde noire,uso-comun
+143,Urtica dioica,Ortiga,Nettle,Ortie,uso-comun
+144,Atriplex hortensis,Atriplex,Orache,Arroche des jardins,eppo-gd
+145,Arachis hypogaea,Cacahuete,Peanut,Arachide,uso-comun
+146,Lathyrus odoratus,Guisante de olor,Sweet pea,Pois de senteur,uso-comun
+147,Colocasia esculenta,Taro,Taro,Taro,uso-comun
+148,Juglans regia,Nogal,Walnut,Noyer,uso-comun
+149,Matricaria recutita,Manzanilla salvaje,Wild chamomile,Matricaire camomille,eppo-gd
+150,Solanum dulcamara,Dulcamara,Woody nightshade,Douce-amère,uso-comun
+152,B. oleracea capitata f. rubra,Lombarda,Red cabbage,Chou rouge,dlr-rlp-145
+153,Olea europaea,Olivo,Olive,Olivier,uso-comun
+154,Prunus dulcis,Almendro,Almond,Amandier,uso-comun
+155,Punica granatum,Granado,Pomegranate,Grenadier,uso-comun
+156,Ceratonia siliqua,Algarrobo,Carob,Caroubier,uso-comun
+157,Eriobotrya japonica,Níspero,Loquat,Néflier du Japon,uso-comun
+158,Pistacia vera,Pistachero,Pistachio,Pistachier,uso-comun
+159,Citrus × sinensis,Naranjo,Orange,Oranger,uso-comun
+160,Citrus × limon,Limonero,Lemon,Citronnier,uso-comun
+161,Cicer arietinum,Garbanzo,Chickpea,Pois chiche,uso-comun
+162,Lens culinaris,Lenteja,Lentil,Lentille,uso-comun
+163,Ipomoea batatas,Boniato,Sweet potato,Patate douce,uso-comun
+164,Cynara cardunculus,Cardo,Cardoon,Cardon,uso-comun
+165,Capparis spinosa,Alcaparra,Caper,Câprier,uso-comun
+166,Cyperus esculentus,Chufa,Tiger nut,Souchet comestible,eppo-gd
+167,Vicia sativa,Veza común,Common vetch,Vesce commune,uso-comun
+168,Lupinus albus,Altramuz,White lupin,Lupin blanc,uso-comun
+169,Medicago sativa,Alfalfa,Alfalfa,Luzerne,uso-comun
+170,Calendula officinalis,Caléndula,Pot marigold,Souci,uso-comun
+171,Lobularia maritima,Aliso marítimo,Sweet alyssum,Alysson maritime,eppo-gd
+172,Origanum vulgare,Orégano,Oregano,Origan,dlr-rlp-145
+173,Santolina chamaecyparissus,Santolina,Cotton lavender,Santoline,uso-comun
+174,Lavandula stoechas,Cantueso,French lavender,Lavande papillon,uso-comun
+175,Pistacia lentiscus,Lentisco,Mastic,Lentisque,eppo-gd
+176,Retama sphaerocarpa,Retama,White broom,Rétame,uso-comun
+177,Myrtus communis,"Mirto, arrayán",Myrtle,Myrte,uso-comun
+178,Arbutus unedo,Madroño,Strawberry tree,Arbousier,uso-comun
+179,Rhamnus alaternus,Aladierno,Mediterranean buckthorn,Nerprun alaterne,eppo-gd
+180,Opuntia ficus-indica,Chumbera,Prickly pear,Figuier de Barbarie,uso-comun
+181,Persea americana,Aguacate,Avocado,Avocatier,uso-comun
+182,Annona cherimola,Chirimoyo,Cherimoya,Chérimolier,eppo-gd
+183,Mangifera indica,Mango,Mango,Manguier,uso-comun

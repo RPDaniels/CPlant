@@ -35,7 +35,11 @@
     for (const [k, v] of Object.entries(e.plants || {})) {
       const id = Number(k);
       if (v === null) plants.delete(id);
-      else plants.set(id, { id, en: v.en || "", es: v.es || v.en || "", lat: v.lat || "", group: v.group || "", custom: id >= NEW_ID_BASE || undefined });
+      else {
+        // El francés se conserva del catálogo si la edición no lo trae (ediciones anteriores a la versión francesa)
+        const fr = v.fr || (plants.get(id) || {}).fr || v.en || v.es || "";
+        plants.set(id, { id, en: v.en || "", es: v.es || v.en || "", fr, lat: v.lat || "", group: v.group || "", custom: id >= NEW_ID_BASE || undefined });
+      }
     }
     const types = { ...data.types, ...(e.types || {}) };
     const links = new Map(data.links.map(l => [linkKey(l[0], l[1], l[3]), l]));

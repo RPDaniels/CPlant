@@ -42,7 +42,7 @@
         season: r => `necesita unos ${r.need} días sin heladas y el sitio tiene ${r.have}`,
       },
       edit: "Editar", editPlant: "Editar planta", cancel: "Cancelar", saveBtn: "Guardar", deletePlant: "Borrar planta",
-      confirm: "¿Seguro? Pulsa otra vez", nameEs: "Nombre en español", nameEn: "Nombre en inglés", nameLat: "Nombre latino",
+      confirm: "¿Seguro? Pulsa otra vez", nameEs: "Nombre en español", nameEn: "Nombre en inglés", nameFr: "Nombre en francés", nameLat: "Nombre latino",
       group: "Grupo", value: "Valor", source: "Fuente", note: "Nota", needSource: "Falta la fuente de algún dato",
       needName: "Escribe al menos un nombre", badValue: f => `Valor no válido en «${f}»`,
       plantSaved: "Planta guardada", plantDeleted: "Planta borrada", editingNew: "Nueva planta",
@@ -50,7 +50,7 @@
       relsOf: "Relaciones de esta planta", addRel: "+ Añadir relación", relSaved: "Relación guardada", relDeleted: "Relación borrada",
       dirOut: "Esta planta afecta a…", dirIn: "Le afecta…", other: "Otra planta", effect: "Efecto",
       eff: { 2: "beneficia mucho", 1: "beneficia", "-1": "perjudica", "-2": "perjudica mucho" },
-      reasonLbl: "Motivo", newReason: "— Motivo nuevo —", reasonEn: "Motivo (inglés)", reasonEs: "Motivo (español)",
+      reasonLbl: "Motivo", newReason: "— Motivo nuevo —", reasonEn: "Motivo (inglés)", reasonEs: "Motivo (español)", reasonFr: "Motivo (francés)",
       needReason: "Escribe el motivo o elige uno de la lista", confLbl: "Confianza", unknownPlant: "Elige una planta del catálogo",
       ctxTitle: "Distancia y momento", rangeLbl: "Actúa hasta (m)", nearLbl: "Muy cerca: por debajo de (m)", nearSignLbl: "y entonces",
       timingLbl: "Cuándo", timing: { same: "mientras conviven", next: "sobre el cultivo siguiente", both: "las dos cosas" },
@@ -148,7 +148,7 @@
         season: r => `needs about ${r.need} frost-free days; the site has ${r.have}`,
       },
       edit: "Edit", editPlant: "Edit plant", cancel: "Cancel", saveBtn: "Save", deletePlant: "Delete plant",
-      confirm: "Sure? Click again", nameEs: "Spanish name", nameEn: "English name", nameLat: "Latin name",
+      confirm: "Sure? Click again", nameEs: "Spanish name", nameEn: "English name", nameFr: "French name", nameLat: "Latin name",
       group: "Group", value: "Value", source: "Source", note: "Note", needSource: "A value is missing its source",
       needName: "Type at least one name", badValue: f => `Invalid value in “${f}”`,
       plantSaved: "Plant saved", plantDeleted: "Plant deleted", editingNew: "New plant",
@@ -156,7 +156,7 @@
       relsOf: "Relations of this plant", addRel: "+ Add relation", relSaved: "Relation saved", relDeleted: "Relation deleted",
       dirOut: "This plant affects…", dirIn: "It is affected by…", other: "Other plant", effect: "Effect",
       eff: { 2: "helps a lot", 1: "helps", "-1": "harms", "-2": "harms a lot" },
-      reasonLbl: "Reason", newReason: "— New reason —", reasonEn: "Reason (English)", reasonEs: "Reason (Spanish)",
+      reasonLbl: "Reason", newReason: "— New reason —", reasonEn: "Reason (English)", reasonEs: "Reason (Spanish)", reasonFr: "Reason (French)",
       needReason: "Type the reason or pick one from the list", confLbl: "Confidence", unknownPlant: "Pick a plant from the catalog",
       ctxTitle: "Distance and timing", rangeLbl: "Acts up to (m)", nearLbl: "Too close: below (m)", nearSignLbl: "and then",
       timingLbl: "When", timing: { same: "while growing together", next: "on the following crop", both: "both" },
@@ -214,16 +214,119 @@
       benefitsN: n => `${n} benefits between neighbours`, unknownSpacing: "no spacing data (drawn at 30 cm)",
       planHint: "Drag to move. Del removes the selection.",
     },
+    fr: {
+      newPlant: "+ Nouvelle plante", fitOnly: "Seulement les plantes adaptées au terrain",
+      vGraph: "Graphe", vPlan: "Plan", vCal: "Calendrier", site: "Terrain", editsTab: "Modifications",
+      crop: "Culture", noTraits: "Aucune donnée de culture sourcée.", missingTraits: n => `${n} champs vides`,
+      field: {
+        family: "Famille", life_cycle: "Cycle", feeder: "Exigence", frost: "Gel",
+        sun: "Ensoleillement", soil: "Sol", moisture: "Humidité / arrosage", drainage: "Drainage", ph: "pH",
+        zone: "Zones USDA", spacing_cm: "Espacement (cm)", size_cm: "Encombrement adulte (cm)", depth_cm: "Profondeur (cm)", method: "Méthode",
+        transplant_age_weeks: "Âge du plant (sem.)", plant_out_weeks: "Semis/plantation (sem. par rapport à la dernière gelée)",
+        fall_weeks: "Semis d'automne (sem. par rapport à la première gelée)", harvest_days: "Jours jusqu'à la récolte",
+      },
+      enumv: {
+        heavy: "exigeante", medium: "moyenne", light: "peu exigeante", builder: "améliorante (légumineuse)",
+        hardy: "rustique", "semi-hardy": "semi-rustique", tender: "sensible", "very-tender": "très sensible",
+        full: "plein soleil", partial: "mi-ombre", shade: "ombre",
+        sand: "sableux", loam: "limoneux", clay: "argileux", organic: "riche en matière organique", rocky: "caillouteux",
+        dry: "sec par moments", moist: "frais", wet: "humide par moments", flooded: "détrempé",
+        good: "demande un bon drainage", poor: "mauvais",
+        annual: "annuelle", biennial: "bisannuelle", perennial: "vivace", woody: "ligneuse",
+        seed: "semis direct", transplant: "plant à repiquer",
+      },
+      weeksRel: (a, b, ref) => b == null ? `à partir de ${wkFr(a)} ${ref}` : a === b ? `${wkFr(a)} ${ref}` : `de ${wkFr(a)} à ${wkFr(b)} ${ref}`,
+      refLast: "de la dernière gelée", refFirst: "de la première gelée",
+      fitTitle: "Adaptation au terrain",
+      fit: { ok: "adaptée au terrain", warn: "avec réserves", bad: "non adaptée au terrain", unknown: "pas de données pour comparer" },
+      reason: {
+        sun: r => `demande ${r.need.map(v => STR.fr.enumv[v]).join(" ou ")}`,
+        soil: r => `sol ${r.need.map(v => STR.fr.enumv[v]).join(", ")}`,
+        moisture: r => `humidité : ${r.need.map(v => STR.fr.enumv[v]).join(", ")}`,
+        drainage: () => "demande un bon drainage",
+        ph: r => `pH ${rng(r.need)}`,
+        zoneCold: r => `zones USDA ${zr(r.need)} : l'hiver est trop froid`,
+        zoneWarm: r => `zones USDA ${zr(r.need)} : peut manquer de froid hivernal ou souffrir de la chaleur`,
+        season: r => `demande environ ${r.need} jours sans gel et le terrain en a ${r.have}`,
+      },
+      edit: "Modifier", editPlant: "Modifier la plante", cancel: "Annuler", saveBtn: "Enregistrer", deletePlant: "Supprimer la plante",
+      confirm: "Sûr ? Cliquez encore", nameEs: "Nom en espagnol", nameEn: "Nom en anglais", nameFr: "Nom en français", nameLat: "Nom latin",
+      group: "Groupe", value: "Valeur", source: "Source", note: "Note", needSource: "Il manque la source d'une donnée",
+      needName: "Saisissez au moins un nom", badValue: f => `Valeur non valide dans « ${f} »`,
+      plantSaved: "Plante enregistrée", plantDeleted: "Plante supprimée", editingNew: "Nouvelle plante",
+      hintRange: "ex. 30..45", hintWeeks: "ex. -4..-2 (avant) ou 2.. (à partir de)", hintList: "full;partial",
+      relsOf: "Relations de cette plante", addRel: "+ Ajouter une relation", relSaved: "Relation enregistrée", relDeleted: "Relation supprimée",
+      dirOut: "Cette plante agit sur…", dirIn: "Elle subit l'effet de…", other: "Autre plante", effect: "Effet",
+      eff: { 2: "favorise beaucoup", 1: "favorise", "-1": "nuit", "-2": "nuit beaucoup" },
+      reasonLbl: "Motif", newReason: "— Nouveau motif —", reasonEn: "Motif (anglais)", reasonEs: "Motif (espagnol)", reasonFr: "Motif (français)",
+      needReason: "Saisissez le motif ou choisissez-en un dans la liste", confLbl: "Confiance", unknownPlant: "Choisissez une plante du catalogue",
+      ctxTitle: "Distance et moment", rangeLbl: "Agit jusqu'à (m)", nearLbl: "Trop près : en dessous de (m)", nearSignLbl: "et alors",
+      timingLbl: "Quand", timing: { same: "pendant qu'elles poussent ensemble", next: "sur la culture suivante", both: "les deux" },
+      ctxDefault: "vide = distance de voisinage du plan",
+      siteIntro: "Les données de votre terrain. Elles servent à filtrer le catalogue, calculer le calendrier et avertir sur le plan. Ce qui reste vide n'est pas vérifié.",
+      siteOf: n => `Terrain du projet « ${n} ». Enregistrer l'écosystème enregistre aussi son terrain et son plan ; en charger un autre change les deux.`,
+      siteUnsaved: "Écosystème non enregistré : enregistrez-le avec un nom pour garder ce terrain et son plan comme projet.",
+      copySite: "Copier le terrain d'un autre projet",
+      lastFrost: "Dernière gelée de printemps (date moyenne)", firstFrost: "Première gelée d'automne (date moyenne)",
+      zone: "Zone USDA", sunLbl: "Ensoleillement", soilLbl: "Texture du sol", moistLbl: "Humidité du sol (avec l'arrosage prévu)",
+      drainLbl: "Drainage", phLbl: "pH du sol",
+      frostFree: n => `${n} jours sans gel`, siteEco: "Plantes de l'écosystème",
+      siteNote: "La zone USDA ne mesure que le froid minimal de l'hiver. Pour les légumes annuels, ce sont les dates de gel qui comptent.",
+      drainGood: "bon", drainPoor: "mauvais (se gorge d'eau)",
+      editsIntro: "Les modifications sont gardées dans ce navigateur, par-dessus le catalogue d'origine. Exportez-les pour les emporter sur un autre appareil ou les verser dans la base de données avec tools/apply_web_edits.py.",
+      noEdits: "Vous n'avez encore rien modifié.", exportEdits: "Exporter les modifications", importEdits: "Importer des modifications",
+      discard: "Tout annuler", editsImported: "Modifications importées", editsDiscarded: "Modifications annulées",
+      importErr: "Ce fichier n'est pas un export de modifications de CPlant",
+      cnt: { plants: "plantes", links: "relations", types: "nouveaux motifs", traits: "données de culture", context: "distances et moments" },
+      created: "créée", modified: "modifiée", removed: "supprimée",
+      sourcesTitle: "Vos sources", srcKey: "Clé", srcTitle: "Titre", srcUrl: "URL", addSource: "Ajouter une source",
+      calNeedSite: "Le calendrier se calcule à partir des dates moyennes de gel de votre terrain. Indiquez-les ci-dessus (ou dans l'onglet Terrain).",
+      calNeedOther: "Il manque l'autre date de gel",
+      goSite: "Aller au Terrain", calEmpty: "Ajoutez des plantes à l'écosystème pour voir leur calendrier.",
+      calKinds: { indoor: "semis sous abri", out: "semis/plantation", transplant: "repiquage", fall: "semis d'automne", harvest: "première récolte", crop: "récolte", flower: "floraison", frostSrc: "CSU GardenNotes #720, par rapport aux gelées du terrain" },
+      calMode: "Calendrier", calModes: { months: "par mois (Espagne)", frost: "selon les gelées du terrain" },
+      calNoteM: {
+        andalucia: "« Andalousie » : calendrier des jardins scolaires de la Junta de Andalucía (2021). Les dates sont indicatives et, selon la source, varient avec les températures locales : plus tôt sur la côte, plus tard dans l'intérieur froid.",
+        es: "« Espagne » : calendrier des aromatiques de Plantea, inclus dans un guide du CENEAM (MITECO). Il n'indique pas de zone climatique.",
+      },
+      calOpen: "la source ne donne que le début", calNoData: "Pas de données de calendrier dans les sources", today: "aujourd'hui",
+      calNote: "Les périodes viennent des semaines par rapport au gel données par la source de chaque plante. La première récolte ajoute les jours jusqu'à la récolte (depuis le repiquage pour les plantes repiquées).",
+      months: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+      season: "Saison", addSeason: "+ Saison", copyPrev: "Copier la précédente", delSeason: "Supprimer la saison",
+      planSize: "Terrain (m)", defRange: "Voisinage (m)", defRangeHint: "Distance à laquelle on considère que deux plantes agissent l'une sur l'autre quand la relation n'a pas de distance documentée. C'est votre hypothèse.",
+      addBed: "+ Planche", bedName: n => `Planche ${n}`, delBed: "Retirer la planche", delPlant: "Retirer la plante",
+      fromGraph: "Disposer depuis le graphe", undoFromGraph: "Annuler la disposition",
+      fromGraphHint: "Place une plante de chaque espèce de l'écosystème en suivant la forme du graphe, dans les planches s'il y en a. Respecte les espacements et éloigne celles qui se nuisent jusqu'à la distance d'action de la relation. Remplace ce que contient cette saison.",
+      fromGraphDone: (n, w) => `${n} plantes disposées depuis le graphe.` + (w ? (w === 1 ? " Il reste 1 avertissement" : ` Il reste ${w} avertissements`) + " : le terrain ne permet pas de tout respecter." : "") + " Ajustez-les en les faisant glisser.",
+      palette: "Choisissez une plante et cliquez sur le plan pour la placer :", paletteEmpty: "Ajoutez des plantes à l'écosystème pour pouvoir les placer.",
+      showBenefits: "Afficher les bénéfices", planWarnings: "Avertissements du plan", noWarnings: "Aucun avertissement.",
+      wConflict: (a, b, d, r, as) => `${a} nuit à ${b} à ${d} m (agit jusqu'à ${r} m${as ? ", supposé" : ""})`,
+      wBenefit: (a, b, d) => `${a} favorise ${b} à ${d} m`,
+      wCrowd: (a, b, d, n) => `${a} et ${b} sont à ${d} m ; leur espacement demande ${n} m`,
+      wNear: (a, b) => `${a} peut nuire à ${b} si elle est trop près (la source ne donne pas la distance)`,
+      rot: {
+        family: w => `${w.plant} répète une famille (${w.family}) dans ${w.bed} : il y avait ${w.prev} en ${w.season}. Attendez ${w.minYears} ans.`,
+        notAfter: w => `${w.plant} après ${w.prev} dans ${w.bed} (${w.season}) : ${w.rule.note}`,
+        sequence: w => `${w.plant} est exigeante et ${w.bed} a déjà eu une culture exigeante (${w.prev}, ${w.season}).`,
+        carry: w => `${w.prev} (${w.season}) ${w.link.s > 0 ? "favorise" : "nuit à"} ${w.plant} dans ${w.bed} : ${w.desc}`,
+      },
+      rotCriteria: "Rotation :", rotFamily: "par famille", rotYears: "ans", rotYearsHint: n => `Vide = ${n} ans, ce que conseille la source (WSU : 3-4 ans ou plus)`,
+      rotDemand: "par exigence", rotNotAfter: "successions déconseillées", rotCarry: "effet sur la culture suivante",
+      rotTitle: "Rotation", suggest: (b, g) => `${b} : selon la séquence, c'est le tour d'une culture ${g}.`,
+      benefitsN: n => `${n} bénéfices entre voisines`, unknownSpacing: "espacement inconnu (dessiné à 30 cm)",
+      planHint: "Faites glisser pour déplacer. Suppr efface la sélection.",
+    },
   };
   const wk = w => w === 0 ? "en la semana" : `${Math.abs(w)} sem. ${w < 0 ? "antes" : "después"}`;
   const wkEn = w => w === 0 ? "the week" : `${Math.abs(w)} wk ${w < 0 ? "before" : "after"}`;
+  const wkFr = w => w === 0 ? "la semaine" : `${Math.abs(w)} sem. ${w < 0 ? "avant" : "après"}`;
   const zr = r => [r[0], r[1]].map(v => v == null ? "" : Number.isInteger(v) ? `${v}a` : `${Math.floor(v)}b`).join("–");
   const rng = r => r[0] == null ? `≤ ${r[1]}` : r[1] == null ? `≥ ${r[0]}` : r[0] === r[1] ? String(r[0]) : `${r[0]}–${r[1]}`;
   const fmt = n => (Math.round(n * 100) / 100).toLocaleString();
 
   function init(app) {
     const { el, state, T } = app;
-    for (const lang of ["es", "en"]) Object.assign(T[lang], STR[lang]);
+    for (const lang of app.LANGS) Object.assign(T[lang], STR[lang]);
     const t = app.t;
     const $ = s => document.querySelector(s);
     const model = () => app.model, design = () => app.design;
@@ -282,7 +385,7 @@
     let confirmDelete = false;
     function renderPlantEditor(view, id) {
       const isNew = id === "new";
-      const p = isNew ? { en: "", es: "", lat: "", group: "" } : model().plants.get(id);
+      const p = isNew ? { en: "", es: "", fr: "", lat: "", group: "" } : model().plants.get(id);
       if (!p) { state.editing = null; app.renderSide(); return; }
       const tr = isNew ? {} : (design().traits[id] || {});
       const groups = [...new Set([...Object.keys(app.GROUPS), ...[...model().plants.values()].map(x => x.group)])];
@@ -291,9 +394,10 @@
       const inp = (name, value, attrs) => el("input", { class: "input", name, value: value == null ? "" : value, ...attrs });
       const form = el("form", { class: "editor", onsubmit: ev => { ev.preventDefault(); savePlant(form, id); } },
         dl,
-        el("h3", {}, isNew ? t("editingNew") : `${t("edit")}: ${p[state.lang] || p.en}`),
+        el("h3", {}, isNew ? t("editingNew") : `${t("edit")}: ${app.pName(p)}`),
         el("label", {}, t("nameEs"), inp("es", p.es)),
         el("label", {}, t("nameEn"), inp("en", p.en)),
+        el("label", {}, t("nameFr"), inp("fr", p.fr)),
         el("label", {}, t("nameLat"), inp("lat", p.lat)),
         el("label", {}, t("group"), el("select", { class: "input", name: "group" },
           groups.map(g => el("option", { value: g, selected: g === p.group }, app.groupLabel(g))))),
@@ -331,9 +435,9 @@
     function savePlant(form, id) {
       const fd = new FormData(form);
       const err = form.querySelector(".form-error");
-      const names = { es: fd.get("es").trim(), en: fd.get("en").trim(), lat: fd.get("lat").trim(), group: fd.get("group") };
-      if (!names.es && !names.en) { err.textContent = t("needName"); return; }
-      names.en = names.en || names.es; names.es = names.es || names.en;
+      const names = { es: fd.get("es").trim(), en: fd.get("en").trim(), fr: fd.get("fr").trim(), lat: fd.get("lat").trim(), group: fd.get("group") };
+      if (!names.es && !names.en && !names.fr) { err.textContent = t("needName"); return; }
+      names.en = names.en || names.es || names.fr; names.es = names.es || names.en; names.fr = names.fr || names.en;
       const traitChanges = {};
       const cur = id === "new" ? {} : (design().traits[id] || {});
       for (const [f, kind] of D.TRAIT_FIELDS) {
@@ -349,7 +453,7 @@
       app.commitEdits(e => {
         if (id === "new") newId = D.nextPlantId(e, app.model.data);
         const old = id === "new" ? null : app.model.plants.get(id);
-        if (!old || ["es", "en", "lat", "group"].some(k => (old[k] || "") !== names[k])) e.plants[newId] = names;
+        if (!old || ["es", "en", "fr", "lat", "group"].some(k => (old[k] || "") !== names[k])) e.plants[newId] = names;
         if (Object.keys(traitChanges).length) e.traits[newId] = { ...(e.traits[newId] || {}), ...traitChanges };
         for (const [, v] of Object.entries(traitChanges)) {
           if (v && !app.model.sources[v[1]] && !e.sources[v[1]]) e.sources[v[1]] = [v[1], ""];
@@ -403,23 +507,24 @@
       const s = l ? l.s : 1;
       const ctx = l ? D.relationContext(design(), m.types, l) : {};
       const userCtx = l ? (app.edits.context[`${l.a}:${l.b}`] || null) : null;
-      const plantsSorted = [...m.plants.values()].filter(p => p.id !== id).sort((a, b) => a[state.lang].localeCompare(b[state.lang], state.lang));
+      const plantsSorted = [...m.plants.values()].filter(p => p.id !== id).sort((a, b) => app.pName(a).localeCompare(app.pName(b), state.lang));
       const listId = "plant-names";
-      const label = p => `${p[state.lang]}${p.lat ? ` (${p.lat})` : ""}`;
+      const label = p => `${app.pName(p)}${p.lat ? ` (${p.lat})` : ""}`;
       const typeOpts = sign => Object.entries(m.types)
         .filter(([, v]) => (sign > 0 ? v[2] !== "Bad" : v[2] !== "Good"))
-        .sort((a, b) => a[1][state.lang === "es" ? 1 : 0].localeCompare(b[1][state.lang === "es" ? 1 : 0]));
+        .sort((a, b) => app.typeText(a[1]).localeCompare(app.typeText(b[1]), state.lang));
       const inp = (name, value, attrs) => el("input", { class: "input", name, value: value == null ? "" : value, ...attrs });
       const reasonSel = el("select", { class: "input", name: "type" });
       const fillReasons = sign => {
         const cur = l ? String(l.t) : "";
         reasonSel.replaceChildren(el("option", { value: "new" }, t("newReason")),
-          typeOpts(sign).map(([k, v]) => el("option", { value: k, selected: k === cur }, v[state.lang === "es" ? 1 : 0])));
+          typeOpts(sign).map(([k, v]) => el("option", { value: k, selected: k === cur }, app.typeText(v))));
         if (!l) reasonSel.value = "new";
         toggleNew();
       };
       const newBox = el("div", { class: "new-reason" },
-        el("label", {}, t("reasonEs"), inp("rEs", "")), el("label", {}, t("reasonEn"), inp("rEn", "")));
+        el("label", {}, t("reasonEs"), inp("rEs", "")), el("label", {}, t("reasonEn"), inp("rEn", "")),
+        el("label", {}, t("reasonFr"), inp("rFr", "")));
       const toggleNew = () => { newBox.hidden = reasonSel.value !== "new"; };
       reasonSel.addEventListener("change", toggleNew);
       const effSel = el("select", { class: "input", name: "s", onchange: ev => fillReasons(Number(ev.target.value)) },
@@ -457,17 +562,18 @@
         const src = fd.get("src").trim();
         if (!src) { err.textContent = t("needSource"); return; }
         const sv = Number(fd.get("s"));
-        if (fd.get("type") === "new" && !fd.get("rEs").trim() && !fd.get("rEn").trim()) { err.textContent = t("needReason"); return; }
+        if (fd.get("type") === "new" && !["rEs", "rEn", "rFr"].some(k => fd.get(k).trim())) { err.textContent = t("needReason"); return; }
         const isOut = fd.get("dir") === "out";
         const a = isOut ? op.id : id, b = isOut ? id : op.id;   // a = afectada, b = la que afecta
         const range = fd.get("range"), near = fd.get("near"), nearSign = fd.get("nearSign"), timing = fd.get("timing");
         app.commitEdits(e => {
           let type = fd.get("type");
           if (type === "new") {
-            const es = fd.get("rEs").trim(), en = fd.get("rEn").trim();
+            const es = fd.get("rEs").trim(), en = fd.get("rEn").trim(), fr = fd.get("rFr").trim();
             {
               type = String(D.nextTypeId(e, app.model.data));
-              e.types[type] = [en || es, es || en, sv > 0 ? "Good" : "Bad"];
+              // [inglés, español, clase, francés], como los tipos del catálogo
+              e.types[type] = [en || es || fr, es || en || fr, sv > 0 ? "Good" : "Bad", fr || en || es];
             }
           }
           if (l) e.links[D.linkKey(l.a, l.b, l.t)] = null;
@@ -581,7 +687,7 @@
       if (pl.length) {
         view.append(el("h3", {}, t("cnt").plants));
         view.append(el("ul", { class: "rel-list" }, pl.map(([id, v]) => {
-          const n = v ? v[state.lang] || v.en : (base.get(Number(id)) || {})[state.lang];
+          const n = v ? app.pName(v) : app.pName(base.get(Number(id)) || {});
           const kind = v === null ? "removed" : base.has(Number(id)) ? "modified" : "created";
           return el("li", {}, v ? el("button", { type: "button", class: "link-btn", onclick: () => app.select(Number(id)) }, n) : el("s", {}, n),
             " ", el("span", { class: "muted" }, t(kind)));
@@ -590,7 +696,7 @@
       const lk = Object.entries(e.links);
       if (lk.length) {
         view.append(el("h3", {}, t("cnt").links));
-        const nm = id => app.model.plants.has(id) ? app.name(id) : ((base.get(id) || {})[state.lang] || "?");
+        const nm = id => app.model.plants.has(id) ? app.name(id) : (app.pName(base.get(id) || {}) || "?");
         view.append(el("ul", { class: "rel-list" }, lk.map(([k, v]) => {
           const [a, b, ty] = k.split(":").map(Number);
           const baseHas = app.model.baseData.links.some(x => x[0] === a && x[1] === b && x[3] === ty);

@@ -3,14 +3,19 @@
     python web/tools/export_data.py [--es-db ruta/CPlants.db_es]
 
 Escribe:
-  web/data/cplant.js   catálogo, relaciones, tipos de relación (EN/ES) y ecosistemas de ejemplo
+  web/data/cplant.js   catálogo, relaciones, tipos de relación (EN/ES/FR) y ecosistemas de ejemplo
   web/img/<id>.webp    miniaturas 128x128 de cada planta (las originales pesan 20 MB en total)
 
 Limpieza que se aplica (y se informa por pantalla), sin tocar las BD originales:
   - enlaces a plantas inexistentes o con tipo de relación inexistente: se descartan
-  - nombres en español repetidos (p. ej. "Menta" para Mint y Peppermint): se añade
-    el nombre latino para distinguirlos
+  - nombres en español o francés repetidos (p. ej. "Menta" para Mint y Peppermint): se
+    añade el nombre latino para distinguirlos
+
+El francés no está en las BD: sale de data/fr/plantes.csv (nombre por planta, con
+fuente) y data/fr/motifs.json (texto inglés del motivo -> francés). Lo que falte se
+avisa por pantalla y la app usa el inglés en su lugar.
 """
+import csv
 import argparse
 import io
 import json
@@ -43,6 +48,21 @@ def load_es_descriptions(path):
     return dict(conn.execute("SELECT LT_ID, LT_DESCRIPTION FROM LINK_TYPES"))
 
 
+def load_fr():
+    """Nombres de plantas (por ND_ID) y motivos (por texto inglés) en francés."""
+    base = os.path.join(ROOT, "data", "fr")
+    names, motifs = {}, {}
+    path = os.path.join(base, "plantes.csv")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8", newline="") as f:
+            names = {int(r["id"]): r["fr"].strip() for r in csv.DictReader(f) if r["fr"].strip()}
+    path = os.path.join(base, "motifs.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            motifs = json.load(f)
+    return names, motifs
+
+
 def find_image(name, files):
     return files.get(name.lower()) or files["frame_icon"]
 
@@ -67,18 +87,27 @@ def main():
 
     nodes = q("SELECT ND_ID, ND_NAME, ND_NAME_ES, ND_NAME_LAT, ND_PARENT FROM NODE ORDER BY ND_NAME")
     ids = {n[0] for n in nodes}
-    es_count = Counter(n[2] for n in nodes)
-    plants = []
+    fr_names, fr_motifs = load_fr()
+    es_count = Counter(n[2] or n[1] for n in nodes)
+    fr_count = Counter(fr_names.get(n[0], n[1]) for n in nodes)
+    plants, no_fr = [], []
     for nid, en, es, lat, group in nodes:
         es = es or en
         if es_count[es] > 1:
             es = f"{es} ({lat or en})"
-        plants.append({"id": nid, "en": en, "es": es, "lat": lat or "", "group": group or ""})
+        fr = fr_names.get(nid)
+        if not fr:
+            no_fr.append(en)
+            fr = en
+        if fr_count[fr] > 1:
+            fr = f"{fr} ({lat or en})"
+        plants.append({"id": nid, "en": en, "es": es, "fr": fr, "lat": lat or "", "group": group or ""})
 
     types_es = load_es_descriptions(args.es_db)
-    # [descripción en inglés, en español, clase: Good / Bad / Unknown]
-    types = {tid: [d, types_es.get(tid, d), kind or ""]
+    # [descripción en inglés, en español, clase: Good / Bad / Unknown, en francés]
+    types = {tid: [d, types_es.get(tid, d), kind or "", fr_motifs.get(d, d)]
              for tid, d, kind in q("SELECT LT_ID, LT_DESCRIPTION, LT_TYPE FROM LINK_TYPES")}
+    no_fr_types = sorted(tid for tid, t in types.items() if t[0] not in fr_motifs)
     has_review = "LK_CONFIDENCE" in [r[1] for r in q("PRAGMA table_info(LINK)")]
     sources = {k: [t, u] for k, t, u in q("SELECT SR_KEY, SR_TITLE, SR_URL FROM SOURCE")} if has_review else {}
 
@@ -117,6 +146,10 @@ def main():
     dup_pairs = sum(1 for c in Counter((l[0], l[1]) for l in links).values() if c > 1)
     print(f"{len(plants)} plantas, {len(links)} relaciones ({dropped} descartadas, "
           f"{dup_pairs} pares con dos relaciones), {len(types)} tipos, {len(ecosystems)} ecosistemas -> {out}")
+    if no_fr:
+        print(f"AVISO: {len(no_fr)} plantas sin nombre francés en data/fr/plantes.csv: {', '.join(no_fr)}")
+    if no_fr_types:
+        print(f"AVISO: {len(no_fr_types)} motivos sin traducir en data/fr/motifs.json (LT_ID {no_fr_types})")
 
 
 if __name__ == "__main__":
