@@ -90,20 +90,64 @@
       conf: { unverified: "unverified", traditional: "traditional", extension: "extension service", research: "research" },
       confFilter: { unverified: "all", traditional: "traditional or better", extension: "backed by extension or research", research: "research only" },
     },
+    fr: {
+      tagline: "Concevez des écosystèmes de plantes compagnes",
+      disclaimer: "Avertissement : CPlant est un outil indicatif, utilisé aux risques de l'utilisateur. Ses données proviennent de sources publiées qui peuvent contenir des erreurs ou ne pas convenir à votre climat et à votre sol, et beaucoup de relations entre plantes sont traditionnelles et non vérifiées. Vérifiez l'information avant de planter. Ne l'utilisez pas pour décider si une plante est comestible, médicinale ou toxique.",
+      disclaimerOk: "Compris",
+      catalog: "Catalogue", search: "Chercher une plante…", all: "Toutes",
+      ecosystem: "Écosystème", relayout: "Réorganiser", clear: "Vider",
+      emptyEco: "Ajoutez des plantes avec le bouton + du catalogue pour voir leurs relations.",
+      legendGood: "favorise", legendBad: "nuit", legendMixed: "les deux", legendUnknown: "non vérifiée",
+      load: "Charger un écosystème", current: "— Écosystème non enregistré —", mine: "Mes écosystèmes", examples: "Exemples",
+      ecoName: "Nom de l'écosystème", save: "Enregistrer", delete: "Supprimer",
+      share: "Copier le lien", export: "Exporter", import: "Importer",
+      analysis: "Analyse", plant: "Plante", pests: "Ravageurs",
+      saved: n => `« ${n} » enregistré`, deleted: n => `« ${n} » supprimé`, needName: "Saisissez un nom pour l'enregistrer",
+      cantDeleteExample: "Les exemples ne peuvent pas être supprimés", linkCopied: "Lien copié", closeTip: "Fermer",
+      imported: n => `${n} écosystème(s) importé(s)`, importError: "Ce fichier n'est pas un export de CPlant",
+      plantsN: n => `${n} plantes`, relN: n => `${n} relations`,
+      scoreGood: "bénéfiques", scoreBad: "nuisibles", scoreMixed: "mixtes", scoreUnknown: "non vérifiées",
+      conflicts: "Conflits", noConflicts: "Aucune relation nuisible entre les plantes de l'écosystème.",
+      recommended: "Recommandées", noRecommended: "Aucune plante du catalogue ne favorise cet écosystème sans lui nuire.",
+      threats: "Menaces", noThreats: "Aucune plante du catalogue ne nuit à cet écosystème.",
+      relations: "Relations de l'écosystème", isolated: "Sans relation avec les autres",
+      helps: "favorise", harms: "nuit à", harmedBy: "mais lui nuit",
+      showMore: n => `Voir ${n} de plus`,
+      emptyAnalysis: "Ajoutez des plantes à l'écosystème pour voir recommandations, menaces et conflits.",
+      selectPlant: "Sélectionnez une plante dans le catalogue ou le graphe.",
+      add: "Ajouter à l'écosystème", remove: "Retirer de l'écosystème",
+      helpedBy: "Favorisée par", hurtBy: "Gênée par", helpsTo: "Favorise", hurtsTo: "Nuit à",
+      none: "—", affects: "agit sur",
+      statusMember: "dans l'écosystème", statusGood: "recommandée", statusBad: "menace",
+      minConf: "Afficher les relations",
+      hiddenUnfit: n => `${n} recommandation(s) masquée(s) car elles ne conviennent pas au terrain.`,
+      conf: { unverified: "non vérifiée", traditional: "traditionnelle", extension: "vulgarisation agricole", research: "recherche" },
+      confFilter: { unverified: "toutes", traditional: "traditionnelles ou mieux", extension: "appuyées par la vulgarisation ou la recherche", research: "recherche uniquement" },
+    },
   };
 
+  /** Idiomas de la interfaz, en el orden del selector. */
+  const LANGS = ["es", "en", "fr"];
+  // [español, inglés, francés]
   const GROUPS = {
-    Alliacaea: ["Aliáceas", "Alliums"], Brassicacaea: ["Brasicáceas", "Brassicas"],
-    Cucurbitacaea: ["Cucurbitáceas", "Cucurbits"], Leguminosae: ["Leguminosas", "Legumes"],
-    Solanacaea: ["Solanáceas", "Nightshades"], Vegetables: ["Hortalizas", "Vegetables"],
-    Herbs: ["Aromáticas", "Herbs"], Grains: ["Cereales", "Grains"], Flowers: ["Flores", "Flowers"],
-    Fruit: ["Frutales", "Fruit"], "Wild plants": ["Silvestres", "Wild plants"], "": ["Otras", "Other"],
+    Alliacaea: ["Aliáceas", "Alliums", "Alliacées"], Brassicacaea: ["Brasicáceas", "Brassicas", "Choux"],
+    Cucurbitacaea: ["Cucurbitáceas", "Cucurbits", "Cucurbitacées"], Leguminosae: ["Leguminosas", "Legumes", "Légumineuses"],
+    Solanacaea: ["Solanáceas", "Nightshades", "Solanacées"], Vegetables: ["Hortalizas", "Vegetables", "Légumes"],
+    Herbs: ["Aromáticas", "Herbs", "Aromatiques"], Grains: ["Cereales", "Grains", "Céréales"], Flowers: ["Flores", "Flowers", "Fleurs"],
+    Fruit: ["Frutales", "Fruit", "Fruitiers"], "Wild plants": ["Silvestres", "Wild plants", "Sauvages"], "": ["Otras", "Other", "Autres"],
+  };
+  /** Posición de cada idioma en los tipos de relación: [inglés, español, clase, francés]. */
+  const TYPE_IDX = { en: 0, es: 1, fr: 3 };
+  /** Idioma por defecto: el del navegador si la app lo tiene; si no, inglés. */
+  const browserLang = () => {
+    const l = (navigator.language || "es").slice(0, 2).toLowerCase();
+    return LANGS.includes(l) ? l : "en";
   };
 
   // ---------------------------------------------------------------- estado
   const store = loadStore();
   const state = {
-    lang: store.lang || ((navigator.language || "es").startsWith("es") ? "es" : "en"),
+    lang: LANGS.includes(store.lang) ? store.lang : browserLang(),
     members: (store.current || []).filter(id => model.plants.has(id)),
     minConf: model.CONFIDENCE.includes(store.minConf) ? store.minConf : "unverified",
     selected: null,
@@ -121,8 +165,12 @@
   if (hashIds) { state.members = hashIds; state.ecoName = ""; }
 
   const t = key => T[state.lang][key];
-  const name = id => model.plants.get(id)[state.lang];
-  const desc = typeId => (model.types[typeId] || ["", ""])[state.lang === "es" ? 1 : 0];
+  /** Nombre de una planta en el idioma activo (las creadas por el usuario pueden no tener francés). */
+  const pName = p => p[state.lang] || p.en || p.es;
+  const name = id => pName(model.plants.get(id));
+  /** Texto de un tipo de relación [en, es, clase, fr] en el idioma activo; si falta, el inglés. */
+  const typeText = v => (v ? v[TYPE_IDX[state.lang]] || v[0] : "");
+  const desc = typeId => typeText(model.types[typeId]);
   const confRank = c => model.CONFIDENCE.indexOf(c);
   const bestConf = links => model.CONFIDENCE[Math.max(...links.map(l => confRank(l.conf)))];
   /** Insignia de confianza + enlaces a las fuentes de un grupo de relaciones. */
@@ -139,7 +187,7 @@
     return el("span", { class: "prov" }, ...parts);
   }
   const SIDE_TABS = ["analysis", "plant", "site", "edits", ...(pestUI ? ["pests"] : [])];
-  const groupLabel = g => (GROUPS[g] || [g, g])[state.lang === "es" ? 0 : 1];
+  const groupLabel = g => (GROUPS[g] || [g, g, g])[LANGS.indexOf(state.lang)];
   const isMember = id => state.members.includes(id);
   const byName = (a, b) => name(a).localeCompare(name(b), state.lang);
 
@@ -264,9 +312,9 @@
     const q = state.query.trim().toLowerCase();
     const items = [...model.plants.values()]
       .filter(p => state.group === null || p.group === state.group)
-      .filter(p => !q || [p.es, p.en, p.lat].some(s => s.toLowerCase().includes(q)))
+      .filter(p => !q || [p.es, p.en, p.fr, p.lat].some(s => s && s.toLowerCase().includes(q)))
       .filter(p => !state.fitOnly || D.siteFit(design.traits, p.id, state.site).status !== "bad")
-      .sort((a, b) => a[state.lang].localeCompare(b[state.lang], state.lang));
+      .sort((a, b) => pName(a).localeCompare(pName(b), state.lang));
     $("#catalog-count").textContent = t("plantsN")(items.length);
     const grid = $("#grid");
     grid.replaceChildren(...items.map(p => {
@@ -275,10 +323,10 @@
       const fit = D.siteFit(design.traits, p.id, state.site).status;
       return el("li", { class: `card ${st}${state.selected === p.id ? " selected" : ""} fit-${fit}` },
         el("button", { type: "button", class: "card-main", onclick: () => select(p.id),
-                       title: p.lat ? `${p[state.lang]} — ${p.lat}` : p[state.lang] },
-          img(p.id, "card-img"), el("span", { class: "card-name" }, p[state.lang])),
+                       title: p.lat ? `${pName(p)} — ${p.lat}` : pName(p) },
+          img(p.id, "card-img"), el("span", { class: "card-name" }, pName(p))),
         el("button", { type: "button", class: "card-add" + (member ? " on" : ""),
-                       "aria-label": `${member ? t("remove") : t("add")}: ${p[state.lang]}`,
+                       "aria-label": `${member ? t("remove") : t("add")}: ${pName(p)}`,
                        title: member ? t("remove") : t("add"),
                        onclick: () => toggleMember(p.id) }, member ? "−" : "+"));
     }));
@@ -367,11 +415,12 @@
     if (state.editing != null) { ui.renderPlantEditor(view, state.editing); return; }
     if (id == null) { view.append(el("p", { class: "muted" }, t("selectPlant"))); return; }
     const p = model.plants.get(id);
-    const other = state.lang === "es" ? p.en : p.es;
+    // Los nombres en los otros idiomas, sin repetir
+    const other = [...new Set(LANGS.filter(l => l !== state.lang).map(l => p[l]).filter(n => n && n !== pName(p)))].join(" · ");
     view.append(el("div", { class: "plant-head" },
       img(id, "plant-img"),
       el("div", {},
-        el("h3", { class: "plant-name" }, p[state.lang]),
+        el("h3", { class: "plant-name" }, pName(p)),
         el("p", { class: "muted" }, [other, p.lat && el("i", {}, p.lat)].filter(Boolean).flatMap((x, i) => i ? [" · ", x] : [x])),
         el("p", { class: "muted" }, groupLabel(p.group)),
         el("button", { type: "button", class: "btn" + (isMember(id) ? " ghost" : ""), onclick: () => toggleMember(id) },
@@ -801,7 +850,7 @@
     document.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = t(n.dataset.i18n); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(n => { n.placeholder = t(n.dataset.i18nPlaceholder); });
     document.querySelectorAll("[data-i18n-aria]").forEach(n => { n.setAttribute("aria-label", t(n.dataset.i18nAria)); });
-    $("#lang-toggle").textContent = state.lang === "es" ? "EN" : "ES";
+    $("#lang-select").value = state.lang;
   }
 
   function renderConfFilter() {
@@ -833,7 +882,7 @@
   /** Lo que necesita design-ui.js. */
   const app = {
     get model() { return model; }, get design() { return design; }, get edits() { return edits; },
-    T, state, t, name, el, img, imgSrc, flash, select, toggleMember, isMember, byName, groupLabel, GROUPS, desc, provenance,
+    T, LANGS, state, t, name, pName, typeText, el, img, imgSrc, flash, select, toggleMember, isMember, byName, groupLabel, GROUPS, desc, provenance,
     persist, renderAll, renderSide, renderCatalog, normPlan, PLACEHOLDER,
     graphPositions: () => graph.positions(),
     /** Aplica un cambio a las ediciones, rehace el modelo y repinta. */
@@ -853,8 +902,8 @@
   const ui = CPlantDesignUI.init(app);
 
   // ---------------------------------------------------------------- eventos
-  $("#lang-toggle").addEventListener("click", () => {
-    state.lang = state.lang === "es" ? "en" : "es";
+  $("#lang-select").addEventListener("change", ev => {
+    state.lang = LANGS.includes(ev.target.value) ? ev.target.value : "es";
     persist();
     applyI18n(); renderGroups(); renderConfFilter(); renderAll();
   });

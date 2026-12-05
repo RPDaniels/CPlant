@@ -89,7 +89,7 @@
     function search(query, lang) {
       const q = (query || "").trim().toLowerCase();
       if (!q) return pests;
-      return pests.filter(p => [p.name.es, p.name.en, p.latin || ""].some(s => s.toLowerCase().includes(q)));
+      return pests.filter(p => [p.name.es, p.name.en, p.name.fr, p.latin].some(s => s && s.toLowerCase().includes(q)));
     }
 
     return { pests, sources, byId, forPlant, relations, helpers, forEcosystem, search, ROLES };
@@ -127,6 +127,22 @@
       plantPests: "Pests and diseases", plantNone: "No entries for this plant.",
       ecoPests: "Ecosystem pests and diseases", ecoNone: "No inventory entry affects these plants.",
       covered: "already fought by", helpWith: "would help", favoured: "favoured by",
+      sources: "Sources",
+    },
+    fr: {
+      pests: "Ravageurs", search: "Chercher un ravageur ou une maladie…", all: "Tous", pest: "Ravageurs", disease: "Maladies",
+      count: n => `${n} fiches`, back: "← Inventaire",
+      hosts: "Touche", symptoms: "Symptômes", enemies: "Ennemis naturels",
+      prevention: "Prévention", treatment: "Traitement", notes: "Notes",
+      eco: "biologique", conv: "conventionnel",
+      method: { cultural: "cultural", physical: "physique", biological: "biologique", chemical: "produit" },
+      noData: "Aucune donnée sourcée.",
+      inDb: "Plantes compagnes (d'après les relations)", noRel: "Aucune relation du catalogue ne le mentionne.",
+      role: { repels: "le repousse", trap: "plante piège", enemies: "attire ses ennemis", suppresses: "le réprime", favours: "le favorise" },
+      protects: "protège", favoursOn: "sur",
+      plantPests: "Ravageurs et maladies", plantNone: "Aucune fiche pour cette plante.",
+      ecoPests: "Ravageurs et maladies de l'écosystème", ecoNone: "Aucune fiche de l'inventaire ne touche ces plantes.",
+      covered: "déjà combattu par", helpWith: "aideraient", favoured: "favorisé par",
       sources: "Sources",
     },
   };

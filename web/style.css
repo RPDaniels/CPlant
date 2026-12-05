@@ -189,7 +189,7 @@ img { display: block; }
 
 /* ---------- panel lateral ---------- */
 .side { overflow: hidden; }
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 4px; border-bottom: 1px solid var(--border); }
 .tab {
   background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 10px; cursor: pointer; color: var(--muted);
 }
@@ -308,6 +308,7 @@ a.src { text-decoration: underline; text-underline-offset: 2px; }
 .plan-bar label { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
 .input.small { width: auto; padding: 3px 6px; font-size: 12.5px; }
 .input.tiny { width: 64px; padding: 3px 6px; font-size: 12.5px; }
+.lang-select { width: auto; padding: 5px 8px; cursor: pointer; }
 .plan-palette { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .chip.pal { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 2px; }
 .chip.pal.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }

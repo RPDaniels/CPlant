@@ -4,13 +4,13 @@ Versión web de CPlant: funciona en cualquier navegador (también en el móvil),
 
 **Ábrela aquí: [rpdaniels.github.io/CPlant/web](https://rpdaniels.github.io/CPlant/web/)**
 
-- **Catálogo** con búsqueda (español, inglés o latín) y filtro por grupo. Cuando hay un ecosistema, cada planta se colorea como *en el ecosistema*, *recomendada* o *amenaza*.
+- **Catálogo** con búsqueda (español, inglés, francés o latín) y filtro por grupo. Cuando hay un ecosistema, cada planta se colorea como *en el ecosistema*, *recomendada* o *amenaza*.
 - **Grafo del ecosistema** con disposición automática por fuerzas: las plantas que se benefician se acercan y las que se perjudican se alejan. Se pueden arrastrar; doble clic para soltarlas. Flechas verdes (beneficia), rojas (perjudica), ámbar (el par tiene relaciones de ambos signos en la BD) y discontinuas (motivo no registrado).
 - **Análisis**: conflictos dentro del ecosistema, plantas recomendadas ordenadas por cuántos miembros benefician (con aviso si algún miembro las perjudica, algo que la versión de escritorio no comprobaba) y amenazas.
 - **Ficha de planta**: qué la beneficia, qué la perjudica y a quién beneficia o perjudica ella, con el motivo.
 - **Plagas y enfermedades**: inventario con síntomas, prevención y tratamiento (ecológico primero, convencional marcado), cada dato con su fuente. Se enlaza con las relaciones: qué plantas repelen la plaga, atraen a sus enemigos o la favorecen. Aparece también en la ficha de planta y en el análisis del ecosistema. Ver [docs/plagas.md](../docs/plagas.md).
 - **Guardar** ecosistemas en el navegador, **exportarlos/importarlos** en JSON y **compartirlos** con un enlace (`#p=ids`).
-- Español / inglés y modo oscuro automático.
+- Español, inglés y francés (selector arriba a la derecha) y modo oscuro automático.
 
 ### Herramienta de diseño
 
@@ -54,6 +54,18 @@ python web/tools/export_data.py
 ```
 
 El exportador descarta relaciones huérfanas (14 apuntan a plantas borradas y 1 a un tipo inexistente) y distingue los nombres en español repetidos (p. ej. «Menta» para Mint y Peppermint) añadiendo el nombre latino. Las descripciones en español salen de `CPlants.db_es.zip`.
+
+### Francés
+
+Las BD no tienen columnas en francés: la traducción vive en `data/fr/` y la añaden los exportadores.
+
+- `data/fr/plantes.csv`: nombre francés de cada planta (por `ND_ID`) y su fuente: `dlr-rlp-145` (lista de 145 hortalizas en 9 idiomas del DLR Rheinpfalz, [PDF](https://www.dlr-rheinpfalz.rlp.de/Internet/global/Themen.nsf/b81d6f06b181d7e7c1256e920051ac19/23bf05d9bc8d13dcc1257050002152bd/$FILE/145-Gemuesenarten%20mit%20Bild%20in%209%20Sprachen.pdf)), `eppo-gd` ([EPPO Global Database](https://gd.eppo.int/)) o `uso-comun` (nombre corriente sin fuente consultada). `export_data.py` los mete en `plants[].fr`.
+- `data/fr/motifs.json`: texto inglés del motivo → francés. `export_data.py` lo pone como cuarto elemento de cada tipo: `[en, es, clase, fr]`.
+- `data/fr/plagas.json`: memoria de traducción de las fichas (texto español → francés). `export_pests.py` añade `fr` a cada texto `{es, en}`.
+
+Si se añade o cambia un texto sin traducirlo, el exportador lo avisa y la app muestra el inglés (plantas y motivos) o el español (fichas). `web/tests/i18n.test.js` falla mientras falte algo. Las notas de procedencia de los datos de cultivo y del calendario siguen en español en todos los idiomas, como ya pasaba en inglés.
+
+Los nombres y motivos en francés que se crean desde la web viajan en la exportación de cambios, pero `tools/apply_web_edits.py` no los escribe en la BD: hay que copiarlos a `data/fr/`.
 
 ### Datos de diseño
 
