@@ -13,6 +13,11 @@ la fuente de cada dato:
   data/plant_calendar_manual.csv  calendario puesto a mano (mismas columnas, región «manual»); lo
                              escribe tools/apply_web_edits.py con lo editado en la web, y pasa delante de las fuentes
   data/design_sources.csv    fuentes citadas por los tres anteriores
+  data/fuentes_tipo.csv      tipo (oficial, academica, divulgacion, sin-fuente) e idioma de
+                             todas las fuentes del proyecto: las de los CSV, las de la BD,
+                             las de data/plagas.json y las de los nombres de data/fr/plantes.csv.
+                             Falla si falta alguna. La app lo usa para mostrar el origen de
+                             cada dato y marcar los textos que son traducción de Claude.
 
 Las plantas se identifican por su nombre inglés (ND_NAME), que se traduce al id
 de la BD. Es independiente de export_data.py: no toca web/data/cplant.js.
@@ -121,6 +126,27 @@ def num_or_none(s):
     return float(s) if s else None
 
 
+TIPOS = ("oficial", "academica", "divulgacion", "sin-fuente")
+IDIOMAS = ("es", "en", "multi", "")
+
+
+def load_source_meta(known):
+    """Tipo e idioma de cada fuente ({clave: [tipo, idioma]}) y errores si falta o sobra alguna."""
+    errors, meta = [], {}
+    for i, r in enumerate(read_csv("fuentes_tipo.csv"), 2):
+        if r["tipo"] not in TIPOS:
+            errors.append(f"fuentes_tipo.csv:{i}: tipo desconocido {r['tipo']!r}")
+        if r["idioma"] not in IDIOMAS:
+            errors.append(f"fuentes_tipo.csv:{i}: idioma desconocido {r['idioma']!r}")
+        meta[r["key"]] = [r["tipo"], r["idioma"]]
+    with open(os.path.join(DATA, "plagas.json"), encoding="utf-8") as f:
+        known = known | set(json.load(f)["sources"])
+    known |= {r["fuente"] for r in read_csv(os.path.join("fr", "plantes.csv"))}
+    for k in sorted(known - set(meta)):
+        errors.append(f"fuente sin tipo en fuentes_tipo.csv: {k!r}")
+    return meta, errors
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=os.path.join(ROOT, "CPlants.db"))
@@ -202,6 +228,9 @@ def main():
     for k in sorted(used - set(sources) - db_sources):
         errors.append(f"fuente sin definir en design_sources.csv: {k!r}")
 
+    source_meta, meta_errors = load_source_meta(set(sources) | db_sources)
+    errors += meta_errors
+
     if errors:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)
@@ -210,7 +239,8 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         f.write("// Generado por web/tools/export_design_data.py desde data/*.csv. No editar a mano.\n")
         f.write("window.CPLANT_DESIGN = ")
-        json.dump({"traits": traits, "context": context, "rules": rules, "sources": sources, "calendars": calendars},
+        json.dump({"traits": traits, "context": context, "rules": rules, "sources": sources, "calendars": calendars,
+                   "sourceMeta": source_meta},
                   f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
     n = sum(len(v) for v in traits.values())

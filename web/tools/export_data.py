@@ -49,13 +49,14 @@ def load_es_descriptions(path):
 
 
 def load_fr():
-    """Nombres de plantas (por ND_ID) y motivos (por texto inglés) en francés."""
+    """Nombres de plantas en francés (por ND_ID: nombre, fuente, código EPPO) y motivos (por texto inglés)."""
     base = os.path.join(ROOT, "data", "fr")
     names, motifs = {}, {}
     path = os.path.join(base, "plantes.csv")
     if os.path.exists(path):
         with open(path, encoding="utf-8", newline="") as f:
-            names = {int(r["id"]): r["fr"].strip() for r in csv.DictReader(f) if r["fr"].strip()}
+            names = {int(r["id"]): (r["fr"].strip(), r["fuente"].strip(), (r.get("eppo") or "").strip())
+                     for r in csv.DictReader(f) if r["fr"].strip()}
     path = os.path.join(base, "motifs.json")
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -89,19 +90,25 @@ def main():
     ids = {n[0] for n in nodes}
     fr_names, fr_motifs = load_fr()
     es_count = Counter(n[2] or n[1] for n in nodes)
-    fr_count = Counter(fr_names.get(n[0], n[1]) for n in nodes)
+    fr_count = Counter(fr_names.get(n[0], (n[1],))[0] for n in nodes)
     plants, no_fr = [], []
     for nid, en, es, lat, group in nodes:
         es = es or en
         if es_count[es] > 1:
             es = f"{es} ({lat or en})"
-        fr = fr_names.get(nid)
+        fr, fr_src, fr_code = fr_names.get(nid, (None, "", ""))
         if not fr:
             no_fr.append(en)
             fr = en
         if fr_count[fr] > 1:
             fr = f"{fr} ({lat or en})"
-        plants.append({"id": nid, "en": en, "es": es, "fr": fr, "lat": lat or "", "group": group or ""})
+        plant = {"id": nid, "en": en, "es": es, "fr": fr, "lat": lat or "", "group": group or ""}
+        if fr_src:
+            # fuente del nombre francés (eppo-gd, dlr-rlp-145 o uso-comun) y código EPPO si se consultó
+            plant["frSrc"] = fr_src
+            if fr_code:
+                plant["frCode"] = fr_code
+        plants.append(plant)
 
     types_es = load_es_descriptions(args.es_db)
     # [descripción en inglés, en español, clase: Good / Bad / Unknown, en francés]

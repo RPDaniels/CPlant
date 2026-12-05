@@ -360,8 +360,9 @@
     function srcLink(key, note) {
       const [title, url] = sources()[key] || [key, ""];
       const tip = note ? `${title}\n${note}` : title;
-      return url ? el("a", { class: "src", href: url, target: "_blank", rel: "noopener", title: tip }, key)
-                 : el("span", { class: "src", title: tip }, key);
+      const attrs = app.origin ? app.origin.srcAttrs(key, tip, app.state.lang) : { class: "src", title: tip };
+      return url ? el("a", { ...attrs, href: url, target: "_blank", rel: "noopener" }, key)
+                 : el("span", attrs, key);
     }
 
     // ------------------------------------------------------------ rasgos en la ficha
