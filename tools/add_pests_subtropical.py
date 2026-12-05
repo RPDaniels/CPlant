@@ -20,6 +20,9 @@ SOURCES = {
     "raif-acaro-cristalino": {
         "title": "Junta de Andalucía, RAIF: Recomendaciones para el ácaro cristalino en el cultivo de aguacate (2025)",
         "url": RAIF + "2023/09/Recomendaciones-para-el-acaro-cristalino-en-el-cultivo-de-aguacate-18-07-2025.pdf"},
+    "boja-rep-aguacate-2023": {
+        "title": "Junta de Andalucía. Orden de 29 de marzo de 2023 por la que se aprueba el Reglamento Específico de Producción Integrada de Aguacate (BOJA n.º 74, 20 de abril de 2023), cuadro 5",
+        "url": "https://juntadeandalucia.es/boja/2023/74/BOJA23-074-00024-6993-01_00282030.pdf"},
     "raif-aguacate-cadiz": {
         "title": "Junta de Andalucía, RAIF: Boletín fitosanitario de aguacate, provincia de Cádiz (abril de 2025)",
         "url": RAIF + "2025/02/Informe_EspecialInteres_Aguacate_0217_0223.pdf"},
@@ -62,9 +65,9 @@ NEW = [
             m("physical", True, "Lavados con agua a presión; de dudoso interés en plantaciones adultas.",
               "Washing with pressurised water; of doubtful value in mature orchards.", "raif-acaro-cristalino"),
         ],
-        "notes": t("Los acaricidas sólo se recomiendan si la defoliación llega a quemar los frutos. El Reglamento de Producción Integrada fija el umbral en más del 91 % de hojas con formas móviles.",
-                   "Acaricides are only advised when defoliation leads to sunburnt fruit. The Integrated Production rules set the threshold at over 91% of leaves with mobile stages.",
-                   "raif-acaro-cristalino", "raif-aguacate-cadiz"),
+        "notes": t("Los acaricidas sólo se recomiendan si la defoliación llega a quemar los frutos. El Reglamento Específico de Producción Integrada de Aguacate de Andalucía (2023) fija el umbral de intervención en más del 91 % de hojas de primavera con formas móviles (larvas, ninfas o adultos) y con defoliación, de final de primavera a noviembre.",
+                   "Acaricides are only advised when defoliation leads to sunburnt fruit. Andalusia's Integrated Production rules for avocado (2023) set the action threshold at over 91% of spring leaves with mobile stages (larvae, nymphs or adults) and defoliation, from late spring to November.",
+                   "raif-acaro-cristalino", "boja-rep-aguacate-2023"),
         "links": [{"type": 197, "role": "enemies", "match": "phytoseiid"}],
     },
     {

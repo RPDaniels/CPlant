@@ -16,6 +16,8 @@
     model.data = r.data;
   }
   rebuild();
+  // Origen de los datos (web/origin.js): tipo de fuente y traducciones de Claude
+  const origin = window.CPlantOrigin ? CPlantOrigin.create((window.CPLANT_DESIGN || {}).sourceMeta) : null;
   // Inventario de plagas (web/pests.js); la app funciona igual si no está cargado
   const pestIndex = window.CPlantPests ? CPlantPests.createPestIndex(window.CPLANT_PESTS) : null;
   const pestUI = pestIndex ? CPlantPests.createUI(pestIndex) : null;
@@ -180,9 +182,10 @@
     const parts = [el("span", { class: `conf ${conf}` }, t("conf")[conf])];
     for (const k of srcs) {
       const [title, url] = model.sources[k] || [k, ""];
+      const attrs = origin ? origin.srcAttrs(k, title, state.lang) : { class: "src", title };
       parts.push(url
-        ? el("a", { class: "src", href: url, target: "_blank", rel: "noopener", title }, k)
-        : el("span", { class: "src", title }, k));
+        ? el("a", { ...attrs, href: url, target: "_blank", rel: "noopener" }, k)
+        : el("span", attrs, k));
     }
     return el("span", { class: "prov" }, ...parts);
   }
@@ -359,7 +362,7 @@
 
   /** Contexto que necesita la interfaz de plagas: se construye en cada render. */
   function pestCtx() {
-    return { lang: state.lang, model, el, name, select, provenance, plantChip, collapsible, state,
+    return { lang: state.lang, model, el, name, select, provenance, plantChip, collapsible, state, origin,
              openTab: () => { state.tab = "pests"; renderSide(); },
              rerender: () => renderSide() };
   }
@@ -410,6 +413,18 @@
       el("div", { class: "edge-desc" }, texts.join(" · "), " ", provenance(e.links)));
   }
 
+  /** Línea «Nombre francés: X · fuente» de la ficha, con el código EPPO si se consultó. */
+  function frNameOrigin(p) {
+    if (!origin || !p.frSrc) return null;
+    const L = origin.L(state.lang);
+    const [title, url] = model.sources[p.frSrc] || [L.frSrc[p.frSrc] || p.frSrc, ""];
+    const href = p.frSrc === "eppo-gd" && p.frCode ? `https://gd.eppo.int/taxon/${p.frCode}` : url;
+    const attrs = origin.srcAttrs(p.frSrc, title, state.lang);
+    const label = L.frSrc[p.frSrc] || p.frSrc;
+    return el("p", { class: "muted small" }, `${L.frName}: ${p.fr} · `,
+      href ? el("a", { ...attrs, href, target: "_blank", rel: "noopener" }, label) : el("span", attrs, label));
+  }
+
   function renderPlant(view) {
     const id = state.selected;
     if (state.editing != null) { ui.renderPlantEditor(view, state.editing); return; }
@@ -423,6 +438,7 @@
         el("h3", { class: "plant-name" }, pName(p)),
         el("p", { class: "muted" }, [other, p.lat && el("i", {}, p.lat)].filter(Boolean).flatMap((x, i) => i ? [" · ", x] : [x])),
         el("p", { class: "muted" }, groupLabel(p.group)),
+        frNameOrigin(p),
         el("button", { type: "button", class: "btn" + (isMember(id) ? " ghost" : ""), onclick: () => toggleMember(id) },
           isMember(id) ? t("remove") : t("add")))));
 
@@ -442,6 +458,9 @@
         : el("p", { class: "muted" }, t("none")));
     };
     const recv = model.affectedBy.get(id) || [], emit = model.affects.get(id) || [];
+    if (origin && origin.L(state.lang).motifsFr && recv.length + emit.length)
+      view.append(el("p", { class: "muted small" }, el("span", { class: "orig-tr" }, origin.L(state.lang).translated), " ",
+        origin.L(state.lang).motifsFr));
     section(t("helpedBy"), recv, l => l.b, +1);
     section(t("hurtBy"), recv, l => l.b, -1);
     section(t("helpsTo"), emit, l => l.a, +1);
@@ -882,7 +901,7 @@
   /** Lo que necesita design-ui.js. */
   const app = {
     get model() { return model; }, get design() { return design; }, get edits() { return edits; },
-    T, LANGS, state, t, name, pName, typeText, el, img, imgSrc, flash, select, toggleMember, isMember, byName, groupLabel, GROUPS, desc, provenance,
+    T, LANGS, state, t, name, pName, typeText, el, img, imgSrc, flash, select, toggleMember, isMember, byName, groupLabel, GROUPS, desc, provenance, origin,
     persist, renderAll, renderSide, renderCatalog, normPlan, PLACEHOLDER,
     graphPositions: () => graph.positions(),
     /** Aplica un cambio a las ediciones, rehace el modelo y repinta. */

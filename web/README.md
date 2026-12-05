@@ -59,13 +59,26 @@ El exportador descarta relaciones huérfanas (14 apuntan a plantas borradas y 1 
 
 Las BD no tienen columnas en francés: la traducción vive en `data/fr/` y la añaden los exportadores.
 
-- `data/fr/plantes.csv`: nombre francés de cada planta (por `ND_ID`) y su fuente: `dlr-rlp-145` (lista de 145 hortalizas en 9 idiomas del DLR Rheinpfalz, [PDF](https://www.dlr-rheinpfalz.rlp.de/Internet/global/Themen.nsf/b81d6f06b181d7e7c1256e920051ac19/23bf05d9bc8d13dcc1257050002152bd/$FILE/145-Gemuesenarten%20mit%20Bild%20in%209%20Sprachen.pdf)), `eppo-gd` ([EPPO Global Database](https://gd.eppo.int/)) o `uso-comun` (nombre corriente sin fuente consultada). `export_data.py` los mete en `plants[].fr`.
+- `data/fr/plantes.csv`: nombre francés de cada planta (por `ND_ID`) y su fuente: `dlr-rlp-145` (lista de 145 hortalizas en 9 idiomas del DLR Rheinpfalz, [PDF](https://www.dlr-rheinpfalz.rlp.de/Internet/global/Themen.nsf/b81d6f06b181d7e7c1256e920051ac19/23bf05d9bc8d13dcc1257050002152bd/$FILE/145-Gemuesenarten%20mit%20Bild%20in%209%20Sprachen.pdf)), `eppo-gd` ([EPPO Global Database](https://gd.eppo.int/)) o `uso-comun` (nombre corriente sin fuente que lo respalde). Las columnas `eppo` (código del taxón consultado, p. ej. [PEBAM](https://gd.eppo.int/taxon/PEBAM)) y `nota` dicen qué se comprobó y por qué se cambió o no un nombre. Quedan 21 `uso-comun`: géneros (EPPO no da nombre francés a los géneros), grupos de cultivares («chou pommé», «fenouil de Florence»), el cerezo y la retama. Con EPPO, los frutales pasan a nombrar la planta y no el fruto (*Pommier*, *Abricotier*, *Vigne*…). `export_data.py` los mete en `plants[].fr`, con la fuente en `plants[].frSrc` y el código en `plants[].frCode`.
 - `data/fr/motifs.json`: texto inglés del motivo → francés. `export_data.py` lo pone como cuarto elemento de cada tipo: `[en, es, clase, fr]`.
 - `data/fr/plagas.json`: memoria de traducción de las fichas (texto español → francés). `export_pests.py` añade `fr` a cada texto `{es, en}`.
 
 Si se añade o cambia un texto sin traducirlo, el exportador lo avisa y la app muestra el inglés (plantas y motivos) o el español (fichas). `web/tests/i18n.test.js` falla mientras falte algo. Las notas de procedencia de los datos de cultivo y del calendario siguen en español en todos los idiomas, como ya pasaba en inglés.
 
 Los nombres y motivos en francés que se crean desde la web viajan en la exportación de cambios, pero `tools/apply_web_edits.py` no los escribe en la BD: hay que copiarlos a `data/fr/`.
+
+### Origen de los datos
+
+`data/fuentes_tipo.csv` clasifica todas las fuentes del proyecto (las de la BD, las de los CSV, las de `data/plagas.json` y las de los nombres franceses) por **tipo** e **idioma**:
+
+| tipo | qué es |
+|---|---|
+| `oficial` | administración pública u organismo intergubernamental: MAPA, Junta de Andalucía (RAIF, IFAPA, BOJA), Generalitat Valenciana, Diputación de Cádiz, MITECO, EPPO, FAO, DLR Rheinpfalz |
+| `academica` | universidad, servicio de extensión universitario o artículo científico |
+| `divulgacion` | sociedad hortícola, enciclopedia, revista o asociación: RHS, Wikipedia, Plantea, Master Gardeners, Cajamar |
+| `sin-fuente` | sin documento que lo respalde: el dataset original de CPlant y el «uso común» |
+
+`export_design_data.py` lo exporta a `CPLANT_DESIGN.sourceMeta` y falla si alguna fuente no está clasificada. En la app (`web/origin.js`), cada enlace a una fuente lleva un punto del color de su tipo, y cada texto de las fichas de plagas que no está en el idioma de ninguna de sus fuentes lleva la marca **traducido por Claude**: todo el francés, el español que resume fuentes inglesas y el inglés que resume fuentes españolas. La ficha de planta dice de dónde sale el nombre francés, y en francés avisa de que los motivos de las relaciones son traducción de Claude. Los textos de las fichas son resúmenes de las fuentes, no citas literales, y la propia ficha lo dice.
 
 ### Datos de diseño
 

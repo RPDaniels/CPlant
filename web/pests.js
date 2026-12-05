@@ -155,13 +155,17 @@
     const tr = ctx => T[ctx.lang];
     const txt = (o, ctx) => (o && (o[ctx.lang] || o.es || o.en)) || "";
 
-    function srcLinks(keys, ctx) {
+    function srcLinks(keys, ctx, notText) {
       const { el } = ctx;
-      return el("span", { class: "prov" }, (keys || []).map(k => {
+      const links = (keys || []).map(k => {
         const s = index.sources[k] || { title: k, url: "" };
-        return s.url ? el("a", { class: "src", href: s.url, target: "_blank", rel: "noopener", title: s.title }, k)
-                     : el("span", { class: "src", title: s.title }, k);
-      }));
+        const attrs = ctx.origin ? ctx.origin.srcAttrs(k, s.title, ctx.lang) : { class: "src", title: s.title };
+        return s.url ? el("a", { ...attrs, href: s.url, target: "_blank", rel: "noopener" }, k)
+                     : el("span", attrs, k);
+      });
+      // Si el texto no está en el idioma de ninguna de sus fuentes, es una traducción de Claude
+      const tr = ctx.origin && !notText ? ctx.origin.translatedBadge(el, keys, ctx.lang) : null;
+      return el("span", { class: "prov" }, links, tr);
     }
 
     function pestButton(p, ctx, extra) {
@@ -191,13 +195,17 @@
       view.append(el("h3", { class: "plant-name" }, txt(p.name, ctx)));
       view.append(el("p", { class: "muted" }, p.latin ? el("i", {}, p.latin) : null,
         p.latin ? " · " : null, L[p.kind]));
+      if (ctx.origin) {
+        view.append(ctx.origin.legend(el, ctx.lang));
+        view.append(el("p", { class: "muted small" }, ctx.origin.L(ctx.lang).summary));
+      }
       if (p.symptoms) view.append(el("p", {}, txt(p.symptoms, ctx), " ", srcLinks(p.symptoms.src, ctx)));
 
       const hosts = p.hosts.filter(id => model.plants.has(id)).sort((a, b) => name(a).localeCompare(name(b), ctx.lang));
       view.append(el("h3", {}, L.hosts, el("span", { class: "count" }, hosts.length)));
       view.append(hosts.length ? el("p", {}, hosts.map((id, i) => [i ? ", " : "",
         el("button", { type: "button", class: "link-btn", onclick: () => ctx.select(id) }, name(id))]).flat(),
-        " ", srcLinks(p.hosts_src, ctx)) : el("p", { class: "muted" }, L.noData));
+        " ", srcLinks(p.hosts_src, ctx, true)) : el("p", { class: "muted" }, L.noData));
 
       view.append(el("h3", {}, L.prevention));
       view.append(methodList(p.prevention, ctx));
