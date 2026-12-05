@@ -2,6 +2,8 @@
 
 Versión web de CPlant: funciona en cualquier navegador (también en el móvil), sin instalar nada y sin servidor.
 
+**Ábrela aquí: [rpdaniels.github.io/CPlant/web](https://rpdaniels.github.io/CPlant/web/)**
+
 - **Catálogo** con búsqueda (español, inglés o latín) y filtro por grupo. Cuando hay un ecosistema, cada planta se colorea como *en el ecosistema*, *recomendada* o *amenaza*.
 - **Grafo del ecosistema** con disposición automática por fuerzas: las plantas que se benefician se acercan y las que se perjudican se alejan. Se pueden arrastrar; doble clic para soltarlas. Flechas verdes (beneficia), rojas (perjudica), ámbar (el par tiene relaciones de ambos signos en la BD) y discontinuas (motivo no registrado).
 - **Análisis**: conflictos dentro del ecosistema, plantas recomendadas ordenadas por cuántos miembros benefician (con aviso si algún miembro las perjudica, algo que la versión de escritorio no comprobaba) y amenazas.
