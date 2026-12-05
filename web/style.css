@@ -173,6 +173,12 @@ img { display: block; }
   position: absolute; max-width: 240px; padding: 6px 8px; border-radius: 6px; font-size: 12.5px;
   background: var(--text); color: var(--bg); pointer-events: none; z-index: 2;
 }
+.tooltip.pinned { pointer-events: auto; padding-right: 30px; }
+.tip-close {
+  position: absolute; top: 2px; right: 2px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; opacity: .8;
+}
+.tip-close:hover, .tip-close:focus-visible { opacity: 1; background: rgba(127, 127, 127, .3); }
 .graph-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
 .graph-legend > span { display: inline-flex; align-items: center; gap: 5px; }
 .line { display: inline-block; width: 22px; height: 0; border-top: 3px solid; }

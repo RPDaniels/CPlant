@@ -35,7 +35,7 @@
       share: "Copiar enlace", export: "Exportar", import: "Importar",
       analysis: "Análisis", plant: "Planta", pests: "Plagas",
       saved: n => `Guardado «${n}»`, deleted: n => `Borrado «${n}»`, needName: "Escribe un nombre para guardarlo",
-      cantDeleteExample: "Los ejemplos no se pueden borrar", linkCopied: "Enlace copiado",
+      cantDeleteExample: "Los ejemplos no se pueden borrar", linkCopied: "Enlace copiado", closeTip: "Cerrar",
       imported: n => `${n} ecosistema(s) importado(s)`, importError: "El fichero no es una exportación de CPlant",
       plantsN: n => `${n} plantas`, relN: n => `${n} relaciones`,
       scoreGood: "beneficiosas", scoreBad: "perjudiciales", scoreMixed: "mixtas", scoreUnknown: "sin verificar",
@@ -69,7 +69,7 @@
       share: "Copy link", export: "Export", import: "Import",
       analysis: "Analysis", plant: "Plant", pests: "Pests",
       saved: n => `Saved “${n}”`, deleted: n => `Deleted “${n}”`, needName: "Type a name to save it",
-      cantDeleteExample: "Examples can't be deleted", linkCopied: "Link copied",
+      cantDeleteExample: "Examples can't be deleted", linkCopied: "Link copied", closeTip: "Close",
       imported: n => `${n} ecosystem(s) imported`, importError: "This file is not a CPlant export",
       plantsN: n => `${n} plants`, relN: n => `${n} relations`,
       scoreGood: "beneficial", scoreBad: "harmful", scoreMixed: "mixed", scoreUnknown: "unverified",
@@ -552,6 +552,7 @@
     const gEdges = s("g", { class: "edges" }), gNodes = s("g", { class: "nodes" });
     svg.append(defs, gEdges, gNodes);
     const tip = $("#tooltip");
+    let tipPinned = false;
 
     function resize() {
       const r = svg.getBoundingClientRect();
@@ -645,6 +646,7 @@
 
     let nodeEls = new Map(), edgeEls = [];
     function build() {
+      hideTip();   // el enlace descrito puede haber desaparecido
       gEdges.replaceChildren(); gNodes.replaceChildren();
       nodeEls = new Map(); edgeEls = [];
       const pairs = new Set(edges.map(e => e.from + ">" + e.to));
@@ -652,11 +654,13 @@
         const path = s("path", { class: `gedge ${e.kind}${e.conf === "unverified" ? " unknown" : ""}`,
           "marker-end": `url(#arrow-${e.kind})`, "stroke-width": String(1.2 + e.strength * 0.8) });
         const hit = s("path", { class: "edge-hit" });
-        const show = ev => showTip(ev, e);
-        hit.addEventListener("pointerenter", show);
-        hit.addEventListener("pointermove", show);
-        hit.addEventListener("pointerleave", () => { tip.hidden = true; });
-        hit.addEventListener("click", show);
+        // Con ratón, pasar por encima enseña la descripción y salir la quita. Un clic o un toque
+        // la deja fija (en táctil no hay «salir»), con una X; se cierra también al tocar en vacío o con Escape.
+        const hover = ev => { if (ev.pointerType === "mouse" && !tipPinned) showTip(ev, e, false); };
+        hit.addEventListener("pointerenter", hover);
+        hit.addEventListener("pointermove", hover);
+        hit.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse" && !tipPinned) hideTip(); });
+        hit.addEventListener("click", ev => showTip(ev, e, true));
         gEdges.append(path, hit);
         edgeEls.push({ e, path, hit, curved: pairs.has(e.to + ">" + e.from) });
       }
@@ -703,18 +707,45 @@
       }
     }
 
-    function showTip(ev, e) {
+    function showTip(ev, e, pin) {
       const texts = [...new Set(e.links.map(l => desc(l.t)))];
       const srcs = [...new Set(e.links.map(l => l.src))].filter(k => k !== "cplant")
         .map(k => (model.sources[k] || [k])[0]);
       tip.replaceChildren(el("b", {}, `${name(e.from)} → ${name(e.to)}`), el("br"), texts.join(" · "),
         el("br"), el("i", {}, t("conf")[e.conf] + (srcs.length ? " · " + srcs.join("; ") : "")));
+      tipPinned = !!pin;
+      tip.classList.toggle("pinned", tipPinned);
+      if (tipPinned) {
+        tip.prepend(el("button", { type: "button", class: "tip-close", "aria-label": t("closeTip"),
+          title: t("closeTip"), onclick: hideTip }, "×"));
+      }
       tip.hidden = false;
       const box = svg.parentElement.getBoundingClientRect();
       const x = Math.min(box.width - 230, Math.max(4, ev.clientX - box.left + 12));
       tip.style.left = x + "px";
       tip.style.top = (ev.clientY - box.top + 12) + "px";
     }
+
+    function hideTip() {
+      tipPinned = false;
+      tip.classList.remove("pinned");
+      tip.hidden = true;
+    }
+
+    // Cerrar la descripción fija al tocar o clicar fuera de ella y de los enlaces (vacío del grafo,
+    // un nodo o el resto de la página) y con Escape.
+    document.addEventListener("pointerdown", ev => {
+      if (tip.hidden || tip.contains(ev.target) || ev.target.closest?.(".edge-hit")) return;
+      hideTip();
+    });
+    document.addEventListener("keydown", ev => {
+      if (ev.key !== "Escape") return;
+      if (!tip.hidden) hideTip();
+      else if (highlighted != null) highlight(null);
+    });
+    // Tocar en vacío dentro del grafo quita también el resaltado de la planta seleccionada
+    // (el panel lateral sigue mostrando su ficha).
+    svg.addEventListener("pointerdown", ev => { if (ev.target === svg && highlighted != null) highlight(null); });
 
     function attachDrag(g, id) {
       let start = null, moved = false;
