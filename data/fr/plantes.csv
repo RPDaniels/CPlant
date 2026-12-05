@@ -24,7 +24,7 @@ id,latin,es,en,fr,fuente
 23,Vicia faba,Haba,Broad bean,Fève,uso-comun
 24,Phaseolus vulgaris,Judía de enrame,Climbing french bean,Haricot à rames,dlr-rlp-145
 25,Phaseolus vulgaris,Judía de mata baja,Dwarf french bean,Haricot nain,dlr-rlp-145
-26,Phaseolus coccineus,Habichuelas,Runner bean,Haricot d'Espagne,dlr-rlp-145
+26,Phaseolus coccineus,Judía escarlata,Runner bean,Haricot d'Espagne,dlr-rlp-145
 27,Pisum sativum,Guisante,Pea,Pois,dlr-rlp-145
 28,Glycine max,Haba de soja,Soya bean,Soja,dlr-rlp-145
 29,Solanum melongena,Berenjena,Aubergine,Aubergine,dlr-rlp-145
@@ -89,7 +89,7 @@ id,latin,es,en,fr,fuente
 89,Triticum aestivum,Trigo,Wheat,Blé,uso-comun
 90,Chrysanthemum,Crisantemo,Chrysanthemum,Chrysanthème,uso-comun
 91,Aquilegia,Aquilegia,Columbine,Ancolie,uso-comun
-92,Agrostemma githago,Githago,Corncockle,Nielle des blés,uso-comun
+92,Agrostemma githago,Neguillón,Corncockle,Nielle des blés,uso-comun
 93,Linum usitatissimum,Lino,Flax,Lin,uso-comun
 94,Digitalis,Dedalera,Foxglove,Digitale,uso-comun
 95,Gladiolus,Gladiolo,Gladiolus,Glaïeul,uso-comun
@@ -118,10 +118,10 @@ id,latin,es,en,fr,fuente
 119,Rubus idaeus,Frambuesa,Raspberry,Framboise,uso-comun
 120,Rheum rhaponticum,Ruibarbo,Rhubarb,Rhubarbe,dlr-rlp-145
 121,Fragaria,Fresa,Strawberry,Fraise,dlr-rlp-145
-122,Convolvulus,Enredadera,Bindweed,Liseron,uso-comun
+122,Convolvulus,Correhuela,Bindweed,Liseron,uso-comun
 123,Trifolium spp.,Trébol,Clover,Trèfle,uso-comun
-124,Elymus repens,Gramilla,Couch grass,Chiendent,uso-comun
-125,Aegopodium podagraria,Aegopodium,Ground elder,Égopode,uso-comun
+124,Elymus repens,Grama del norte,Couch grass,Chiendent,uso-comun
+125,Aegopodium podagraria,Hierba de San Gerardo,Ground elder,Égopode,uso-comun
 126,Equisetum,Cola de caballo,Marestail,Prêle,uso-comun
 127,Amaranthus retroflexus,Amaranto,Amaranth,Amarante,uso-comun
 128,Hordeum vulgare,Cebada,Barley,Orge,uso-comun
@@ -134,13 +134,13 @@ id,latin,es,en,fr,fuente
 135,Foeniculum vulgare azoricum,Hinojo de Florencia,Florence fennel,Fenouil de Florence,uso-comun
 136,A. dranunculus sativa,Estragón francés,French tarragon,Estragon français,uso-comun
 137,Zingiber officinale,Jengibre,Ginger,Gingembre,uso-comun
-138,Vicia hirsuta,Achicoria,Hairy tare,Vesce hérissée,eppo-gd
+138,Vicia hirsuta,Veza velluda,Hairy tare,Vesce hérissée,eppo-gd
 139,Sisymbrium officinale,Erísimo,Hedge mustard,Sisymbre officinal,eppo-gd
 140,Polygonum,Sanguinaria,Knotweed,Renouée,uso-comun
 141,Tagetes minuta,Tagete mexicano,Mexican Marigold,Tagète des décombres,eppo-gd
 142,B. nigra,Mostaza,Mustard,Moutarde noire,uso-comun
 143,Urtica dioica,Ortiga,Nettle,Ortie,uso-comun
-144,Atriplex hortensis,Atriplex,Orache,Arroche des jardins,eppo-gd
+144,Atriplex hortensis,Armuelle,Orache,Arroche des jardins,eppo-gd
 145,Arachis hypogaea,Cacahuete,Peanut,Arachide,uso-comun
 146,Lathyrus odoratus,Guisante de olor,Sweet pea,Pois de senteur,uso-comun
 147,Colocasia esculenta,Taro,Taro,Taro,uso-comun
@@ -166,7 +166,7 @@ id,latin,es,en,fr,fuente
 168,Lupinus albus,Altramuz,White lupin,Lupin blanc,uso-comun
 169,Medicago sativa,Alfalfa,Alfalfa,Luzerne,uso-comun
 170,Calendula officinalis,Caléndula,Pot marigold,Souci,uso-comun
-171,Lobularia maritima,Aliso marítimo,Sweet alyssum,Alysson maritime,eppo-gd
+171,Lobularia maritima,Mastuerzo marítimo,Sweet alyssum,Alysson maritime,eppo-gd
 172,Origanum vulgare,Orégano,Oregano,Origan,dlr-rlp-145
 173,Santolina chamaecyparissus,Santolina,Cotton lavender,Santoline,uso-comun
 174,Lavandula stoechas,Cantueso,French lavender,Lavande papillon,uso-comun
