@@ -333,8 +333,12 @@
     return { windows, src: rows.length ? rows[0].src : null, note: rows.length ? rows[0].note : "", region };
   }
 
-  /** Regiones con calendario por meses, por orden de preferencia (la primera es el clima mediterráneo andaluz). */
-  const MONTH_REGIONS = ["andalucia", "es"];
+  /**
+   * Regiones con calendario por meses, por orden de preferencia: el de huertos de la Junta de Andalucía,
+   * luego la estadística agraria de la provincia de Málaga (cultivo comercial), la misma estadística para el total
+   * de Andalucía (cultivos que en Málaga no hay) y por último el genérico de España.
+   */
+  const MONTH_REGIONS = ["andalucia", "malaga", "andalucia-mapa", "es", "uc-costa"];
 
   /**
    * Calendario de una planta según el modo elegido:
