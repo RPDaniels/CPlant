@@ -202,7 +202,7 @@ test("volcar desde el grafo: respeta marcos y separa a los que se perjudican", (
 
 test("calendario por meses: Andalucía primero, genérico después y heladas si no hay meses", () => {
   const { design } = build();
-  const garlic = id("Garlic"), basil = id("Basil"), tom = id("Tomato"), kale = id("Kale");
+  const garlic = id("Garlic"), basil = id("Basil"), tom = id("Tomato"), kale = id("Kale"), mint = id("Mint");
   // ajo (Junta): siembra directa de la 2ª quincena de noviembre a la 1ª de enero, cruzando el año
   const g = D.monthCalendar(design, garlic, "andalucia");
   const sow = g.windows.find(w => w.kind === "out");
@@ -216,9 +216,13 @@ test("calendario por meses: Andalucía primero, genérico después y heladas si 
   assert.strictEqual(D.plantCalendar(design, tom, {}, "months").basis, "andalucia");
   // el ajo no tiene datos de CSU: en modo heladas cae al calendario por meses
   assert.strictEqual(D.plantCalendar(design, garlic, { lastFrost: "03-01" }, "frost").basis, "andalucia");
-  // sin datos en ninguna fuente
+  // la berza (kale) no está en la Junta ni en Plantea: se usa la estadística del MAPA de Málaga
   const k = D.plantCalendar(design, kale, {}, "months");
-  assert.ok(!k.windows.length && k.missing.includes("timing"));
+  assert.strictEqual(k.basis, "malaga");
+  assert.strictEqual(k.src, "mapa-malaga-2014-2016");
+  // sin datos en ninguna fuente
+  const m = D.plantCalendar(design, mint, {}, "months");
+  assert.ok(!m.windows.length && m.missing.includes("timing"));
   // todas las ventanas de calendario llevan una fuente definida
   for (const ws of Object.values(design.calendars)) for (const w of ws) assert.ok(dsg.sources[w.src], w.src);
 });

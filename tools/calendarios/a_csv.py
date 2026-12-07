@@ -4,7 +4,7 @@
 
 Cada fila es una ventana del calendario por meses de una planta en una región:
     plant,region,kind,months,source,note
-  region  andalucia (Junta de Andalucía) | es (España, sin zona concreta)
+  region  andalucia (Junta de Andalucía) | malaga (MAPA, provincia de Málaga) | es (España, sin zona concreta)
   kind    direct (siembra directa) | seedbed (semillero) | transplant (trasplante o plantación)
           | harvest (cosecha) | flower (floración)
   months  quincenas: «sep1-oct2;ago1-ago2» (1 = primera quincena, 2 = segunda)
@@ -22,7 +22,8 @@ MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "no
 JUNTA = {
     "Acelga": [("Swiss chard", "")], "Ajo": [("Garlic", "")], "Apio": [("Celery", "")],
     "Berenjena": [("Aubergine", "")], "Brócoli": [("Broccoli", "")], "Calabacín*": [("Marrow, courgette", "")],
-    "Cebolla*": [("Onion", "")], "Col": [("Early cabbage", "La fuente dice «col», sin precisar variedad")],
+    "Cebolla*": [("Onion", "")], "Col": [("Early cabbage", "La fuente dice «col», sin precisar variedad"),
+                                                       ("Cabbage", "La fuente dice «col», sin precisar variedad")],
     "Coliflor": [("Cauliflower", "")], "Espinaca*": [("Spinach", "")], "Fresa": [("Strawberry", "")],
     "Guisante*": [("Pea", "")], "Haba*": [("Broad bean", "")],
     "Judía verde*": [("Climbing french bean", "La fuente dice «judía verde», sin distinguir enrame y mata baja"),
@@ -40,7 +41,70 @@ PLANTEA = {
     "Perejil": [("Parsley", "")], "Romero": [("Rosemary", "")], "Salvia": [("Sage", "")],
     "Tomillo": [("Thyme", "")], "Valeriana": [("Valerian", "")],
     "Orégano": [("Oregano", "")], "Caléndula": [("Pot marigold", "")],
+    "Cebollino": [("Chives", "")],
+    "Rosas": [("Rose", "La fuente dice «rosas», sin precisar especie; en el catálogo es el género Rosa")],
 }
+# Calendario de siembra, recolección y comercialización 2014-2016 del MAPA, provincia de Málaga.
+# Da el porcentaje mensual de la superficie sembrada (en frutales, de la floración) y de la producción
+# recolectada; se toman los meses con algún porcentaje. Varias filas de la fuente pueden ir a la misma
+# planta (variedades): se unen sus meses.
+MAPA = {
+    "TRIGO DURO": [("Wheat", "")], "TRIGO SEMIDURO Y BLANDO": [("Wheat", "")],
+    "CEBADA CABALLAR": [("Barley", "")], "CEBADA CERVECERA": [("Barley", "")], "AVENA": [("Oats", "")],
+    "LENTEJAS": [("Lentil", "")], "GARBANZOS": [("Chickpea", "")],
+    "VEZA": [("Common vetch", "")], "VEZA PARA FORRAJE": [("Common vetch", "")],
+    "ALTRAMUZ": [("White lupin", "")], "BATATA": [("Sweet potato", "")], "BONIATO": [("Sweet potato", "")],
+    "GIRASOL": [("Sunflower", "Cultivo de grano: la cosecha es la de la pipa")], "ANÍS": [("Anise", "")],
+    "ALFALFA": [("Alfalfa", "Cultivo forrajero: la recolección son los cortes")],
+    "BERZA": [("Kale", "La fuente dice «berza» (Brassica oleracea var. acephala)")],
+    "ESPÁRRAGO": [("Asparagus", "La siembra es la plantación de las garras")],
+    "CARDO": [("Cardoon", "")], "SANDÍA": [("Watermelon", "")],
+    "CALABAZA": [("Pumpkin", "La fuente dice «calabaza», sin precisar especie")],
+    "ALCACHOFA": [("Globe artichoke", "La siembra es la plantación")],
+    "NARANJO DULCE NAVEL NAVELINA": [("Orange", "")], "NARANJO DULCE NAVEL NAVEL": [("Orange", "")],
+    "NARANJO DULCE NAVEL NAVELATE": [("Orange", "")], "NARANJO DULCE BLANCAS SALUSTIANA": [("Orange", "")],
+    "NARANJO DULCE BLANCAS OTRAS BLANCAS": [("Orange", "")], "NARANJO DULCE BLANCAS VALENCIA LATE": [("Orange", "")],
+    "LIMONERO BERNA": [("Lemon", "")], "LIMONERO MESERO": [("Lemon", "")],
+    "OTRAS MANZANAS": [("Apple", "")], "PERAL VARIEDAD BLANQUILLA": [("Pear", "")], "OTRAS PERAS": [("Pear", "")],
+    "MEMBRILLERO": [("Quince", "")], "NÍSPERO": [("Loquat", "")], "ALBARICOQUERO": [("Apricot", "")],
+    "CEREZO Y GUINDO": [("Cherry", "La fuente junta cerezo y guindo")], "MELOCOTONERO": [("Peach", "")],
+    "CIRUELO": [("Plum", "")], "HIGUERA": [("Fig", "")], "CHIRIMOYO": [("Cherimoya", "")],
+    "GRANADO": [("Pomegranate", "")], "AGUACATE": [("Avocado", "")], "MANGO": [("Mango", "")],
+    "ALMENDRO": [("Almond", "")], "NOGAL": [("Walnut", "")],
+    "VIÑEDO DE UVA DE MESA": [("Grape", "")], "VIÑEDO DE UVA DE VINIFICACIÓN": [("Grape", "")],
+    "VIÑEDO DE UVA PARA PASIFICACIÓN": [("Grape", "")],
+    "OLIVAR DE ACEITUNA DE MESA": [("Olive", "")], "OLIVAR DE ACEITUNA DE ALMAZARA": [("Olive", "")],
+}
+MES_IDX = {m: i for i, m in enumerate(["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"])}
+MAPA_NOTE = ("Estadística agraria de la provincia de Málaga (cultivo comercial, media 2014-2016); "
+             "se marcan los meses con algún porcentaje de siembra, floración o recolección")
+
+
+def mapa_rows():
+    """Filas de la fuente del MAPA (porcentaje por mes) -> filas del CSV, uniendo las variedades de cada planta."""
+    data = json.load(open(os.path.join(SRC, "mapa_malaga_2014_2016.json"), encoding="utf-8"))
+    merged, skipped = {}, []
+    for crop, kinds in data.items():
+        if crop not in MAPA:
+            skipped.append(f"mapa_malaga_2014_2016.json: {crop}")
+            continue
+        for plant, pnote in MAPA[crop]:
+            for k, pct in kinds.items():
+                cells = {MES_IDX[m] * 2 + h for m, v in pct.items() if v > 0 for h in (0, 1)}
+                if not cells:
+                    continue
+                m = merged.setdefault((plant, KIND[k]), {"cells": set(), "crops": [], "notes": []})
+                m["cells"] |= cells
+                m["crops"].append(crop.capitalize())
+                if pnote and pnote not in m["notes"]:
+                    m["notes"].append(pnote)
+    rows = []
+    for (plant, kind), m in merged.items():
+        crops = " + ".join(f"«{c}»" for c in m["crops"])
+        flower = "En frutales la fuente da la floración" if kind == "flower" else ""
+        rows.append([plant, "malaga", kind, months(sorted(m["cells"]), 0), "mapa-malaga-2014-2016",
+                     "; ".join(x for x in (f"Fuente: {crops}", *m["notes"], flower, MAPA_NOTE) if x)])
+    return rows, skipped
 KIND = {"direct": "direct", "seedbed": "seedbed", "transplant": "transplant", "harvest": "harvest",
         "sow": "direct", "flower": "flower"}
 
@@ -82,6 +146,9 @@ def main():
                         continue
                     rows.append([plant, region, KIND[k], months(cells, start), src,
                                  "; ".join(x for x in (f"Fuente: «{crop.rstrip('*')}»", pnote, note) if x)])
+    mrows, mskipped = mapa_rows()
+    rows += mrows
+    skipped += mskipped
     out = os.path.join(ROOT, "data", "plant_calendar.csv")
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)

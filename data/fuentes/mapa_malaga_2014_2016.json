@@ -1,0 +1,604 @@
+{
+ "TRIGO DURO": {
+  "sow": {
+   "nov": 70,
+   "dic": 30
+  },
+  "harvest": {
+   "jun": 10,
+   "jul": 90
+  }
+ },
+ "TRIGO SEMIDURO Y BLANDO": {
+  "sow": {
+   "ene": 5,
+   "oct": 5,
+   "nov": 60,
+   "dic": 30
+  },
+  "harvest": {
+   "jun": 25,
+   "jul": 75
+  }
+ },
+ "CEBADA CABALLAR": {
+  "sow": {
+   "oct": 10,
+   "nov": 60,
+   "dic": 30
+  },
+  "harvest": {
+   "jun": 35,
+   "jul": 65
+  }
+ },
+ "CEBADA CERVECERA": {
+  "sow": {
+   "oct": 10,
+   "nov": 60,
+   "dic": 30
+  },
+  "harvest": {
+   "jun": 40,
+   "jul": 60
+  }
+ },
+ "AVENA": {
+  "sow": {
+   "oct": 80,
+   "nov": 10,
+   "dic": 10
+  },
+  "harvest": {
+   "jun": 70,
+   "jul": 30
+  }
+ },
+ "LENTEJAS": {
+  "sow": {
+   "oct": 60,
+   "nov": 40
+  },
+  "harvest": {
+   "jun": 100
+  }
+ },
+ "GARBANZOS": {
+  "sow": {
+   "feb": 10,
+   "mar": 80,
+   "abr": 10
+  },
+  "harvest": {
+   "jul": 70,
+   "ago": 30
+  }
+ },
+ "VEZA": {
+  "sow": {
+   "oct": 20,
+   "nov": 80
+  },
+  "harvest": {
+   "may": 10,
+   "jun": 90
+  }
+ },
+ "VEZA PARA FORRAJE": {
+  "sow": {
+   "oct": 20,
+   "nov": 80
+  },
+  "harvest": {
+   "abr": 20,
+   "may": 80
+  }
+ },
+ "ALTRAMUZ": {
+  "sow": {
+   "oct": 60,
+   "nov": 40
+  },
+  "harvest": {
+   "may": 15,
+   "jun": 85
+  }
+ },
+ "BATATA": {
+  "sow": {
+   "may": 50,
+   "jun": 50
+  },
+  "harvest": {
+   "sep": 10,
+   "oct": 40,
+   "nov": 50
+  }
+ },
+ "BONIATO": {
+  "sow": {
+   "may": 100
+  },
+  "harvest": {
+   "oct": 100
+  }
+ },
+ "GIRASOL": {
+  "sow": {
+   "mar": 80,
+   "abr": 20
+  },
+  "harvest": {
+   "jul": 10,
+   "ago": 60,
+   "sep": 20,
+   "oct": 10
+  }
+ },
+ "ANÍS": {
+  "sow": {
+   "feb": 20,
+   "mar": 80
+  },
+  "harvest": {
+   "jul": 10,
+   "ago": 90
+  }
+ },
+ "ALFALFA": {
+  "sow": {
+   "feb": 10,
+   "mar": 20,
+   "abr": 20,
+   "oct": 10,
+   "nov": 30,
+   "dic": 10
+  },
+  "harvest": {
+   "mar": 10,
+   "abr": 10,
+   "may": 15,
+   "jun": 15,
+   "jul": 15,
+   "ago": 15,
+   "sep": 10,
+   "oct": 10
+  }
+ },
+ "BERZA": {
+  "sow": {
+   "jun": 10,
+   "jul": 20,
+   "ago": 20,
+   "sep": 20,
+   "oct": 10,
+   "nov": 10,
+   "dic": 10
+  },
+  "harvest": {
+   "ene": 10,
+   "feb": 10,
+   "mar": 10,
+   "sep": 10,
+   "oct": 20,
+   "nov": 20,
+   "dic": 20
+  }
+ },
+ "ESPÁRRAGO": {
+  "sow": {
+   "oct": 20,
+   "nov": 80
+  },
+  "harvest": {
+   "feb": 10,
+   "mar": 70,
+   "abr": 20
+  }
+ },
+ "CARDO": {
+  "sow": {
+   "may": 15,
+   "jun": 35,
+   "jul": 35,
+   "ago": 15
+  },
+  "harvest": {
+   "ene": 10,
+   "feb": 10,
+   "mar": 40,
+   "abr": 30,
+   "may": 10,
+   "dic": 10
+  }
+ },
+ "SANDÍA": {
+  "sow": {
+   "may": 80,
+   "jun": 20
+  },
+  "harvest": {
+   "jul": 54,
+   "ago": 36,
+   "sep": 10
+  }
+ },
+ "CALABAZA": {
+  "sow": {
+   "abr": 40,
+   "may": 50,
+   "jun": 10
+  },
+  "harvest": {
+   "sep": 20,
+   "oct": 50,
+   "nov": 30
+  }
+ },
+ "ALCACHOFA": {
+  "sow": {
+   "ago": 40,
+   "sep": 60
+  },
+  "harvest": {
+   "ene": 15,
+   "feb": 15,
+   "mar": 25,
+   "abr": 30,
+   "may": 5,
+   "jun": 5,
+   "nov": 5,
+   "dic": 15
+  }
+ },
+ "NARANJO DULCE NAVEL NAVELINA": {
+  "harvest": {
+   "ene": 5,
+   "oct": 20,
+   "nov": 60,
+   "dic": 15
+  }
+ },
+ "NARANJO DULCE NAVEL NAVEL": {
+  "flower": {
+   "mar": 20,
+   "abr": 75,
+   "may": 5
+  },
+  "harvest": {
+   "mar": 78,
+   "abr": 22
+  }
+ },
+ "NARANJO DULCE NAVEL NAVELATE": {
+  "flower": {
+   "mar": 25,
+   "abr": 75
+  },
+  "harvest": {
+   "abr": 35,
+   "may": 55,
+   "jun": 10
+  }
+ },
+ "NARANJO DULCE BLANCAS SALUSTIANA": {
+  "flower": {
+   "mar": 20,
+   "abr": 80
+  },
+  "harvest": {
+   "ene": 40,
+   "feb": 15,
+   "nov": 5,
+   "dic": 40
+  }
+ },
+ "NARANJO DULCE BLANCAS OTRAS BLANCAS": {
+  "flower": {
+   "mar": 10,
+   "abr": 85,
+   "may": 5
+  },
+  "harvest": {
+   "abr": 35,
+   "may": 50,
+   "jun": 15
+  }
+ },
+ "NARANJO DULCE BLANCAS VALENCIA LATE": {
+  "flower": {
+   "mar": 10,
+   "abr": 80,
+   "may": 10
+  },
+  "harvest": {
+   "mar": 5,
+   "abr": 25,
+   "may": 40,
+   "jun": 30
+  }
+ },
+ "LIMONERO BERNA": {
+  "flower": {
+   "abr": 15,
+   "may": 50,
+   "jun": 25,
+   "ago": 10
+  },
+  "harvest": {
+   "mar": 5,
+   "abr": 25,
+   "may": 30,
+   "jun": 30,
+   "oct": 5,
+   "nov": 5
+  }
+ },
+ "LIMONERO MESERO": {
+  "flower": {
+   "mar": 20,
+   "abr": 70,
+   "may": 10
+  },
+  "harvest": {
+   "ene": 24,
+   "feb": 24,
+   "mar": 19,
+   "abr": 10,
+   "oct": 10,
+   "nov": 5,
+   "dic": 8
+  }
+ },
+ "OTRAS MANZANAS": {
+  "flower": {
+   "mar": 15,
+   "abr": 50,
+   "may": 35
+  },
+  "harvest": {
+   "sep": 20,
+   "oct": 60,
+   "nov": 20
+  }
+ },
+ "PERAL VARIEDAD BLANQUILLA": {
+  "flower": {
+   "mar": 40,
+   "abr": 60
+  },
+  "harvest": {
+   "ago": 50,
+   "sep": 50
+  }
+ },
+ "OTRAS PERAS": {
+  "flower": {
+   "mar": 10,
+   "abr": 50,
+   "may": 40
+  },
+  "harvest": {
+   "jul": 20,
+   "ago": 30,
+   "sep": 30,
+   "oct": 20
+  }
+ },
+ "MEMBRILLERO": {
+  "flower": {
+   "mar": 10,
+   "abr": 90
+  },
+  "harvest": {
+   "sep": 50,
+   "oct": 50
+  }
+ },
+ "NÍSPERO": {
+  "flower": {
+   "oct": 10,
+   "nov": 50,
+   "dic": 40
+  },
+  "harvest": {
+   "abr": 30,
+   "may": 60,
+   "jun": 10
+  }
+ },
+ "ALBARICOQUERO": {
+  "flower": {
+   "feb": 20,
+   "mar": 80
+  },
+  "harvest": {
+   "may": 50,
+   "jun": 50
+  }
+ },
+ "CEREZO Y GUINDO": {
+  "flower": {
+   "feb": 20,
+   "mar": 80
+  },
+  "harvest": {
+   "may": 15,
+   "jun": 80,
+   "jul": 5
+  }
+ },
+ "MELOCOTONERO": {
+  "flower": {
+   "feb": 10,
+   "mar": 80,
+   "abr": 10
+  },
+  "harvest": {
+   "may": 5,
+   "jun": 20,
+   "jul": 35,
+   "ago": 30,
+   "sep": 10
+  }
+ },
+ "CIRUELO": {
+  "flower": {
+   "feb": 20,
+   "mar": 80
+  },
+  "harvest": {
+   "may": 10,
+   "jun": 80,
+   "jul": 10
+  }
+ },
+ "HIGUERA": {
+  "flower": {
+   "feb": 10,
+   "mar": 80,
+   "abr": 10
+  },
+  "harvest": {
+   "jul": 10,
+   "ago": 15,
+   "sep": 60,
+   "oct": 15
+  }
+ },
+ "CHIRIMOYO": {
+  "flower": {
+   "jun": 40,
+   "jul": 60
+  },
+  "harvest": {
+   "sep": 5,
+   "oct": 30,
+   "nov": 40,
+   "dic": 25
+  }
+ },
+ "GRANADO": {
+  "flower": {
+   "abr": 10,
+   "may": 85,
+   "jun": 5
+  },
+  "harvest": {
+   "sep": 20,
+   "oct": 70,
+   "nov": 10
+  }
+ },
+ "AGUACATE": {
+  "flower": {
+   "mar": 20,
+   "abr": 60,
+   "may": 20
+  },
+  "harvest": {
+   "ene": 14,
+   "feb": 22,
+   "mar": 10,
+   "abr": 9,
+   "oct": 9,
+   "nov": 17,
+   "dic": 19
+  }
+ },
+ "MANGO": {
+  "flower": {
+   "feb": 10,
+   "mar": 30,
+   "abr": 40,
+   "may": 20
+  },
+  "harvest": {
+   "ago": 10,
+   "sep": 60,
+   "oct": 20,
+   "nov": 10
+  }
+ },
+ "ALMENDRO": {
+  "flower": {
+   "ene": 10,
+   "feb": 40,
+   "mar": 50
+  },
+  "harvest": {
+   "ago": 50,
+   "sep": 40,
+   "oct": 10
+  }
+ },
+ "NOGAL": {
+  "flower": {
+   "mar": 60,
+   "abr": 40
+  },
+  "harvest": {
+   "sep": 10,
+   "oct": 80,
+   "nov": 10
+  }
+ },
+ "VIÑEDO DE UVA DE MESA": {
+  "flower": {
+   "abr": 10,
+   "may": 70,
+   "jun": 20
+  },
+  "harvest": {
+   "jul": 20,
+   "ago": 70,
+   "sep": 10
+  }
+ },
+ "VIÑEDO DE UVA DE VINIFICACIÓN": {
+  "flower": {
+   "abr": 10,
+   "may": 70,
+   "jun": 20
+  },
+  "harvest": {
+   "ago": 33,
+   "sep": 67
+  }
+ },
+ "VIÑEDO DE UVA PARA PASIFICACIÓN": {
+  "flower": {
+   "mar": 10,
+   "abr": 50,
+   "may": 40
+  },
+  "harvest": {
+   "ago": 33,
+   "sep": 67
+  }
+ },
+ "OLIVAR DE ACEITUNA DE MESA": {
+  "flower": {
+   "abr": 30,
+   "may": 70
+  },
+  "harvest": {
+   "sep": 15,
+   "oct": 75,
+   "nov": 10
+  }
+ },
+ "OLIVAR DE ACEITUNA DE ALMAZARA": {
+  "flower": {
+   "abr": 30,
+   "may": 70
+  },
+  "harvest": {
+   "ene": 27,
+   "feb": 15,
+   "mar": 9,
+   "nov": 15,
+   "dic": 34
+  }
+ }
+}
