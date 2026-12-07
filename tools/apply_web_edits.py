@@ -9,6 +9,8 @@ Qué hace con cada parte de la exportación:
   sources  añade las fuentes nuevas a la tabla SOURCE
   traits   añade o sustituye filas en data/plant_traits.csv
   context  añade o sustituye filas en data/relation_context.csv
+  calendars sustituye el calendario puesto a mano de cada planta en data/plant_calendar_manual.csv
+           (null lo quita; no toca data/plant_calendar.csv, que se genera desde las fuentes)
 
 Las plantas se casan por nombre inglés (ND_NAME), no por id: los ids de la web y de
 la BD pueden no coincidir, y las plantas creadas en la web tienen ids >= 100000.
@@ -40,6 +42,24 @@ def fmt_trait(value):
     if isinstance(value, list):
         return fmt_range(value)
     return str(value)
+
+
+MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+
+def fmt_halves(halves):
+    """Quincenas (0-23) -> «sep1-oct2;feb1»; una ventana que cruza el fin de año va de un tirón (nov2-feb1)."""
+    runs = []
+    for h in sorted(set(halves)):
+        if runs and h == runs[-1][1] + 1:
+            runs[-1][1] = h
+        else:
+            runs.append([h, h])
+    if len(runs) > 1 and runs[0][0] == 0 and runs[-1][1] == 23:
+        first = runs.pop(0)
+        runs[-1][1] = first[1] + 24
+    lab = lambda h: f"{MES[h % 24 // 2]}{h % 2 + 1}"
+    return ";".join(lab(a) if a == b else f"{lab(a)}-{lab(b)}" for a, b in runs)
 
 
 def main():
@@ -190,6 +210,26 @@ def main():
                 ["affecting", "affected", "type", "range_m", "near_m", "near_sign", "timing", "source", "note"],
                 lambda r: (r["affecting"], r["affected"], r.get("type", "")), ctx_rows)
         log.append(f"{len(ctx_rows)} distancias/momentos en data/relation_context.csv")
+
+    cal_path = os.path.join(DATA, "plant_calendar_manual.csv")
+    cal_header = ["plant", "region", "kind", "months", "source", "note"]
+    cal_edits = {en_of(wid): c for wid, c in e.get("calendars", {}).items() if en_of(wid)}
+    if cal_edits:
+        rows = []
+        if os.path.exists(cal_path):
+            with open(cal_path, encoding="utf-8", newline="") as f:
+                rows = [r for r in csv.DictReader(f) if r["plant"] not in cal_edits]
+        for plant, c in cal_edits.items():
+            for w in (c or {}).get("windows", []):
+                if w.get("halves"):
+                    rows.append({"plant": plant, "region": "manual", "kind": w["kind"], "months": fmt_halves(w["halves"]),
+                                 "source": c.get("src") or "propia", "note": c.get("note", "")})
+            log.append(f"calendario a mano: {plant}" + (" (quitado)" if c is None else ""))
+        if not args.dry_run:
+            with open(cal_path, "w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=cal_header)
+                w.writeheader()
+                w.writerows(rows)
 
     if args.dry_run:
         conn.rollback()

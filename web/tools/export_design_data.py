@@ -9,6 +9,9 @@ la fuente de cada dato:
   data/relation_context.csv  distancia y momento en que actúa una relación
   data/rotation_rules.csv    reglas de rotación
   data/plant_calendar.csv    calendario por meses (quincenas) por región: plant,region,kind,months,source,note
+                             (lo genera tools/calendarios/a_csv.py; no editar a mano)
+  data/plant_calendar_manual.csv  calendario puesto a mano (mismas columnas, región «manual»); lo
+                             escribe tools/apply_web_edits.py con lo editado en la web, y pasa delante de las fuentes
   data/design_sources.csv    fuentes citadas por los tres anteriores
 
 Las plantas se identifican por su nombre inglés (ND_NAME), que se traduce al id
@@ -143,18 +146,22 @@ def main():
         traits.setdefault(ids[plant], {})[field] = [value, src, r.get("note", "")]
 
     calendars = {}
-    for i, r in enumerate(read_csv("plant_calendar.csv"), 2):
+    cal_rows = [("plant_calendar.csv", i, r) for i, r in enumerate(read_csv("plant_calendar.csv"), 2)]
+    if os.path.exists(os.path.join(DATA, "plant_calendar_manual.csv")):
+        cal_rows += [("plant_calendar_manual.csv", i, {**r, "region": "manual"})
+                     for i, r in enumerate(read_csv("plant_calendar_manual.csv"), 2)]
+    for fname, i, r in cal_rows:
         plant = r["plant"]
         if plant not in ids:
-            errors.append(f"plant_calendar.csv:{i}: planta desconocida {plant!r}"); continue
+            errors.append(f"{fname}:{i}: planta desconocida {plant!r}"); continue
         if r["kind"] not in CAL_KINDS:
-            errors.append(f"plant_calendar.csv:{i}: tipo desconocido {r['kind']!r}"); continue
+            errors.append(f"{fname}:{i}: tipo desconocido {r['kind']!r}"); continue
         if not r["source"]:
-            errors.append(f"plant_calendar.csv:{i}: falta la fuente"); continue
+            errors.append(f"{fname}:{i}: falta la fuente"); continue
         try:
             halves = parse_months(r["months"])
         except ValueError as e:
-            errors.append(f"plant_calendar.csv:{i}: {e}"); continue
+            errors.append(f"{fname}:{i}: {e}"); continue
         calendars.setdefault(ids[plant], []).append(
             {"region": r["region"], "kind": r["kind"], "halves": halves, "src": r["source"], "note": r["note"]})
 
