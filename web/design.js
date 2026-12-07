@@ -335,9 +335,10 @@
 
   /**
    * Regiones con calendario por meses, por orden de preferencia: el de huertos de la Junta de Andalucía,
-   * luego la estadística agraria de la provincia de Málaga (cultivo comercial) y por último el genérico de España.
+   * luego la estadística agraria de la provincia de Málaga (cultivo comercial), la misma estadística para el total
+   * de Andalucía (cultivos que en Málaga no hay) y por último el genérico de España.
    */
-  const MONTH_REGIONS = ["andalucia", "malaga", "es"];
+  const MONTH_REGIONS = ["andalucia", "malaga", "andalucia-mapa", "es"];
 
   /**
    * Calendario de una planta según el modo elegido:

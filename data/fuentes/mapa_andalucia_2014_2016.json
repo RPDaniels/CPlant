@@ -1,0 +1,11 @@
+{
+ "CACAHUETE": {"sow": {"abr": 36, "may": 32, "jun": 32}, "harvest": {"ago": 31, "sep": 28, "oct": 41}},
+ "SOJA": {"sow": {"may": 57, "jun": 40, "jul": 3}, "harvest": {"sep": 2, "oct": 47, "nov": 48, "dic": 3}},
+ "CÁÑAMO TEXTIL (FIBRA)": {"sow": {"abr": 50, "may": 50}, "harvest": {"sep": 100}},
+ "COL DE BRUSELAS": {"sow": {"jun": 10, "jul": 20, "ago": 20, "sep": 20, "oct": 10, "nov": 10, "dic": 10}, "harvest": {"ene": 10, "feb": 10, "mar": 10, "sep": 10, "oct": 20, "nov": 20, "dic": 20}},
+ "ALCAPARRA": {"flower": {"may": 20, "jun": 60, "jul": 15, "ago": 5}, "harvest": {"may": 5, "jun": 25, "jul": 55, "ago": 15}},
+ "ALGARROBO": {"harvest": {"ago": 15, "sep": 65, "oct": 20}},
+ "NECTARINA": {"flower": {"feb": 2, "mar": 57, "abr": 41}, "harvest": {"may": 60, "jun": 30, "jul": 10}},
+ "FRAMBUESO": {"flower": {"ene": 15, "feb": 20, "mar": 20, "abr": 20, "may": 10, "nov": 5, "dic": 10}, "harvest": {"ene": 5, "feb": 15, "mar": 20, "abr": 25, "may": 30, "jun": 5}},
+ "ARÁNDANO": {"flower": {"feb": 25, "mar": 45, "abr": 30}, "harvest": {"abr": 20, "may": 50, "jun": 30}}
+}
