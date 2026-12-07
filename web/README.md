@@ -18,7 +18,8 @@ Versión web de CPlant: funciona en cualquier navegador (también en el móvil),
 - **Ficha de nicho** de cada planta: insolación, textura del suelo, humedad y riego, drenaje, pH y zonas USDA en rangos, más familia, ciclo, exigencia, tolerancia a la helada, marco y calendario. Cada dato lleva su fuente, y un dato que falta se deja vacío.
 - **Sitio**: fechas medias de helada, zona USDA, sol, suelo, humedad, drenaje y pH del terreno. Con *Sólo plantas aptas para el sitio* el catálogo y las recomendaciones ocultan lo que no encaja. Una planta sin datos nunca se excluye.
 - **Calendario**, en dos modos que se eligen en la propia vista:
-  - *por meses (España)*: semillero, siembra, trasplante, cosecha y floración en quincenas fijas. Usa el calendario de huertos escolares de la Junta de Andalucía (2021) para 28 hortalizas y, para las aromáticas que no están en él, el de Plantea (sin zona climática).
+  - *por meses (España)*: semillero, siembra, trasplante, cosecha y floración en quincenas fijas. Por orden de preferencia: lo puesto a mano, el calendario de huertos escolares de la Junta de Andalucía (2021), la estadística del MAPA 2014-2016 (Málaga y total de Andalucía), el de aromáticas de Plantea (sin zona climática) y, sólo para plantas sin fuente española, la tabla de siembra de UC para la costa del sur de California.
+  - El calendario por meses se puede **completar o corregir a mano** en *Editar planta*: una rejilla de quincenas por tipo (semillero, siembra, trasplante, cosecha, floración), con fuente (por defecto `propia`) y nota. Lo puesto a mano pasa delante de las fuentes, se marca como «puesto a mano», viaja en la exportación de *Cambios* y `tools/apply_web_edits.py` lo escribe en `data/plant_calendar_manual.csv`. *Quitar mi calendario* vuelve al de las fuentes.
   - *por heladas del sitio*: semanas respecto a las fechas de helada (CSU, Colorado). Las plantas sin esos datos pasan al calendario por meses.
   Cada fila indica de qué fuente sale.
 - **Plano** en metros con bancales y temporadas. Avisa de los vecinos que se perjudican según la distancia a la que actúa cada relación (o una *distancia de vecindad* que fijas tú si la relación no la tiene), de las plantas más juntas que su marco y de los problemas de rotación entre temporadas: misma familia antes de tiempo, sucesiones desaconsejadas y efectos sobre el cultivo siguiente.
@@ -75,6 +76,7 @@ Están en CSV en `data/` (raíz del repositorio), un dato por fila y cada uno co
 |---|---|
 | `plant_traits.csv` | rasgos de cada planta (`plant,field,value,source,note`) |
 | `plant_calendar.csv` | calendario por meses y región (`plant,region,kind,months,source,note`; quincenas como `sep1-oct2`). Se genera con `tools/calendarios/a_csv.py` desde `data/fuentes/junta_huerto_2021.json` y `plantea_aromaticas.json`, leídos de los PDF con los scripts de `tools/calendarios/` |
+| `plant_calendar_manual.csv` | calendario puesto a mano (mismas columnas; la región se ignora y se toma como `manual`). Lo escribe `tools/apply_web_edits.py`; se puede editar a mano. Pasa delante de `plant_calendar.csv` |
 | `relation_context.csv` | distancia y momento de las relaciones, por planta, por par o por motivo |
 | `rotation_rules.csv` | años entre cultivos de la misma familia, sucesiones desaconsejadas, secuencia por exigencia |
 | `design_sources.csv` | fuentes citadas |

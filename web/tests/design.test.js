@@ -230,3 +230,34 @@ test("calendario por meses: Andalucía primero, genérico después y heladas si 
   // todas las ventanas de calendario llevan una fuente definida
   for (const ws of Object.values(design.calendars)) for (const w of ws) assert.ok(dsg.sources[w.src], w.src);
 });
+
+test("calendario a mano: pasa delante de las fuentes, se quita con null y viaja en la exportación", () => {
+  const mint = id("Mint"), kale = id("Kale");
+  const e = D.emptyEdits();
+  // hierbabuena: sin fuente; se añade plantación en marzo-abril y cosecha de mayo a octubre
+  e.calendars[mint] = { windows: [{ kind: "direct", halves: [4, 5, 6, 7] }, { kind: "harvest", halves: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] }], src: "propia", note: "mi huerto" };
+  // berza: se corrige lo que da el MAPA
+  e.calendars[kale] = { windows: [{ kind: "direct", halves: [16, 17, 22, 23, 0, 1] }], src: "propia", note: "" };
+  let { design } = build(e);
+  const m = D.plantCalendar(design, mint, {}, "months");
+  assert.strictEqual(m.basis, "manual");
+  assert.strictEqual(m.src, "propia");
+  assert.deepStrictEqual(m.windows.map(w => w.kind), ["out", "crop"]);
+  const k = D.calendarRows(design, kale);
+  assert.strictEqual(k.region, "manual");
+  assert.strictEqual(D.formatHalves(k.rows[0].halves), "sep1-sep2;dic1-ene2");
+  // las filas de las fuentes siguen ahí, detrás
+  assert.ok(design.calendars[kale].some(w => w.region === "malaga"));
+  // null quita lo puesto a mano y vuelve la fuente
+  e.calendars[kale] = null;
+  ({ design } = build(e));
+  assert.strictEqual(D.calendarRows(design, kale).region, "malaga");
+  // exportar e importar conserva el calendario y lo casa por nombre
+  const back = D.importEdits(JSON.parse(JSON.stringify(D.exportEdits(e, base))), base);
+  assert.deepStrictEqual(back.calendars[mint], e.calendars[mint]);
+  assert.strictEqual(back.calendars[kale], null);
+  assert.strictEqual(D.countEdits(e).calendars, 2);
+  assert.deepStrictEqual(D.mergeEdits(D.emptyEdits(), e).calendars[mint], e.calendars[mint]);
+  // la fuente «propia» está definida
+  assert.ok(dsg.sources.propia);
+});

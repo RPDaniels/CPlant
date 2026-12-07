@@ -71,7 +71,7 @@
       noEdits: "Todavía no has cambiado nada.", exportEdits: "Exportar cambios", importEdits: "Importar cambios",
       discard: "Descartar todos", editsImported: "Cambios importados", editsDiscarded: "Cambios descartados",
       importErr: "El fichero no es una exportación de cambios de CPlant",
-      cnt: { plants: "plantas", links: "relaciones", types: "motivos nuevos", traits: "datos de cultivo", context: "distancias y momentos" },
+      cnt: { plants: "plantas", links: "relaciones", types: "motivos nuevos", traits: "datos de cultivo", context: "distancias y momentos", calendars: "calendarios puestos a mano" },
       created: "creada", modified: "modificada", removed: "borrada",
       sourcesTitle: "Fuentes propias", srcKey: "Clave", srcTitle: "Título", srcUrl: "URL", addSource: "Añadir fuente",
       // calendario
@@ -79,11 +79,16 @@
       calNeedOther: "Necesitan la otra fecha de helada",
       goSite: "Ir a Sitio", calEmpty: "Añade plantas al ecosistema para ver su calendario.",
       calKinds: { indoor: "semillero", out: "siembra/plantación", transplant: "trasplante", fall: "siembra de otoño", harvest: "primera cosecha", crop: "cosecha", flower: "floración", frostSrc: "CSU GardenNotes #720, respecto a las heladas del sitio" },
+      calEdit: "Calendario por meses", calEditFrom: r => `Datos actuales: ${r}. Marca o desmarca quincenas para corregirlos o completarlos; se guardan como dato propio y pasan delante de las fuentes.`,
+      calEditEmpty: "Sin calendario en las fuentes. Marca las quincenas (1.ª y 2.ª mitad de cada mes) para añadirlo.", calEditOwn: "puesto a mano",
+      calEditSrcHint: "propia (observación tuya) o la clave de una fuente", calEditClear: "Quitar mi calendario", calEditCleared: "Se usará otra vez el de las fuentes",
+      calEditHalf: (m, h) => `${m}, ${h === 0 ? "1.ª" : "2.ª"} quincena`, calEditLink: "añádelo en «Editar planta»",
       calMode: "Calendario", calModes: { months: "por meses (España)", frost: "por heladas del sitio" },
       calNoteM: {
         andalucia: "«Andalucía»: calendario para huertos escolares de la Junta de Andalucía (2021). Las fechas son orientativas y, según la fuente, varían con las temperaturas de la zona: en la costa se puede adelantar y en el interior frío hay que retrasar.",
         malaga: "«Málaga»: calendario de siembra, recolección y comercialización 2014-2016 del Ministerio de Agricultura (MAPA), provincia de Málaga. Es estadística de cultivo comercial: se marcan los meses con algún porcentaje de siembra o plantación, floración (en frutales) o recolección.",
         "andalucia-mapa": "«Andalucía (MAPA)»: el mismo calendario del MAPA, con el total de Andalucía, para cultivos que en Málaga no tienen superficie. También es estadística de cultivo comercial.",
+        manual: "«Puesto a mano»: calendario añadido o corregido por ti en «Editar planta» (o en data/plant_calendar_manual.csv). Pasa delante de todas las fuentes; la fuente «propia» quiere decir observación propia, sin publicación detrás.",
         "uc-costa": "«California costa (UC)»: fuente extranjera, sólo para plantas sin calendario español. Siembra de semilla en la costa del sur de California (zonas Sunset 23-24, casi sin heladas, parecida a la costa de Málaga), según los Master Gardeners de Ventura (Universidad de California). Para plantel, adelantar 1-2 meses.",
         es: "«España»: calendario de aromáticas de Plantea, incluido en una guía del CENEAM (MITECO). No indica zona climática.",
       },
@@ -178,18 +183,23 @@
       noEdits: "You haven't changed anything yet.", exportEdits: "Export changes", importEdits: "Import changes",
       discard: "Discard all", editsImported: "Changes imported", editsDiscarded: "Changes discarded",
       importErr: "This file is not a CPlant changes export",
-      cnt: { plants: "plants", links: "relations", types: "new reasons", traits: "growing data", context: "distances and timings" },
+      cnt: { plants: "plants", links: "relations", types: "new reasons", traits: "growing data", context: "distances and timings", calendars: "hand-entered calendars" },
       created: "created", modified: "modified", removed: "deleted",
       sourcesTitle: "Your sources", srcKey: "Key", srcTitle: "Title", srcUrl: "URL", addSource: "Add source",
       calNeedSite: "The calendar is computed from your site's average frost dates. Enter them above (or in the Site tab).",
       calNeedOther: "Need the other frost date",
       goSite: "Go to Site", calEmpty: "Add plants to the ecosystem to see their calendar.",
       calKinds: { indoor: "seedbed", out: "sow/plant out", transplant: "transplant", fall: "fall sowing", harvest: "first harvest", crop: "harvest", flower: "flowering", frostSrc: "CSU GardenNotes #720, relative to the site's frosts" },
+      calEdit: "Monthly calendar", calEditFrom: r => `Current data: ${r}. Tick or untick half-months to correct or complete it; it is saved as your own data and takes priority over the sources.`,
+      calEditEmpty: "No calendar in the sources. Tick the half-months (1st and 2nd half of each month) to add one.", calEditOwn: "entered by hand",
+      calEditSrcHint: "propia (your own observation) or a source key", calEditClear: "Remove my calendar", calEditCleared: "The sources' calendar will be used again",
+      calEditHalf: (m, h) => `${m}, ${h === 0 ? "1st" : "2nd"} half`, calEditLink: "add it in “Edit plant”",
       calMode: "Calendar", calModes: { months: "by month (Spain)", frost: "by the site's frosts" },
       calNoteM: {
         andalucia: "“Andalucía”: school garden calendar by the Junta de Andalucía (2021). Dates are indicative and, per the source, vary with local temperatures: earlier on the coast, later in the cold interior.",
         malaga: "“Málaga”: 2014-2016 sowing, harvest and marketing calendar by the Spanish Ministry of Agriculture (MAPA), province of Málaga. These are commercial crop statistics: months with any share of sowing or planting, flowering (fruit trees) or harvest are marked.",
         "andalucia-mapa": "“Andalucía (MAPA)”: the same MAPA calendar for the whole of Andalusia, for crops with no area in Málaga. Also commercial crop statistics.",
+        manual: "“Entered by hand”: a calendar you added or corrected in “Edit plant” (or in data/plant_calendar_manual.csv). It takes priority over every source; the source “propia” means your own observation, with no publication behind it.",
         "uc-costa": "“California coast (UC)”: a foreign source, used only for plants with no Spanish calendar. Seed sowing on the southern California coast (Sunset zones 23-24, almost frost-free, similar to coastal Málaga), from the Ventura County Master Gardeners (University of California). For transplants, start 1-2 months earlier.",
         es: "“España”: herb calendar by Plantea, included in a CENEAM (MITECO) guide. It gives no climate zone.",
       },
@@ -283,18 +293,23 @@
       noEdits: "Vous n'avez encore rien modifié.", exportEdits: "Exporter les modifications", importEdits: "Importer des modifications",
       discard: "Tout annuler", editsImported: "Modifications importées", editsDiscarded: "Modifications annulées",
       importErr: "Ce fichier n'est pas un export de modifications de CPlant",
-      cnt: { plants: "plantes", links: "relations", types: "nouveaux motifs", traits: "données de culture", context: "distances et moments" },
+      cnt: { plants: "plantes", links: "relations", types: "nouveaux motifs", traits: "données de culture", context: "distances et moments", calendars: "calendriers saisis à la main" },
       created: "créée", modified: "modifiée", removed: "supprimée",
       sourcesTitle: "Vos sources", srcKey: "Clé", srcTitle: "Titre", srcUrl: "URL", addSource: "Ajouter une source",
       calNeedSite: "Le calendrier se calcule à partir des dates moyennes de gel de votre terrain. Indiquez-les ci-dessus (ou dans l'onglet Terrain).",
       calNeedOther: "Il manque l'autre date de gel",
       goSite: "Aller au Terrain", calEmpty: "Ajoutez des plantes à l'écosystème pour voir leur calendrier.",
       calKinds: { indoor: "semis sous abri", out: "semis/plantation", transplant: "repiquage", fall: "semis d'automne", harvest: "première récolte", crop: "récolte", flower: "floraison", frostSrc: "CSU GardenNotes #720, par rapport aux gelées du terrain" },
+      calEdit: "Calendrier par mois", calEditFrom: r => `Données actuelles : ${r}. Cochez ou décochez des quinzaines pour les corriger ou les compléter ; elles sont enregistrées comme données propres et passent avant les sources.`,
+      calEditEmpty: "Pas de calendrier dans les sources. Cochez les quinzaines (1re et 2e moitié de chaque mois) pour en ajouter un.", calEditOwn: "saisi à la main",
+      calEditSrcHint: "propia (votre observation) ou la clé d'une source", calEditClear: "Supprimer mon calendrier", calEditCleared: "Le calendrier des sources sera de nouveau utilisé",
+      calEditHalf: (m, h) => `${m}, ${h === 0 ? "1re" : "2e"} quinzaine`, calEditLink: "ajoutez-le dans « Modifier la plante »",
       calMode: "Calendrier", calModes: { months: "par mois (Espagne)", frost: "selon les gelées du terrain" },
       calNoteM: {
         andalucia: "« Andalousie » : calendrier des jardins scolaires de la Junta de Andalucía (2021). Les dates sont indicatives et, selon la source, varient avec les températures locales : plus tôt sur la côte, plus tard dans l'intérieur froid.",
         malaga: "« Málaga » : calendrier des semis, récoltes et commercialisation 2014-2016 du ministère espagnol de l'Agriculture (MAPA), province de Málaga. Ce sont des statistiques de cultures commerciales : les mois avec une part de semis ou plantation, de floraison (arbres fruitiers) ou de récolte sont marqués.",
         "andalucia-mapa": "« Andalousie (MAPA) » : le même calendrier du MAPA pour toute l'Andalousie, pour les cultures sans surface à Málaga. Ce sont aussi des statistiques de cultures commerciales.",
+        manual: "« Saisi à la main » : calendrier ajouté ou corrigé par vous dans « Modifier la plante » (ou dans data/plant_calendar_manual.csv). Il passe avant toutes les sources ; la source « propia » signifie une observation personnelle, sans publication derrière.",
         "uc-costa": "« Californie côte (UC) » : source étrangère, seulement pour les plantes sans calendrier espagnol. Semis sur la côte du sud de la Californie (zones Sunset 23-24, presque sans gel, proche de la côte de Málaga), d'après les Master Gardeners du comté de Ventura (Université de Californie). Pour les plants, avancer de 1 à 2 mois.",
         es: "« Espagne » : calendrier des aromatiques de Plantea, inclus dans un guide du CENEAM (MITECO). Il n'indique pas de zone climatique.",
       },
@@ -390,6 +405,55 @@
       if (head) head.after(box); else view.prepend(box);
     }
 
+    // ------------------------------------------------------------ editor del calendario por meses
+    const BASIS = { frost: "CSU", andalucia: "Andalucía", malaga: "Málaga", "andalucia-mapa": "Andalucía (MAPA)", es: "España", "uc-costa": "California costa (UC)" };
+    const CAL_EDIT_KINDS = ["seedbed", "direct", "transplant", "harvest", "flower"];
+    const UI_KIND = { seedbed: "indoor", direct: "out", transplant: "transplant", harvest: "crop", flower: "flower" };
+    /** Rejilla de quincenas por tipo de ventana, rellena con el calendario que se usa ahora para la planta. */
+    function calendarEditor(id) {
+      const cur = id === "new" ? { region: null, rows: [] } : D.calendarRows(design(), id);
+      const on = {};
+      for (const w of cur.rows) for (const h of w.halves) on[`${w.kind}_${h}`] = true;
+      const manual = cur.region === D.MANUAL ? cur.rows[0] : null;
+      const months = t("months");
+      const grid = el("div", { class: "cal-edit" },
+        months.map(m => el("span", { class: "cal-edit-m" }, m)),
+        CAL_EDIT_KINDS.flatMap(k => [
+          el("span", { class: "cal-edit-k" }, el("i", { class: `cal-sw ${UI_KIND[k]}` }), t("calKinds")[UI_KIND[k]]),
+          ...months.map((m, mi) => el("span", { class: "cal-edit-cell" }, [0, 1].map(hf => {
+            const h = mi * 2 + hf;
+            return el("input", { type: "checkbox", name: `cal_${k}_${h}`, checked: !!on[`${k}_${h}`], "aria-label": `${t("calKinds")[UI_KIND[k]]}: ${t("calEditHalf")(m, hf)}`, title: t("calEditHalf")(m, hf) });
+          }))),
+        ]));
+      const srcName = r => r === D.MANUAL ? t("calEditOwn") : BASIS[r] || r;
+      return el("div", { class: "cal-editor" },
+        el("h3", {}, t("calEdit")),
+        el("p", { class: "muted small" }, cur.rows.length
+          ? t("calEditFrom")(`${srcName(cur.region)} · ${cur.rows[0].src}`) : t("calEditEmpty")),
+        grid,
+        el("div", { class: "cal-edit-src" },
+          el("label", {}, t("source"), el("input", { class: "input", name: "cal_src", list: "src-keys", value: manual ? manual.src : D.MANUAL_SRC, placeholder: t("calEditSrcHint") })),
+          el("label", {}, t("note"), el("input", { class: "input", name: "cal_note", value: manual ? manual.note : "" }))),
+        manual ? el("div", { class: "row-actions" }, el("button", { type: "button", class: "btn ghost small", onclick: () => {
+          app.commitEdits(e => { e.calendars[id] = null; });
+          state.editing = null; app.select(id); app.flash(t("calEditCleared"));
+        } }, t("calEditClear"))) : null);
+    }
+    /** Lee la rejilla: undefined si no cambia nada; si no, el valor para edits.calendars[id]. */
+    function readCalendar(fd, id) {
+      const cur = id === "new" ? { region: null, rows: [] } : D.calendarRows(design(), id);
+      const windows = CAL_EDIT_KINDS.map(k => ({ kind: k, halves: [...Array(24).keys()].filter(h => fd.get(`cal_${k}_${h}`)) }))
+        .filter(w => w.halves.length);
+      const src = (fd.get("cal_src") || "").trim() || D.MANUAL_SRC, note = (fd.get("cal_note") || "").trim();
+      const sig = ws => JSON.stringify(CAL_EDIT_KINDS.map(k => [...new Set(ws.filter(w => w.kind === k).flatMap(w => w.halves))].sort((a, b) => a - b)));
+      const same = sig(windows) === sig(cur.rows);
+      if (cur.region === D.MANUAL) {
+        if (same && src === cur.rows[0].src && note === cur.rows[0].note) return undefined;
+        return windows.length ? { windows, src, note } : null;
+      }
+      return same ? undefined : { windows, src, note };   // igual que las fuentes: no se guarda nada
+    }
+
     // ------------------------------------------------------------ editor de plantas
     let confirmDelete = false;
     function renderPlantEditor(view, id) {
@@ -425,6 +489,7 @@
               inp("s_" + f, cur ? cur[1] : "", { list: "src-keys", "aria-label": t("source") }),
               inp("n_" + f, cur ? cur[2] : "", { "aria-label": t("note") })];
           })),
+        calendarEditor(id),
         el("p", { class: "form-error", role: "alert" }),
         el("div", { class: "row-actions" },
           el("button", { type: "submit", class: "btn" }, t("saveBtn")),
@@ -458,6 +523,7 @@
         const next = [v, src, note];
         if (!cur[f] || JSON.stringify(cur[f]) !== JSON.stringify(next)) traitChanges[f] = next;
       }
+      const cal = readCalendar(fd, id);
       let newId = id;
       app.commitEdits(e => {
         if (id === "new") newId = D.nextPlantId(e, app.model.data);
@@ -466,6 +532,10 @@
         if (Object.keys(traitChanges).length) e.traits[newId] = { ...(e.traits[newId] || {}), ...traitChanges };
         for (const [, v] of Object.entries(traitChanges)) {
           if (v && !app.model.sources[v[1]] && !e.sources[v[1]]) e.sources[v[1]] = [v[1], ""];
+        }
+        if (cal !== undefined) {
+          e.calendars[newId] = cal;
+          if (cal && !app.model.sources[cal.src] && !e.sources[cal.src]) e.sources[cal.src] = [cal.src, ""];
         }
       });
       state.editing = null;
@@ -771,7 +841,6 @@
       const now = new Date();
       const todayDoy = Math.round((Date.UTC(2025, now.getMonth(), now.getDate()) - Date.UTC(2025, 0, 1)) / 864e5);
       const table = el("div", { class: "cal" }, months);
-      const BASIS = { frost: "CSU", andalucia: "Andalucía", malaga: "Málaga", "andalucia-mapa": "Andalucía (MAPA)", es: "España", "uc-costa": "California costa (UC)" };
       for (const [id, c] of rows) {
         const ws = c.windows, monthly = c.basis !== "frost";
         const bar = el("div", { class: "cal-bar" + (monthly ? " lanes" : "") });
@@ -787,13 +856,14 @@
         const srcTitle = c.src ? (model().sources[c.src] || [c.src])[0] : t("calKinds").frostSrc;
         table.append(el("div", { class: "cal-row" },
           el("button", { type: "button", class: "cal-name link-btn", title: `${pname(id)} · ${srcTitle}${c.note ? ". " + c.note : ""}`, onclick: () => app.select(id) },
-            pname(id), " ", el("span", { class: "cal-basis" + (c.basis === mode || (mode === "months" && c.basis !== "frost") ? "" : " other") }, BASIS[c.basis] || c.basis)), bar));
+            pname(id), " ", el("span", { class: "cal-basis" + (c.basis === mode || (mode === "months" && c.basis !== "frost") ? "" : " other") }, (c.basis === D.MANUAL ? t("calEditOwn") : BASIS[c.basis] || c.basis))), bar));
       }
       if (rows.length) box.append(legend, table);
       if (needSite.length && (s.lastFrost || s.firstFrost)) box.append(el("p", { class: "muted small pad" }, `${t("calNeedOther")}: ${needSite.map(pname).join(", ")}`));
-      if (nodata.length) box.append(el("p", { class: "muted small pad" }, `${t("calNoData")}: ${nodata.map(pname).join(", ")}`));
+      if (nodata.length) box.append(el("p", { class: "muted small pad" }, `${t("calNoData")} (${t("calEditLink")}): `,
+        nodata.flatMap((id, i) => [i ? ", " : "", el("button", { type: "button", class: "link-btn", onclick: () => { app.select(id); state.editing = id; app.renderSide(); } }, pname(id))])));
       if (used.has("frost")) box.append(el("p", { class: "muted small pad" }, t("calNote")));
-      for (const b of ["andalucia", "malaga", "andalucia-mapa", "es", "uc-costa"]) if (used.has(b)) box.append(el("p", { class: "muted small pad" }, t("calNoteM")[b]));
+      for (const b of ["manual", "andalucia", "malaga", "andalucia-mapa", "es", "uc-costa"]) if (used.has(b)) box.append(el("p", { class: "muted small pad" }, t("calNoteM")[b]));
     }
     function wrap(a, b) {
       const out = [];

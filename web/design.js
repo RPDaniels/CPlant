@@ -15,7 +15,7 @@
   // ---------------------------------------------------------------- ediciones
   /** Ediciones vacías. Formato estable (se exporta). */
   function emptyEdits() {
-    return { format: "cplant-edits", version: 1, plants: {}, links: {}, types: {}, traits: {}, context: {}, sources: {} };
+    return { format: "cplant-edits", version: 1, plants: {}, links: {}, types: {}, traits: {}, context: {}, sources: {}, calendars: {} };
   }
 
   const linkKey = (a, b, t) => `${a}:${b}:${t}`;
@@ -28,6 +28,8 @@
    *  edits.traits[id][campo] = [valor, fuente, nota] | null (quitar el dato)
    *  edits.context[a:b] = {range, near, nearSign, timing, note, src} | null
    *  edits.sources[k]  = [título, url]
+   *  edits.calendars[id] = {windows: [{kind, halves}], src, note} | null: calendario por meses puesto a mano
+   *                        (región "manual", que va antes que las fuentes); null quita el que hubiera
    */
   function applyEdits(data, dsg, edits) {
     const e = edits || emptyEdits();
@@ -56,6 +58,17 @@
     }
     for (const id of Object.keys(traits)) if (!plants.has(Number(id))) delete traits[id];
 
+    const calendars = {};
+    for (const [id, ws] of Object.entries((dsg && dsg.calendars) || {})) calendars[id] = ws;
+    for (const [id, c] of Object.entries(e.calendars || {})) {
+      const rows = (calendars[id] || []).filter(w => w.region !== MANUAL);
+      if (c) for (const w of c.windows || []) {
+        if (w.halves && w.halves.length) rows.push({ region: MANUAL, kind: w.kind, halves: [...w.halves], src: c.src || MANUAL_SRC, note: c.note || "" });
+      }
+      if (rows.length) calendars[id] = rows; else delete calendars[id];
+    }
+    for (const id of Object.keys(calendars)) if (!plants.has(Number(id))) delete calendars[id];
+
     const pairContext = {};
     for (const [k, v] of Object.entries(e.context || {})) if (v) pairContext[k] = v;
 
@@ -73,7 +86,7 @@
         context: (dsg && dsg.context) || [],
         pairContext,
         rules: (dsg && dsg.rules) || { minYears: null, notAfter: [], sequence: null },
-        calendars: (dsg && dsg.calendars) || {},
+        calendars,
       },
     };
   }
@@ -82,7 +95,7 @@
   function countEdits(e) {
     const n = o => Object.keys(o || {}).length;
     const traitN = Object.values(e.traits || {}).reduce((s, t) => s + n(t), 0);
-    return { plants: n(e.plants), links: n(e.links), types: n(e.types), traits: traitN, context: n(e.context) };
+    return { plants: n(e.plants), links: n(e.links), types: n(e.types), traits: traitN, context: n(e.context), calendars: n(e.calendars) };
   }
 
   function nextPlantId(e, data) {
@@ -104,6 +117,7 @@
     const note = id => { const n = (e.plants[id] && e.plants[id].en) || byId.get(Number(id)); if (n) names[id] = n; };
     Object.keys(e.plants).forEach(note);
     Object.keys(e.traits).forEach(note);
+    Object.keys(e.calendars || {}).forEach(note);
     for (const k of [...Object.keys(e.links), ...Object.keys(e.context)]) k.split(":").slice(0, 2).forEach(note);
     return { ...e, names };
   }
@@ -131,6 +145,7 @@
     Object.assign(out.types, x.types || {});
     Object.assign(out.sources, x.sources || {});
     for (const [id, v] of Object.entries(x.traits || {})) { const m = map(id); if (m != null) out.traits[m] = v; }
+    for (const [id, v] of Object.entries(x.calendars || {})) { const m = map(id); if (m != null) out.calendars[m] = v; }
     for (const [k, v] of Object.entries(x.context || {})) {
       const [a, b] = k.split(":"); const ma = map(a), mb = map(b);
       if (ma != null && mb != null) out.context[`${ma}:${mb}`] = v;
@@ -141,7 +156,7 @@
   /** Une dos conjuntos de ediciones; gana el segundo. */
   function mergeEdits(a, b) {
     const out = emptyEdits();
-    for (const k of ["plants", "links", "types", "context", "sources"]) out[k] = { ...(a[k] || {}), ...(b[k] || {}) };
+    for (const k of ["plants", "links", "types", "context", "sources", "calendars"]) out[k] = { ...(a[k] || {}), ...(b[k] || {}) };
     for (const src of [a.traits || {}, b.traits || {}]) {
       for (const [id, tr] of Object.entries(src)) out.traits[id] = { ...(out.traits[id] || {}), ...tr };
     }
@@ -334,11 +349,34 @@
   }
 
   /**
-   * Regiones con calendario por meses, por orden de preferencia: el de huertos de la Junta de Andalucía,
+   * Regiones con calendario por meses, por orden de preferencia: lo puesto a mano (ediciones o
+   * data/plant_calendar_manual.csv), el de huertos de la Junta de Andalucía,
    * luego la estadística agraria de la provincia de Málaga (cultivo comercial), la misma estadística para el total
    * de Andalucía (cultivos que en Málaga no hay) y por último el genérico de España.
    */
-  const MONTH_REGIONS = ["andalucia", "malaga", "andalucia-mapa", "es", "uc-costa"];
+  const MANUAL = "manual", MANUAL_SRC = "propia";
+  const MONTH_REGIONS = [MANUAL, "andalucia", "malaga", "andalucia-mapa", "es", "uc-costa"];
+
+  /** Filas del calendario por meses que se usan para una planta: las de la primera región que tenga datos. */
+  function calendarRows(dsg, id) {
+    const all = (dsg.calendars && dsg.calendars[id]) || [];
+    for (const r of MONTH_REGIONS) {
+      const rows = all.filter(w => w.region === r);
+      if (rows.length) return { region: r, rows };
+    }
+    return { region: null, rows: [] };
+  }
+
+  /** Quincenas (0 = 1.ª de enero … 23 = 2.ª de diciembre) <-> texto «sep1-oct2;feb1», el del CSV. */
+  const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  function formatHalves(halves) {
+    const hs = [...new Set(halves)].sort((a, b) => a - b);
+    const runs = [];
+    for (const h of hs) { const l = runs[runs.length - 1]; if (l && h === l[1] + 1) l[1] = h; else runs.push([h, h]); }
+    if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1][1] === 23) { const f = runs.shift(); runs[runs.length - 1][1] = f[1] + 24; }
+    const lab = h => MES[(h % 24) >> 1] + ((h % 2) + 1);
+    return runs.map(([a, b]) => a === b ? lab(a) : `${lab(a)}-${lab(b)}`).join(";");
+  }
 
   /**
    * Calendario de una planta según el modo elegido:
@@ -640,7 +678,7 @@
   const exported = {
     NEW_ID_BASE, TRAIT_FIELDS, emptyEdits, applyEdits, countEdits, nextPlantId, nextTypeId, linkKey,
     exportEdits, importEdits, mergeEdits, parseTrait, formatTrait, val,
-    siteFit, frostFreeDays, zoneNum, calendar, monthCalendar, plantCalendar, MONTH_REGIONS, relationContext, analysePlan, rotationCheck, inBed, nextInSequence, layoutFromGraph,
+    siteFit, frostFreeDays, zoneNum, calendar, monthCalendar, plantCalendar, MONTH_REGIONS, MANUAL, MANUAL_SRC, calendarRows, formatHalves, relationContext, analysePlan, rotationCheck, inBed, nextInSequence, layoutFromGraph,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = exported;
   else root.CPlantDesign = exported;
