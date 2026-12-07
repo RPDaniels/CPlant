@@ -84,6 +84,7 @@
         andalucia: "«Andalucía»: calendario para huertos escolares de la Junta de Andalucía (2021). Las fechas son orientativas y, según la fuente, varían con las temperaturas de la zona: en la costa se puede adelantar y en el interior frío hay que retrasar.",
         malaga: "«Málaga»: calendario de siembra, recolección y comercialización 2014-2016 del Ministerio de Agricultura (MAPA), provincia de Málaga. Es estadística de cultivo comercial: se marcan los meses con algún porcentaje de siembra o plantación, floración (en frutales) o recolección.",
         "andalucia-mapa": "«Andalucía (MAPA)»: el mismo calendario del MAPA, con el total de Andalucía, para cultivos que en Málaga no tienen superficie. También es estadística de cultivo comercial.",
+        "uc-costa": "«California costa (UC)»: fuente extranjera, sólo para plantas sin calendario español. Siembra de semilla en la costa del sur de California (zonas Sunset 23-24, casi sin heladas, parecida a la costa de Málaga), según los Master Gardeners de Ventura (Universidad de California). Para plantel, adelantar 1-2 meses.",
         es: "«España»: calendario de aromáticas de Plantea, incluido en una guía del CENEAM (MITECO). No indica zona climática.",
       },
       calOpen: "la fuente sólo da el inicio", calNoData: "Sin datos de calendario en las fuentes", today: "hoy",
@@ -189,6 +190,7 @@
         andalucia: "“Andalucía”: school garden calendar by the Junta de Andalucía (2021). Dates are indicative and, per the source, vary with local temperatures: earlier on the coast, later in the cold interior.",
         malaga: "“Málaga”: 2014-2016 sowing, harvest and marketing calendar by the Spanish Ministry of Agriculture (MAPA), province of Málaga. These are commercial crop statistics: months with any share of sowing or planting, flowering (fruit trees) or harvest are marked.",
         "andalucia-mapa": "“Andalucía (MAPA)”: the same MAPA calendar for the whole of Andalusia, for crops with no area in Málaga. Also commercial crop statistics.",
+        "uc-costa": "“California coast (UC)”: a foreign source, used only for plants with no Spanish calendar. Seed sowing on the southern California coast (Sunset zones 23-24, almost frost-free, similar to coastal Málaga), from the Ventura County Master Gardeners (University of California). For transplants, start 1-2 months earlier.",
         es: "“España”: herb calendar by Plantea, included in a CENEAM (MITECO) guide. It gives no climate zone.",
       },
       calOpen: "the source only gives the start", calNoData: "No calendar data in the sources", today: "today",
@@ -293,6 +295,7 @@
         andalucia: "« Andalousie » : calendrier des jardins scolaires de la Junta de Andalucía (2021). Les dates sont indicatives et, selon la source, varient avec les températures locales : plus tôt sur la côte, plus tard dans l'intérieur froid.",
         malaga: "« Málaga » : calendrier des semis, récoltes et commercialisation 2014-2016 du ministère espagnol de l'Agriculture (MAPA), province de Málaga. Ce sont des statistiques de cultures commerciales : les mois avec une part de semis ou plantation, de floraison (arbres fruitiers) ou de récolte sont marqués.",
         "andalucia-mapa": "« Andalousie (MAPA) » : le même calendrier du MAPA pour toute l'Andalousie, pour les cultures sans surface à Málaga. Ce sont aussi des statistiques de cultures commerciales.",
+        "uc-costa": "« Californie côte (UC) » : source étrangère, seulement pour les plantes sans calendrier espagnol. Semis sur la côte du sud de la Californie (zones Sunset 23-24, presque sans gel, proche de la côte de Málaga), d'après les Master Gardeners du comté de Ventura (Université de Californie). Pour les plants, avancer de 1 à 2 mois.",
         es: "« Espagne » : calendrier des aromatiques de Plantea, inclus dans un guide du CENEAM (MITECO). Il n'indique pas de zone climatique.",
       },
       calOpen: "la source ne donne que le début", calNoData: "Pas de données de calendrier dans les sources", today: "aujourd'hui",
@@ -768,7 +771,7 @@
       const now = new Date();
       const todayDoy = Math.round((Date.UTC(2025, now.getMonth(), now.getDate()) - Date.UTC(2025, 0, 1)) / 864e5);
       const table = el("div", { class: "cal" }, months);
-      const BASIS = { frost: "CSU", andalucia: "Andalucía", malaga: "Málaga", "andalucia-mapa": "Andalucía (MAPA)", es: "España" };
+      const BASIS = { frost: "CSU", andalucia: "Andalucía", malaga: "Málaga", "andalucia-mapa": "Andalucía (MAPA)", es: "España", "uc-costa": "California costa (UC)" };
       for (const [id, c] of rows) {
         const ws = c.windows, monthly = c.basis !== "frost";
         const bar = el("div", { class: "cal-bar" + (monthly ? " lanes" : "") });
@@ -790,7 +793,7 @@
       if (needSite.length && (s.lastFrost || s.firstFrost)) box.append(el("p", { class: "muted small pad" }, `${t("calNeedOther")}: ${needSite.map(pname).join(", ")}`));
       if (nodata.length) box.append(el("p", { class: "muted small pad" }, `${t("calNoData")}: ${nodata.map(pname).join(", ")}`));
       if (used.has("frost")) box.append(el("p", { class: "muted small pad" }, t("calNote")));
-      for (const b of ["andalucia", "malaga", "andalucia-mapa", "es"]) if (used.has(b)) box.append(el("p", { class: "muted small pad" }, t("calNoteM")[b]));
+      for (const b of ["andalucia", "malaga", "andalucia-mapa", "es", "uc-costa"]) if (used.has(b)) box.append(el("p", { class: "muted small pad" }, t("calNoteM")[b]));
     }
     function wrap(a, b) {
       const out = [];

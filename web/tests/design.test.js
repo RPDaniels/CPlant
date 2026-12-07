@@ -220,6 +220,10 @@ test("calendario por meses: Andalucía primero, genérico después y heladas si 
   const k = D.plantCalendar(design, kale, {}, "months");
   assert.strictEqual(k.basis, "malaga");
   assert.strictEqual(k.src, "mapa-malaga-2014-2016");
+  // el colinabo sólo está en la tabla de UC de la costa de California (fuente extranjera, última prioridad)
+  const ko = D.plantCalendar(design, id("Kohlrabi"), {}, "months");
+  assert.strictEqual(ko.basis, "uc-costa");
+  assert.strictEqual(ko.src, "ucmg-ventura-siembra");
   // sin datos en ninguna fuente
   const m = D.plantCalendar(design, mint, {}, "months");
   assert.ok(!m.windows.length && m.missing.includes("timing"));

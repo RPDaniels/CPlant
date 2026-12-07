@@ -1,0 +1,9 @@
+{
+  "_fuente": "UC Master Gardeners of Ventura County, «Southern California Vegetable Planting Schedule», Zonas Sunset 23-24 (costa del sur de California, casi sin heladas). Preparado por Terry Garman (VCMG). Sólo siembra de semilla; para trasplantes la fuente dice adelantar 1-2 meses. Transcrito a mano de la página web (consultada 2026-12-07). optimo = Optimal, aceptable = OK.",
+  "KOHLRABI": {"optimo": ["ene", "feb", "oct", "nov", "dic"], "aceptable": ["mar"]},
+  "OKRA": {"optimo": ["abr", "may", "jun"], "aceptable": []},
+  "PARSNIP": {"optimo": ["ene", "feb", "oct", "nov", "dic"], "aceptable": []},
+  "RUTABAGA": {"optimo": ["ene", "feb", "oct", "nov", "dic"], "aceptable": ["mar"]},
+  "MUSTARD": {"optimo": ["ene", "feb", "oct", "nov", "dic"], "aceptable": ["mar"]},
+  "SUMMER SQUASH": {"optimo": ["feb", "mar", "abr", "may", "jun", "jul", "ago"], "aceptable": ["sep"]}
+}

@@ -117,6 +117,41 @@ def mapa_rows(fname, mapping, region, src, zona):
         rows.append([plant, region, kind, months(sorted(m["cells"]), 0), src,
                      "; ".join(x for x in (f"Fuente: {crops}", *m["notes"], flower, MAPA_NOTE.format(zona=zona)) if x)])
     return rows, skipped
+# UC Master Gardeners de Ventura (costa del sur de California, zonas Sunset 23-24): sólo
+# para plantas sin fuente española. Cultivo de la fuente -> [(planta, nota)].
+UC = {
+    "KOHLRABI": [("Kohlrabi", "")],
+    "OKRA": [("Okra", "")],
+    "PARSNIP": [("Parsnip", "")],
+    "RUTABAGA": [("Swede", "")],
+    "MUSTARD": [("Mustard", "La fuente se refiere a la mostaza de hoja, sin dar especie")],
+    "SUMMER SQUASH": [("Marrow, courgette", ""),
+                      ("Squash", "La fuente habla de calabaza de verano (Cucurbita pepo), sin distinguir tipos")],
+}
+UC_NOTE = ("Fuente extranjera: costa del sur de California (zonas Sunset 23-24), clima parecido al de la costa de "
+           "Málaga; sólo siembra de semilla, para plantel adelantar 1-2 meses")
+
+
+def uc_rows(fname, mapping, region, src):
+    """Filas de la tabla de UC (meses óptimos y aceptables) -> filas del CSV con los meses óptimos."""
+    data = json.load(open(os.path.join(SRC, fname), encoding="utf-8"))
+    rows, skipped = [], []
+    for crop, d in data.items():
+        if crop.startswith("_"):
+            continue
+        if crop not in mapping:
+            skipped.append(f"{fname}: {crop}")
+            continue
+        cells = sorted(MES_IDX[m] * 2 + h for m in d["optimo"] for h in (0, 1))
+        ok = ", ".join(d["aceptable"])
+        for plant, pnote in mapping[crop]:
+            rows.append([plant, region, "direct", months(cells, 0), src,
+                         "; ".join(x for x in (f"Fuente: «{crop.capitalize()}»", pnote,
+                                               f"meses óptimos; también aceptable: {ok}" if ok else "meses óptimos",
+                                               UC_NOTE) if x)])
+    return rows, skipped
+
+
 KIND = {"direct": "direct", "seedbed": "seedbed", "transplant": "transplant", "harvest": "harvest",
         "sow": "direct", "flower": "flower"}
 
@@ -163,6 +198,9 @@ def main():
         mrows, mskipped = mapa_rows(*args)
         rows += mrows
         skipped += mskipped
+    urows, uskipped = uc_rows("uc_ventura_siembra.json", UC, "uc-costa", "ucmg-ventura-siembra")
+    rows += urows
+    skipped += uskipped
     out = os.path.join(ROOT, "data", "plant_calendar.csv")
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
