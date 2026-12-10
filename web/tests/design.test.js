@@ -261,3 +261,33 @@ test("calendario a mano: pasa delante de las fuentes, se quita con null y viaja 
   // la fuente «propia» está definida
   assert.ok(dsg.sources.propia);
 });
+
+test("plano: una planta sin marco documentado también avisa si está demasiado junta (marco supuesto)", () => {
+  const { model, design } = build();
+  const tom = id("Tomato"), garlic = id("Garlic");   // el ajo no tiene marco en los datos
+  const plan = [{ uid: 1, plant: tom, x: 1, y: 1 }, { uid: 2, plant: garlic, x: 1.1, y: 1 }];
+  const r = D.analysePlan(plan, { model, design, defaultRange: 1 });
+  const c = r.crowded.find(c => c.a === 1 && c.b === 2);
+  assert.ok(c && c.assumed, "aviso marcado como supuesto");
+  assert.ok(Math.abs(c.need - (0.61 + 0.3) / 2) < 1e-9);
+});
+
+test("volcar desde el grafo: una planta suelta en una esquina no arrincona al resto", () => {
+  const { model, design } = build();
+  const ids = ["Tomato", "Basil", "Onion", "Carrot", "Lettuce", "Garlic", "Borage", "Climbing french bean"].map(id);
+  // grupo apretado abajo a la derecha y una planta sin relaciones arriba a la izquierda (como deja el grafo)
+  const nodes = ids.map((plant, i) => ({ plant, x: 400 + (i % 3) * 40, y: 400 + Math.floor(i / 3) * 40 }));
+  nodes.push({ plant: id("Pot marigold"), x: 0, y: 0 });
+  const W = 4, H = 3;
+  const out = D.layoutFromGraph(nodes, { model, design, width: W, height: H, beds: [], defaultRange: 1 });
+  const grp = out.slice(0, ids.length);
+  const cx = grp.reduce((a, p) => a + p.x, 0) / grp.length, cy = grp.reduce((a, p) => a + p.y, 0) / grp.length;
+  assert.ok(Math.abs(cx - W / 2) < W / 4 && Math.abs(cy - H / 2) < H / 4, `grupo centrado (${cx}, ${cy})`);
+  assert.ok(out[ids.length].x < cx && out[ids.length].y < cy, "la suelta sigue arriba a la izquierda");
+  const placed = out.map((p, i) => ({ ...p, uid: i + 1 }));
+  const r = D.analysePlan(placed, { model, design, defaultRange: 1 });
+  assert.deepStrictEqual(r.crowded, [], "nadie dentro del marco de otro, tampoco con marco supuesto");
+  // se reparten: la distancia media al vecino más cercano no es la de plantas pegadas
+  const nn = grp.map((p, i) => Math.min(...grp.map((q, j) => (i === j ? Infinity : Math.hypot(p.x - q.x, p.y - q.y)))));
+  assert.ok(nn.reduce((a, v) => a + v, 0) / nn.length > 0.25, "no amontonadas");
+});
