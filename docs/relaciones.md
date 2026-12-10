@@ -130,7 +130,7 @@ Cada cambio está en el CSV con la acción `conflicto resuelto por fuentes`, `bo
 
 ## Limitación conocida
 
-La versión de escritorio sigue pudiendo crear y editar relaciones, pero no rellena la confianza ni la fuente. Una relación nueva creada desde el escritorio se exporta como `unverified`. Si se edita una relación que ya tenía fuente, conserva la confianza antigua aunque se cambie su fuerza.
+La antigua versión de escritorio (Tkinter, retirada en diciembre de 2026) no rellenaba la confianza ni la fuente al crear o editar relaciones: lo que se creó con ella quedó como `unverified`, y una relación con fuente editada allí conservó la confianza antigua aunque cambiara su fuerza. La web sí pide confianza y fuente al editar, y `tools/apply_web_edits.py` las escribe en la BD.
 
 ## Plantas añadidas después
 
