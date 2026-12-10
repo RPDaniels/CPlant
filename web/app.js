@@ -37,7 +37,7 @@
       share: "Copiar enlace", export: "Exportar", import: "Importar",
       analysis: "Análisis", plant: "Planta", pests: "Plagas",
       saved: n => `Guardado «${n}»`, deleted: n => `Borrado «${n}»`, needName: "Escribe un nombre para guardarlo",
-      cantDeleteExample: "Los ejemplos no se pueden borrar", linkCopied: "Enlace copiado", closeTip: "Cerrar",
+      cantDeleteExample: "Los ejemplos no se pueden borrar", linkCopied: "Enlace copiado", noShareHere: "Aquí no se puede crear un enlace: abre CPlant.html con doble clic o en la web", closeTip: "Cerrar",
       imported: n => `${n} ecosistema(s) importado(s)`, importError: "El fichero no es una exportación de CPlant",
       plantsN: n => `${n} plantas`, relN: n => `${n} relaciones`,
       scoreGood: "beneficiosas", scoreBad: "perjudiciales", scoreMixed: "mixtas", scoreUnknown: "sin verificar",
@@ -71,7 +71,7 @@
       share: "Copy link", export: "Export", import: "Import",
       analysis: "Analysis", plant: "Plant", pests: "Pests",
       saved: n => `Saved “${n}”`, deleted: n => `Deleted “${n}”`, needName: "Type a name to save it",
-      cantDeleteExample: "Examples can't be deleted", linkCopied: "Link copied", closeTip: "Close",
+      cantDeleteExample: "Examples can't be deleted", linkCopied: "Link copied", noShareHere: "Links can't be made here: open CPlant.html by double-clicking it or on the web", closeTip: "Close",
       imported: n => `${n} ecosystem(s) imported`, importError: "This file is not a CPlant export",
       plantsN: n => `${n} plants`, relN: n => `${n} relations`,
       scoreGood: "beneficial", scoreBad: "harmful", scoreMixed: "mixed", scoreUnknown: "unverified",
@@ -105,7 +105,7 @@
       share: "Copier le lien", export: "Exporter", import: "Importer",
       analysis: "Analyse", plant: "Plante", pests: "Ravageurs",
       saved: n => `« ${n} » enregistré`, deleted: n => `« ${n} » supprimé`, needName: "Saisissez un nom pour l'enregistrer",
-      cantDeleteExample: "Les exemples ne peuvent pas être supprimés", linkCopied: "Lien copié", closeTip: "Fermer",
+      cantDeleteExample: "Les exemples ne peuvent pas être supprimés", linkCopied: "Lien copié", noShareHere: "Impossible de créer un lien ici : ouvrez CPlant.html par double-clic ou sur le web", closeTip: "Fermer",
       imported: n => `${n} écosystème(s) importé(s)`, importError: "Ce fichier n'est pas un export de CPlant",
       plantsN: n => `${n} plantes`, relN: n => `${n} relations`,
       scoreGood: "bénéfiques", scoreBad: "nuisibles", scoreMixed: "mixtes", scoreUnknown: "non vérifiées",
@@ -230,8 +230,20 @@
         view: state.view, site: state.site, plan: state.plan, fitOnly: state.fitOnly }));
     } catch (e) { /* almacenamiento no disponible: la app sigue funcionando */ }
   }
+  /**
+   * Cambia la URL sin recargar. Puede fallar (SecurityError) si la página va
+   * dentro de un iframe srcdoc o en un sandbox: entonces no hace nada.
+   */
+  function replaceUrl(url) {
+    try {
+      if (window.history && history.replaceState) { history.replaceState(null, "", url); return true; }
+    } catch (e) { /* about:srcdoc, sandbox u origen opaco: la URL no se puede cambiar */ }
+    return false;
+  }
   function readHash() {
-    const m = location.hash.match(/p=([\d,]+)/);
+    let hash = "";
+    try { hash = location.hash || ""; } catch (e) { /* sin location */ }
+    const m = hash.match(/p=([\d,]+)/);
     if (!m) return null;
     const ids = m[1].split(",").map(Number).filter(id => model.plants.has(id));
     return ids.length ? [...new Set(ids)] : null;
@@ -271,7 +283,7 @@
   function setMembers(ids, opts = {}) {
     state.members = [...new Set(ids)].filter(id => model.plants.has(id));
     if (!opts.keepName) state.ecoName = "";
-    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    if (location.hash) replaceUrl(location.pathname + location.search);
     persist();
     renderAll();
   }
@@ -546,11 +558,13 @@
   }
 
   function onShare() {
+    // En un iframe srcdoc (visor de archivos, vista previa) la URL es about:srcdoc y el enlace no sirve.
+    if (!/^(https?|file):$/.test(location.protocol)) { flash(t("noShareHere")); return; }
     const url = location.href.split("#")[0] + "#p=" + state.members.join(",");
     const done = () => flash(t("linkCopied"));
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, () => { history.replaceState(null, "", url); flash(url); });
-    } else { history.replaceState(null, "", url); flash(url); }
+      navigator.clipboard.writeText(url).then(done, () => { replaceUrl(url); flash(url); });
+    } else { replaceUrl(url); flash(url); }
   }
 
   function onExport() {
