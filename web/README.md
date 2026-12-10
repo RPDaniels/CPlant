@@ -1,4 +1,6 @@
-# CPlant web
+# CPlant web: referencia técnica
+
+Presentación con capturas: [LEEME.md](../LEEME.md) (español) · [README.md](../README.md) (English).
 
 Versión web de CPlant: funciona en cualquier navegador (también en el móvil), sin instalar nada y sin servidor.
 
@@ -6,7 +8,7 @@ Versión web de CPlant: funciona en cualquier navegador (también en el móvil),
 
 - **Catálogo** con búsqueda (español, inglés, francés o latín) y filtro por grupo. Cuando hay un ecosistema, cada planta se colorea como *en el ecosistema*, *recomendada* o *amenaza*.
 - **Grafo del ecosistema** con disposición automática por fuerzas: las plantas que se benefician se acercan y las que se perjudican se alejan. Se pueden arrastrar; doble clic para soltarlas. Flechas verdes (beneficia), rojas (perjudica), ámbar (el par tiene relaciones de ambos signos en la BD) y discontinuas (motivo no registrado).
-- **Análisis**: conflictos dentro del ecosistema, plantas recomendadas ordenadas por cuántos miembros benefician (con aviso si algún miembro las perjudica, algo que la versión de escritorio no comprobaba) y amenazas.
+- **Análisis**: conflictos dentro del ecosistema, plantas recomendadas ordenadas por cuántos miembros benefician (con aviso si algún miembro las perjudica, algo que la antigua versión de escritorio no comprobaba) y amenazas.
 - **Ficha de planta**: qué la beneficia, qué la perjudica y a quién beneficia o perjudica ella, con el motivo.
 - **Plagas y enfermedades**: inventario con síntomas, prevención y tratamiento (ecológico primero, convencional marcado), cada dato con su fuente. Se enlaza con las relaciones: qué plantas repelen la plaga, atraen a sus enemigos o la favorecen. Aparece también en la ficha de planta y en el análisis del ecosistema. Ver [docs/plagas.md](../docs/plagas.md).
 - **Guardar** ecosistemas en el navegador, **exportarlos/importarlos** en JSON y **compartirlos** con un enlace (`#p=ids`).
@@ -14,7 +16,7 @@ Versión web de CPlant: funciona en cualquier navegador (también en el móvil),
 
 ### Herramienta de diseño
 
-- **Editar el catálogo**: crear, modificar y borrar plantas y relaciones desde la ficha (*Editar planta*, *Nueva planta*). Los cambios se guardan en el navegador encima del catálogo original y no tocan `data/cplant.js`. La pestaña *Cambios* los resume, los exporta e importa en JSON y los descarta. `tools/apply_web_edits.py` los pasa a la BD de SQLite y a los CSV de `data/`, para que la versión de escritorio también los vea.
+- **Editar el catálogo**: crear, modificar y borrar plantas y relaciones desde la ficha (*Editar planta*, *Nueva planta*). Los cambios se guardan en el navegador encima del catálogo original y no tocan `data/cplant.js`. La pestaña *Cambios* los resume, los exporta e importa en JSON y los descarta. `tools/apply_web_edits.py` los pasa a la BD de SQLite y a los CSV de `data/` del repositorio; después hay que regenerar los datos de la web (ver *Datos*) para que lleguen a la versión publicada.
 - **Ficha de nicho** de cada planta: insolación, textura del suelo, humedad y riego, drenaje, pH y zonas USDA en rangos, más familia, ciclo, exigencia, tolerancia a la helada, marco y calendario. Cada dato lleva su fuente, y un dato que falta se deja vacío.
 - **Sitio**: fechas medias de helada, zona USDA, sol, suelo, humedad, drenaje y pH del terreno. Con *Sólo plantas aptas para el sitio* el catálogo y las recomendaciones ocultan lo que no encaja. Una planta sin datos nunca se excluye.
 - **Calendario**, en dos modos que se eligen en la propia vista:
@@ -22,8 +24,8 @@ Versión web de CPlant: funciona en cualquier navegador (también en el móvil),
   - El calendario por meses se puede **completar o corregir a mano** en *Editar planta*: una rejilla de quincenas por tipo (semillero, siembra, trasplante, cosecha, floración), con fuente (por defecto `propia`) y nota. Lo puesto a mano pasa delante de las fuentes, se marca como «puesto a mano», viaja en la exportación de *Cambios* y `tools/apply_web_edits.py` lo escribe en `data/plant_calendar_manual.csv`. *Quitar mi calendario* vuelve al de las fuentes.
   - *por heladas del sitio*: semanas respecto a las fechas de helada (CSU, Colorado). Las plantas sin esos datos pasan al calendario por meses.
   Cada fila indica de qué fuente sale.
-- **Plano** en metros con bancales y temporadas. Avisa de los vecinos que se perjudican según la distancia a la que actúa cada relación (o una *distancia de vecindad* que fijas tú si la relación no la tiene), de las plantas más juntas que su marco y de los problemas de rotación entre temporadas: misma familia antes de tiempo, sucesiones desaconsejadas y efectos sobre el cultivo siguiente.
-  - **Volcar desde el grafo** coloca una planta de cada especie del ecosistema siguiendo la forma del grafo, dentro de los bancales si los hay. Respeta los marcos y separa las que se perjudican hasta la distancia a la que actúa la relación, si cabe. Sustituye lo que haya en la temporada y se puede deshacer. Después se ajusta a mano.
+- **Plano** en metros con bancales y temporadas. Avisa de los vecinos que se perjudican según la distancia a la que actúa cada relación (o una *distancia de vecindad* que fijas tú si la relación no la tiene), de las plantas más juntas que su marco (si una no tiene marco documentado se suponen 30 cm, el círculo discontinuo, y el aviso lo dice) y de los problemas de rotación entre temporadas: misma familia antes de tiempo, sucesiones desaconsejadas y efectos sobre el cultivo siguiente.
+  - **Volcar desde el grafo** coloca una planta de cada especie del ecosistema siguiendo la forma del grafo, dentro de los bancales si los hay. Centra el grupo en la zona (una planta suelta que el grafo dejó en una esquina no arrastra a las demás), respeta los marcos, separa las que se perjudican hasta la distancia a la que actúa la relación, si cabe, y deja a las que se benefician dentro de esa distancia, repartidas en vez de pegadas. Sustituye lo que haya en la temporada y se puede deshacer. Después se ajusta a mano.
 - **Aviso de uso**: la app muestra al entrar, y siempre en el pie, que se usa por cuenta y riesgo del usuario.
 - **Relaciones no binarias**: cada relación puede llevar la distancia a la que actúa, una distancia por debajo de la cual cambia de signo y el momento en que actúa (mientras conviven, sobre el cultivo siguiente o las dos cosas).
 
@@ -43,7 +45,7 @@ python web/tools/build_single_html.py   # crea dist/CPlant.html (~1,7 MB)
 
 Lleva dentro los estilos, el código, los datos y las miniaturas, así que se abre con doble clic sin servidor ni internet. Hay que regenerarlo después de cada cambio de datos. Los ecosistemas y cambios que guarde quien lo reciba se quedan en su navegador; para pasarlos de vuelta, *Exportar* / *Importar* en JSON. *Copiar enlace* en esa copia da una ruta de su disco, que no sirve a otros.
 
-Para publicarlo en GitHub Pages: *Settings → Pages → Source: GitHub Actions*. El flujo `.github/workflows/pages.yml` publica la carpeta `web/` en cada push a `main`.
+La web pública ([rpdaniels.github.io/CPlant](https://rpdaniels.github.io/CPlant/)) sale de la rama `main`. El flujo `.github/workflows/pages.yml` pasa los tests en cada PR y, en cada push a `main`, publica el `index.html` de la raíz (que redirige a `web/`) y la carpeta `web/`. Es la misma estructura que da *Settings → Pages → Deploy from a branch*, así que las direcciones son las mismas con cualquiera de los dos modos de Pages.
 
 ## Datos
 
@@ -99,4 +101,15 @@ python web/tools/export_pests.py
 node --test web/tests/*.test.js
 ```
 
-Las recomendaciones dan exactamente los mismos resultados que la versión de escritorio en los 29 ecosistemas de ejemplo.
+Las recomendaciones dan exactamente los mismos resultados que la antigua versión de escritorio en los 29 ecosistemas de ejemplo.
+
+## Capturas de los README
+
+Las imágenes de `docs/img/` se toman de la app real con Playwright:
+
+```bash
+npm i -D playwright && npx playwright install chromium
+node web/tools/capturas.mjs
+```
+
+Conviene repetirlo cuando cambie la interfaz, para que los README no muestren pantallas antiguas.

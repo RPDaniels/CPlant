@@ -437,18 +437,22 @@
    *  crowded    plantas más cerca que su marco
    *  nearRisk   relaciones que cambian de signo si están muy cerca (sin distancia documentada)
    */
+  const DEFAULT_SPACING = 0.3;   // m; marco supuesto cuando la planta no lo tiene
+
   function analysePlan(placements, opts) {
     const { model, design, defaultRange } = opts;
     const traits = design.traits;
     const conflicts = [], benefits = [], crowded = [], nearRisk = [];
+    // sin marco documentado se supone DEFAULT_SPACING (el círculo discontinuo del plano) y el aviso lo dice
     const spacing = id => { const s = val(traits, id, "spacing_cm") || val(traits, id, "size_cm"); return s && s[0] != null ? s[0] / 100 : null; };
     for (let i = 0; i < placements.length; i++) {
       for (let j = i + 1; j < placements.length; j++) {
         const p = placements[i], q = placements[j];
         const d = Math.hypot(p.x - q.x, p.y - q.y);
         const sp = spacing(p.plant), sq = spacing(q.plant);
-        if (sp != null && sq != null && d < (sp + sq) / 2 - 1e-9) {
-          crowded.push({ a: p.uid, b: q.uid, d, need: (sp + sq) / 2 });
+        const need = ((sp != null ? sp : DEFAULT_SPACING) + (sq != null ? sq : DEFAULT_SPACING)) / 2;
+        if (d < need - 1e-9) {
+          crowded.push({ a: p.uid, b: q.uid, d, need, assumed: sp == null || sq == null });
         }
         if (p.plant === q.plant) continue;
         for (const [x, y] of [[p, q], [q, p]]) {
@@ -482,7 +486,8 @@
    *  - dos plantas no quedan más cerca que la media de sus marcos;
    *  - las que se perjudican se separan hasta la distancia a la que actúa la relación
    *    (la documentada o, si no la hay, la de vecindad), si cabe en el terreno;
-   *  - las que se benefician se acercan hasta su marco, sin pasar de él;
+   *  - las que se benefician se acercan hasta quedar dentro de la distancia a la que actúa la relación;
+   *  - el resto se reparte por la zona, sin amontonarse;
    *  - un muelle suave mantiene cada planta cerca de donde la dejó el grafo;
  *  - un árbol cuyo marco no cabe en ningún bancal se queda fuera de ellos.
    * Devuelve [{plant, x, y}] en metros (redondeado a cm). No garantiza que no quede
@@ -494,7 +499,7 @@
     const n = nodes.length;
     if (!n) return [];
     const traits = design.traits;
-    const DEF = 0.3;   // marco supuesto cuando la planta no lo tiene (el mismo círculo que dibuja el plano)
+    const DEF = DEFAULT_SPACING;   // el mismo círculo que dibuja el plano
     const spacing = id => { const s = val(traits, id, "spacing_cm") || val(traits, id, "size_cm"); return s && s[0] != null ? s[0] / 100 : DEF; };
     const sp = nodes.map(p => spacing(p.plant));
     const diag = Math.hypot(W, H);
@@ -507,7 +512,7 @@
     for (let i = 0; i < n; i++) {
       for (let j = i + 1; j < n; j++) {
         const a = nodes[i].plant, b = nodes[j].plant;
-        let m = (sp[i] + sp[j]) / 2, harm = 0, good = false;
+        let m = (sp[i] + sp[j]) / 2, harm = 0, good = Infinity;
         if (a !== b) {
           for (const [x, y] of [[a, b], [b, a]]) {
             for (const l of model.affectedBy.get(x) || []) {
@@ -517,7 +522,7 @@
               const range = ctx.range != null ? ctx.range : defaultRange;
               if (l.s < 0) harm = Math.max(harm, range);
               else {
-                good = true;
+                good = Math.min(good, range);
                 if (ctx.nearSign != null && Math.sign(ctx.nearSign) < 0 && ctx.near != null) m = Math.max(m, ctx.near);
               }
             }
@@ -529,7 +534,9 @@
         // un marco que no cabe holgado en el terreno (un árbol en un huerto pequeño) también empuja suave
         const mk = (sp[i] + sp[j]) / 2;
         marco[i][j] = marco[j][i] = mk <= Math.min(W, H) / 2 ? mk : 0;
-        if (good && !harm) pref[i][j] = pref[j][i] = m;
+        // las que se benefician sólo necesitan quedar dentro de la distancia a la que actúa la relación:
+        // se atraen hasta el 70 % de ella (nunca por debajo del marco), no hasta tocarse
+        if (good < Infinity && !harm) pref[i][j] = pref[j][i] = Math.max(m, good * 0.7);
       }
     }
 
@@ -548,10 +555,13 @@
     const target = Math.max(defaultRange, [...sp].sort((a, b) => a - b)[Math.floor((n - 1) / 2)]);
     const kFit = Math.min((area.x1 - area.x0) / spanX, (area.y1 - area.y0) / spanY);
     const k = medNN > 0 ? Math.min(kFit, target / medNN) : kFit;
-    const offX = area.x0 + ((area.x1 - area.x0) - spanX * k) / 2, offY = area.y0 + ((area.y1 - area.y0) - spanY * k) / 2;
-    const home = nodes.map((p, i) => n === 1
-      ? { x: (area.x0 + area.x1) / 2, y: (area.y0 + area.y1) / 2 }
-      : { x: offX + (p.x - minX) * k, y: offY + (p.y - minY) * k });
+    // se centra el centro de masas del grafo, no su caja: una planta suelta que el grafo dejó en una
+    // esquina no debe arrastrar a todas las demás al rincón contrario. Lo que sobresale se recorta al borde.
+    const cx = gx.reduce((a, v) => a + v, 0) / n, cy = gy.reduce((a, v) => a + v, 0) / n;
+    const mx = (area.x0 + area.x1) / 2, my = (area.y0 + area.y1) / 2;
+    const home = nodes.map(p => n === 1
+      ? { x: mx, y: my }
+      : { x: clampN(mx + (p.x - cx) * k, area.x0, area.x1), y: clampN(my + (p.y - cy) * k, area.y0, area.y1) });
     const P = home.map(h => ({ ...h }));
 
     // cada planta, dentro del bancal más cercano o del terreno
@@ -575,6 +585,14 @@
     const rad = sp.map(v => Math.min(v / 2, 0.5));   // un árbol puede quedar junto al borde
     P.forEach((p, i) => constrain(p, rad[i], i));
 
+    // reparto: sin esto, las que se benefician se juntan en un rincón y dejan vacío el resto del terreno.
+    // Cada planta tiende a ocupar su parte de la zona (lado del cuadrado de superficie / n), con un empuje
+    // suave que nunca acerca por debajo del marco ni separa a las que se benefician más allá de su distancia.
+    const areaW = beds.length ? beds.reduce((a, b) => a + b.w * b.h, 0) : (area.x1 - area.x0 + 2 * margin) * (area.y1 - area.y0 + 2 * margin);
+    // sin pasar del 80 % de la vecindad: en un terreno grande, repartir más separaría a las que se benefician
+    const comfortAll = Math.min(Math.sqrt(areaW / n), defaultRange) * 0.8;
+    const comfort = (i, j) => (pref[i][j] != null ? Math.min(comfortAll, pref[i][j]) : comfortAll);
+
     const iters = opts.iterations || 400;
     for (let it = 0; it < iters; it++) {
       const cool = 1 - it / iters;
@@ -591,7 +609,8 @@
           // en el terreno (el nogal) no amontone al resto en una esquina
           if (d < marco[i][j]) move = (d - minD[i][j]) / 2;
           else if (d < minD[i][j]) move = (d - minD[i][j]) * 0.1;
-          else if (pref[i][j] != null && d > pref[i][j]) move = (d - pref[i][j]) * 0.05 * cool;   // se atraen
+          else if (pref[i][j] != null && d > pref[i][j]) move = (d - pref[i][j]) * 0.1;          // se atraen
+          else if (d < comfort(i, j)) move = (d - comfort(i, j)) * 0.1;                           // se reparten
           if (!move) continue;
           const ux = dx / d, uy = dy / d;
           a.x += ux * move; a.y += uy * move; b.x -= ux * move; b.y -= uy * move;
@@ -602,6 +621,24 @@
         P[i].y += (home[i].y - P[i].y) * 0.02 * cool;
         constrain(P[i], rad[i], i);
       }
+    }
+    // remate: el marco es una restricción dura; la atracción de las que se benefician no puede dejarlas
+    // dentro del marco de otra
+    for (let it = 0; it < 60; it++) {
+      let moved = false;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          const need = marco[i][j] ? marco[i][j] + 0.015 : 0;
+          const a = P[i], b = P[j];
+          const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+          if (!need || d >= need) continue;
+          const ux = d > 1e-6 ? dx / d : 1, uy = d > 1e-6 ? dy / d : 0, move = (d - need) / 2;
+          a.x += ux * move; a.y += uy * move; b.x -= ux * move; b.y -= uy * move;
+          moved = true;
+        }
+      }
+      for (let i = 0; i < n; i++) constrain(P[i], rad[i], i);
+      if (!moved) break;
     }
     const r2 = v => Math.round(v * 100) / 100;
     return nodes.map((p, i) => ({ plant: p.plant, x: r2(P[i].x), y: r2(P[i].y) }));

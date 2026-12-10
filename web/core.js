@@ -38,7 +38,7 @@
       links = allLinks.filter(l => CONFIDENCE.indexOf(l.conf) >= min);
       affectedBy = new Map(); affects = new Map(); pairLast = new Map();
       // Para las recomendaciones, si un par está repetido gana la última relación
-      // (mismo criterio que la versión de escritorio).
+      // (mismo criterio que la antigua versión de escritorio).
       for (const l of links) {
         push(affectedBy, l.a, l);
         push(affects, l.b, l);
@@ -86,8 +86,8 @@
 
     /**
      * Recomendaciones (beneficia al menos a un miembro y no perjudica a ninguno)
-     * y amenazas (perjudica al menos a uno). Mismo criterio que la versión de
-     * escritorio, más dos datos que aquélla no mostraba:
+     * y amenazas (perjudica al menos a uno). Mismo criterio que la antigua
+     * versión de escritorio, más dos datos que aquélla no mostraba:
      *  - score: cuántos miembros beneficia (para ordenar)
      *  - harmedBy: miembros del ecosistema que perjudicarían al candidato
      *    (la relación inversa, que la versión original ignoraba)

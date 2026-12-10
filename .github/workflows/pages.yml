@@ -3,16 +3,16 @@ name: Publicar CPlant web
 on:
   push:
     branches: [main]
-    paths: ["web/**", ".github/workflows/pages.yml"]
+    paths: ["web/**", "index.html", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["web/**", "index.html", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -26,16 +26,29 @@ jobs:
       - run: node --test web/tests/*.test.js
 
   deploy:
+    # Sólo desde main. Publica la misma estructura que «Deploy from a branch»:
+    # index.html en la raíz (redirige a web/) y web/, para que /CPlant/ y
+    # /CPlant/web/ funcionen igual sea cual sea el modo de Pages.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar el sitio
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          rsync -a --exclude tests --exclude tools web/ _site/web/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

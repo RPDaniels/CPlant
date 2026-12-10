@@ -106,7 +106,7 @@
       showBenefits: "Mostrar beneficios", planWarnings: "Avisos del plano", noWarnings: "Sin avisos.",
       wConflict: (a, b, d, r, as) => `${a} perjudica a ${b} a ${d} m (actúa hasta ${r} m${as ? ", supuesto" : ""})`,
       wBenefit: (a, b, d) => `${a} beneficia a ${b} a ${d} m`,
-      wCrowd: (a, b, d, n) => `${a} y ${b} están a ${d} m; su marco pide ${n} m`,
+      wCrowd: (a, b, d, n, x) => `${a} y ${b} están a ${d} m; su marco pide ${n} m` + (x ? " (marco supuesto de 30 cm para la que no lo tiene)" : ""),
       wNear: (a, b) => `${a} puede perjudicar a ${b} si está muy cerca (la fuente no da la distancia)`,
       rot: {
         family: w => `${w.plant} repite familia (${w.family}) en ${w.bed}: hubo ${w.prev} en ${w.season}. Espera ${w.minYears} años.`,
@@ -216,7 +216,7 @@
       showBenefits: "Show benefits", planWarnings: "Plan warnings", noWarnings: "No warnings.",
       wConflict: (a, b, d, r, as) => `${a} harms ${b} at ${d} m (acts up to ${r} m${as ? ", assumed" : ""})`,
       wBenefit: (a, b, d) => `${a} helps ${b} at ${d} m`,
-      wCrowd: (a, b, d, n) => `${a} and ${b} are ${d} m apart; their spacing needs ${n} m`,
+      wCrowd: (a, b, d, n, x) => `${a} and ${b} are ${d} m apart; their spacing needs ${n} m` + (x ? " (30 cm assumed for the one without spacing data)" : ""),
       wNear: (a, b) => `${a} may harm ${b} if too close (the source gives no distance)`,
       rot: {
         family: w => `${w.plant} repeats a family (${w.family}) in ${w.bed}: ${w.prev} was there in ${w.season}. Wait ${w.minYears} years.`,
@@ -326,7 +326,7 @@
       showBenefits: "Afficher les bénéfices", planWarnings: "Avertissements du plan", noWarnings: "Aucun avertissement.",
       wConflict: (a, b, d, r, as) => `${a} nuit à ${b} à ${d} m (agit jusqu'à ${r} m${as ? ", supposé" : ""})`,
       wBenefit: (a, b, d) => `${a} favorise ${b} à ${d} m`,
-      wCrowd: (a, b, d, n) => `${a} et ${b} sont à ${d} m ; leur espacement demande ${n} m`,
+      wCrowd: (a, b, d, n, x) => `${a} et ${b} sont à ${d} m ; leur espacement demande ${n} m` + (x ? " (30 cm supposés pour celle qui n'a pas de donnée)" : ""),
       wNear: (a, b) => `${a} peut nuire à ${b} si elle est trop près (la source ne donne pas la distance)`,
       rot: {
         family: w => `${w.plant} répète une famille (${w.family}) dans ${w.bed} : il y avait ${w.prev} en ${w.season}. Attendez ${w.minYears} ans.`,
@@ -1070,13 +1070,15 @@
       const nm = uidv => pname(byUid.get(uidv).plant);
       for (const c of res.conflicts) line(c.from, c.to, "pl-bad" + (c.assumed ? " assumed" : ""), t("wConflict")(nm(c.from), nm(c.to), fmt(c.d), fmt(c.range), c.assumed));
       if (planUi.showBenefits) for (const c of res.benefits) line(c.from, c.to, "pl-good", t("wBenefit")(nm(c.from), nm(c.to), fmt(c.d)));
-      for (const c of res.crowded) line(c.a, c.b, "pl-crowd", t("wCrowd")(nm(c.a), nm(c.b), fmt(c.d), fmt(c.need)));
+      for (const c of res.crowded) line(c.a, c.b, "pl-crowd", t("wCrowd")(nm(c.a), nm(c.b), fmt(c.d), fmt(c.need), c.assumed));
       const crowdedSet = new Set(res.crowded.flatMap(c => [c.a, c.b]));
       const badSet = new Set(res.conflicts.flatMap(c => [c.from, c.to]));
 
       const items = sv("g");
       for (const it of cur.placements) {
-        const sp = D.val(design().traits, it.plant, "spacing_cm");
+        // el mismo marco que usa analysePlan: el documentado o, si no hay, el espacio adulto mínimo
+        const sp0 = D.val(design().traits, it.plant, "spacing_cm") || D.val(design().traits, it.plant, "size_cm");
+        const sp = sp0 && sp0[0] != null ? sp0 : null;
         const r = sp ? sp[0] / 200 : DEFAULT_R;
         const ig = sv("g", { class: "plan-item" + (planUi.sel && planUi.sel.id === it.uid ? " selected" : "") + (badSet.has(it.uid) ? " bad" : "") + (crowdedSet.has(it.uid) ? " crowd" : ""),
           transform: `translate(${it.x},${it.y})` });
@@ -1142,7 +1144,7 @@
           el("div", { class: "edge-desc" }, app.desc(c.link.t), " ", app.provenance([c.link]), c.ctx.note ? el("span", { class: "muted" }, " · " + c.ctx.note) : null)));
       }
       for (const c of res.nearRisk) items.push(el("li", { class: "edge mixed" }, t("wNear")(nm(c.from), nm(c.to))));
-      for (const c of res.crowded) items.push(el("li", { class: "edge mixed" }, t("wCrowd")(nm(c.a), nm(c.b), fmt(c.d), fmt(c.need))));
+      for (const c of res.crowded) items.push(el("li", { class: "edge mixed" }, t("wCrowd")(nm(c.a), nm(c.b), fmt(c.d), fmt(c.need), c.assumed)));
       if (res.benefits.length) items.push(el("li", { class: "edge good" }, t("benefitsN")(new Set(res.benefits.map(b => `${b.from}>${b.to}`)).size)));
       box.append(items.length ? el("ul", { class: "edge-list" }, items) : el("p", { class: "muted" }, t("noWarnings")));
 
